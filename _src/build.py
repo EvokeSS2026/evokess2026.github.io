@@ -12,6 +12,7 @@ def _load_articles():
 
 OUT = os.environ.get("EVOKE_OUT") or (sys.argv[1] if len(sys.argv) > 1 else os.path.join(SRC, "site"))
 SITE_URL = "https://evokess2026.github.io"
+CAL_URL = "https://cal.com/d/x31kkPqFTyeMC9NYSCtBir/30min"
 ARTS = sorted(_load_articles(), key=lambda a: a["date"], reverse=True)
 ORG = "Evoke Strategic Solutions"
 
@@ -116,7 +117,7 @@ def page(title, search, body, depth=0, active="", desc="", ogtype="website"):
 <div class="wrap fgrid">
 <div><a class="brand" href="{p}index.html">{LOGO}<span>Evoke <b>Strategic Solutions</b></span></a>
 <p>Independent research and advisory on the governance of advanced AI.</p></div>
-<div><h4>Explore</h4><a href="{p}publications.html">Publications</a><a href="{p}news.html">News</a><a href="{p}index.html#research">Research areas</a><a href="{p}about.html">About</a><a href="{p}index.html#contact">Request a briefing</a></div>
+<div><h4>Explore</h4><a href="{p}publications.html">Publications</a><a href="{p}news.html">News</a><a href="{p}index.html#research">Research areas</a><a href="{p}about.html">About</a><a href="{CAL_URL}" target="_blank" rel="noopener">Book a briefing</a></div>
 <div><h4>Latest</h4>{"".join(f'<a href="{p}articles/{a["slug"]}.html">{esc(a["title"].split(":")[0])}</a>' for a in ARTS[:3])}</div>
 </div>
 <div class="wrap legal">© {datetime.date(2026,12,17).year} {ORG}. Publications are for general information and are not legal advice.</div>
@@ -179,7 +180,7 @@ def home():
 <div>
 <h1>Independent research for the governance of advanced AI.</h1>
 <p class="lede">{ORG} helps leaders turn fast-moving standards, regulation and evidence into governance programs that hold up — for the systems they run today and the agents they will deploy next.</p>
-<div class="btns"><a class="btn" href="publications.html">Read our publications</a><a class="btn ghost" href="#contact">Request a briefing</a></div>
+<div class="btns"><a class="btn" href="publications.html">Read our publications</a><a class="btn ghost" href="{CAL_URL}" target="_blank" rel="noopener">Book a briefing</a></div>
 </div>
 <div class="pic">{lattice()}</div>
 </div>
@@ -274,20 +275,15 @@ def home():
 <section class="contact" id="contact">
 <div class="wrap cgrid">
 <div>
-<h2>Request a briefing.</h2>
+<h2>Book a briefing.</h2>
 <p>We brief boards, executive committees and governance teams on the developments covered in our publications, tailored to your sector and regulatory exposure.</p>
-<p class="note">Email address to be added.</p>
 </div>
-<form class="cform" id="cform">
-<label>Name<input id="c-name" name="name" autocomplete="name" required></label>
-<label>Organization<input id="c-org" name="org" autocomplete="organization"></label>
-<label>Work email<input id="c-email" name="email" type="email" autocomplete="email" required></label>
-<label>Topic<select id="c-topic" name="topic"><option>NIST SI RMF 2.0</option><option>Agentic AI governance</option><option>AI security</option><option>EU AI Act and U.S. state law</option><option>Evaluation and assurance</option><option>AI engineering governance</option><option>Other</option></select></label>
-<label>Message<textarea id="c-msg" name="message" rows="4"></textarea></label>
-<button class="btn" type="submit">Send request</button>
-<p class="note" id="sent" hidden></p>
-<p class="note">This form needs a form service connected before it can deliver messages (see the README).</p>
-</form>
+<div class="book">
+<p class="bk1">30-minute video briefing</p>
+<p>Pick a time that suits you. We'll cover the developments most relevant to your sector, from NIST frameworks and the EU AI Act to state law and agentic AI.</p>
+<a class="btn" href="{CAL_URL}" target="_blank" rel="noopener">Book a briefing</a>
+<p class="note">Opens our scheduling page on Cal.com in a new tab.</p>
+</div>
 </div>
 </section>
 """
@@ -372,6 +368,7 @@ def article(a):
 <div class="wrap narrow">
 <aside class="keys"><h2>Key takeaways</h2><ul>{tk}</ul></aside>
 <div class="prose">{a['body']}</div>
+<p class="cta">Want to discuss what this means for your organization? <a href="{CAL_URL}" target="_blank" rel="noopener">Book a 30-minute briefing</a>.</p>
 <p class="share"><a class="btnx" href="https://www.linkedin.com/sharing/share-offsite/?url={SITE_URL}/articles/{a['slug']}.html">Share on LinkedIn</a> <a class="btnx ghost" href="../feed.xml">Follow via RSS</a></p>
 <section class="refs"><h2>Sources</h2><ol>{refs}</ol>
 <p class="disc">This publication reflects developments as of {fdate(a['date'])}. It is general information, not legal advice.</p></section>
@@ -442,7 +439,11 @@ a{color:var(--accent)}
 .refs h2{font:700 20px var(--disp);margin:0 0 8px}
 .refs li{margin:8px 0;font-size:15px}
 .upd{background:var(--panel);border-left:3px solid #e8251a;padding:14px 18px;font:15px/1.55 var(--body)}
-.share{margin:40px 0 0}
+.share{margin:16px 0 0}
+.cta{margin:40px 0 0;padding:16px 20px;background:var(--panel);border-left:3px solid #e8251a;font:16px/1.5 var(--body)}
+.book{background:#1d2125;border-radius:4px;padding:clamp(20px,3vw,32px)}
+.book .bk1{font:700 20px var(--disp);color:#fff;margin:0 0 8px}
+.book .note{margin-top:12px}
 .disc{font-size:13.5px;color:var(--soft)}
 .related{background:var(--panel);padding-block:48px;margin-top:56px}
 .related h2{font:700 22px var(--disp);margin:0 0 16px}
@@ -581,7 +582,7 @@ def about():
 <section class="blk alt"><div class="wrap two">
 <h2>Start with our research.</h2>
 <div><p style="margin:0 0 20px;color:var(--soft);max-width:36em">Our publications cover NIST's frameworks, the governance of AI agents, AI security, U.S. and EU regulation, and evaluation integrity.</p>
-<a class="btnx" href="publications.html">Browse publications</a> <a class="btnx ghost" href="index.html#contact">Request a briefing</a></div>
+<a class="btnx" href="publications.html">Browse publications</a> <a class="btnx ghost" href="{CAL_URL}" target="_blank" rel="noopener">Book a briefing</a></div>
 </div></section>
 """
     return page(f"About | {ORG}",
