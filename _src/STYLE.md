@@ -10,7 +10,7 @@
 - `title`: a clear claim or question; a colon subtitle is fine.
 - `dek`: two sentences on what happened and why it matters.
 - `takeaways`: four or five full-sentence bullets.
-- `body`: HTML. Open with the stakes, then `<h2>` sections that state their point, then practical steps (an ordered list) for leaders. 800 to 1,400 words.
+- `body`: HTML. Open with the stakes, then `<h2>` sections that state their point, then practical steps (an ordered list) for leaders. 650 to 850 words. Keep it tight: short sections, no repetition, and a practical steps list of 4 to 6 items.
 - Use `<table class="stack">` for comparisons and `<div class="tiers">` (or `tiers three` / `tiers four`) for short labeled blocks.
 - Link to earlier Evoke articles where relevant, using relative links like `<a href="governing-ai-agents.html">`. Never link to an article dated after the new one.
 - `refs`: four to seven sources, primary sources first (statutes, regulators, standards bodies, government research), then reputable law firm or expert analysis. Every factual claim must be supported by a source you actually opened in this run.
