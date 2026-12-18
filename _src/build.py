@@ -70,9 +70,9 @@ def motif(seed):
         bars += f'<rect x="{k*10+2}" y="{70-hgt}" width="6" height="{hgt}" fill="{col}"/>'
     return f'<svg viewBox="0 0 124 72" aria-hidden="true" class="motif">{bars}</svg>'
 
-LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true" class="mark"><rect width="32" height="32" rx="3" fill="currentColor"/>'
-        '<rect x="8" y="8" width="16" height="3" fill="var(--bgx)"/><rect x="8" y="14.5" width="11" height="3" fill="var(--bgx)"/>'
-        '<rect x="8" y="21" width="16" height="3" fill="var(--bgx)"/><circle cx="24" cy="16" r="2.4" fill="#e8251a"/></svg>')
+LOGO = ('<svg viewBox="0 0 64 64" aria-hidden="true" class="mark"><rect width="64" height="64" rx="12" fill="currentColor"/>'
+        '<rect x="15" y="16" width="30" height="6" rx="1" fill="var(--bgx)"/><rect x="15" y="29" width="21" height="6" rx="1" fill="var(--bgx)"/>'
+        '<rect x="15" y="42" width="30" height="6" rx="1" fill="var(--bgx)"/><circle cx="46" cy="32" r="4.5" fill="#e8251a"/></svg>')
 
 # ---------- shared page shell ----------
 def page(title, search, body, depth=0, active="", desc="", ogtype="website"):
@@ -88,13 +88,15 @@ def page(title, search, body, depth=0, active="", desc="", ogtype="website"):
 <title>{esc(title)}</title>
 <meta name="claude:search" content="{esc(search)}">
 <meta name="description" content="{esc(desc or search[:300])}">
+<link rel="icon" href="{p}favicon.ico" sizes="any">
 <link rel="icon" href="{p}assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{p}assets/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Evoke Strategic Solutions publications" href="{p}feed.xml">
 <meta property="og:site_name" content="Evoke Strategic Solutions">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc or search[:200])}">
 <meta property="og:type" content="{ogtype}">
-<meta property="og:image" content="{p}assets/social-card.png">
+<meta property="og:image" content="{SITE_URL}/assets/social-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#16191c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -106,7 +108,7 @@ def page(title, search, body, depth=0, active="", desc="", ogtype="website"):
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
 <div class="wrap bar">
-<a class="brand" href="{p}index.html">{LOGO}<span>Evoke <b>Strategic Solutions</b></span></a>
+<a class="brand" href="{p}index.html">{LOGO}<span><b>Evoke</b> Strategic Solutions</span></a>
 <nav aria-label="Main">{navh}</nav>
 </div>
 </header>
@@ -115,7 +117,7 @@ def page(title, search, body, depth=0, active="", desc="", ogtype="website"):
 </main>
 <footer class="foot">
 <div class="wrap fgrid">
-<div><a class="brand" href="{p}index.html">{LOGO}<span>Evoke <b>Strategic Solutions</b></span></a>
+<div><a class="brand" href="{p}index.html">{LOGO}<span><b>Evoke</b> Strategic Solutions</span></a>
 <p>Independent research and advisory on the governance of advanced AI.</p></div>
 <div><h4>Explore</h4><a href="{p}publications.html">Publications</a><a href="{p}news.html">News</a><a href="{p}index.html#research">Research areas</a><a href="{p}about.html">About</a><a href="{CAL_URL}" target="_blank" rel="noopener">Book a briefing</a></div>
 <div><h4>Latest</h4>{"".join(f'<a href="{p}articles/{a["slug"]}.html">{esc(a["title"].split(":")[0])}</a>' for a in ARTS[:3])}</div>
@@ -599,7 +601,7 @@ def notfound():
 </div></section>"""
     return page(f"Page not found | {ORG}", f"Page-not-found screen for {ORG} with links to publications and the home page.", body, 0, "")
 
-FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="5" fill="#16191c"/><rect x="8" y="8" width="16" height="3" fill="#fff"/><rect x="8" y="14.5" width="11" height="3" fill="#fff"/><rect x="8" y="21" width="16" height="3" fill="#fff"/><circle cx="24" cy="16" r="2.4" fill="#e8251a"/></svg>"""
+FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#16191c"/><rect x="15" y="16" width="30" height="6" rx="1" fill="#fff"/><rect x="15" y="29" width="21" height="6" rx="1" fill="#fff"/><rect x="15" y="42" width="30" height="6" rx="1" fill="#fff"/><circle cx="46" cy="32" r="4.5" fill="#e8251a"/></svg>"""
 
 def feed():
     from email.utils import format_datetime
@@ -630,6 +632,12 @@ def main():
     open(OUT + "/assets/favicon.svg", "w").write(FAVICON)
     open(OUT + "/robots.txt", "w").write("User-agent: *\nAllow: /\n")
     shutil.copy(os.path.join(SRC, "social-card.png"), OUT + "/assets/social-card.png")
+    shutil.copy(os.path.join(SRC, "apple-touch-icon.png"), OUT + "/assets/apple-touch-icon.png")
+    shutil.copy(os.path.join(SRC, "favicon.ico"), OUT + "/favicon.ico")
+    bdir = os.path.join(SRC, "brand")
+    os.makedirs(OUT + "/assets/brand", exist_ok=True)
+    for f in os.listdir(bdir):
+        shutil.copy(os.path.join(bdir, f), OUT + "/assets/brand/" + f)
     for a in ARTS:
         open(f"{OUT}/articles/{a['slug']}.html", "w").write(article(a))
     for a in ARTS:
