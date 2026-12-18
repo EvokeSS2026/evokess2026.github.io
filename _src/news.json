@@ -1,5 +1,29 @@
 [
  {
+  "date": "2026-12-16",
+  "title": "Four states sue nine AI developers to halt high-risk frontier model releases",
+  "source": "CIO Dive",
+  "url": "https://www.ciodive.com/news/open-ai-anthropic-lawsuit-states-safety/886108/",
+  "summary": "A bipartisan group of attorneys general from Rhode Island, Kentucky, New Mexico and New Hampshire sued major US and Chinese AI labs, seeking a court order pausing training and release of high-risk models until their safety is independently established.",
+  "topic": "Regulation"
+ },
+ {
+  "date": "2026-12-16",
+  "title": "Google agrees to record $1 billion FTC penalty over Gemini and children's privacy",
+  "source": "GovTech",
+  "url": "https://www.govtech.com/education/k-12/google-to-pay-record-1b-settlement-over-ai-in-schools",
+  "summary": "The FTC alleged Google switched Gemini on by default for under-13 users without parental notice, violating COPPA. The proposed settlement requires AI-free search options for children and schools, signaling regulators will scrutinize AI defaults for minors.",
+  "topic": "Privacy"
+ },
+ {
+  "date": "2026-12-16",
+  "title": "House Democrats release ten-principle AI Bill of Rights framework",
+  "source": "Nextgov/FCW",
+  "url": "https://www.nextgov.com/artificial-intelligence/2026/12/house-democrats-release-ai-bill-rights-ahead-next-congress/417841/",
+  "summary": "A House Democratic commission published a non-binding framework covering pre-deployment review of frontier models, civil rights, privacy, workers and data centers. Leadership plans a House vote on it as a resolution early in the next Congress.",
+  "topic": "Strategy"
+ },
+ {
   "date": "2026-12-14",
   "title": "UK competition regulator orders Meta to keep WhatsApp open to rival AI agents",
   "source": "UK Competition and Markets Authority",
