@@ -12,7 +12,7 @@ def _load_articles():
 
 OUT = os.environ.get("EVOKE_OUT") or (sys.argv[1] if len(sys.argv) > 1 else os.path.join(SRC, "site"))
 SITE_URL = "https://evokess2026.github.io"
-CAL_URL = "https://cal.com/d/x31kkPqFTyeMC9NYSCtBir/30min"
+CAL_URL = "https://cal.com/weikko-lund-hxrmgu/30min"
 ARTS = sorted(_load_articles(), key=lambda a: a["date"], reverse=True)
 ORG = "Evoke Strategic Solutions"
 
