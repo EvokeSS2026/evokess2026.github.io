@@ -76,7 +76,7 @@ LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true" class="mark"><rect width="3
 # ---------- shared page shell ----------
 def page(title, search, body, depth=0, active="", desc="", ogtype="website"):
     p = "../" * depth
-    nav = [("index.html#research", "Research areas", "research"), ("publications.html", "Publications", "pubs"),
+    nav = [("index.html#research", "Research areas", "research"), ("publications.html", "Publications", "pubs"), ("news.html", "News", "news"),
            ("about.html", "About", "about"), ("index.html#contact", "Contact", "contact")]
     navh = "".join(f'<a href="{p}{h}"{" aria-current=page" if k==active else ""}>{t}</a>' for h, t, k in nav)
     return f"""<!DOCTYPE html>
@@ -116,7 +116,7 @@ def page(title, search, body, depth=0, active="", desc="", ogtype="website"):
 <div class="wrap fgrid">
 <div><a class="brand" href="{p}index.html">{LOGO}<span>Evoke <b>Strategic Solutions</b></span></a>
 <p>Independent research and advisory on the governance of advanced AI.</p></div>
-<div><h4>Explore</h4><a href="{p}publications.html">Publications</a><a href="{p}index.html#research">Research areas</a><a href="{p}about.html">About</a><a href="{p}index.html#contact">Request a briefing</a></div>
+<div><h4>Explore</h4><a href="{p}publications.html">Publications</a><a href="{p}news.html">News</a><a href="{p}index.html#research">Research areas</a><a href="{p}about.html">About</a><a href="{p}index.html#contact">Request a briefing</a></div>
 <div><h4>Latest</h4>{"".join(f'<a href="{p}articles/{a["slug"]}.html">{esc(a["title"].split(":")[0])}</a>' for a in ARTS[:3])}</div>
 </div>
 <div class="wrap legal">© {datetime.date(2026,12,17).year} {ORG}. Publications are for general information and are not legal advice.</div>
@@ -485,6 +485,42 @@ if(f)f.addEventListener('submit',e=>{e.preventDefault();const s=document.getElem
 """
 
 
+# ---------- news ----------
+def news():
+    import json
+    items = json.load(open(os.path.join(SRC, "news.json")))
+    items.sort(key=lambda x: x["date"], reverse=True)
+    days, out = {}, ""
+    for it in items: days.setdefault(it["date"], []).append(it)
+    for d in sorted(days, reverse=True):
+        rows = "".join(f"""<li><span class="meta">{esc(it['topic'])} · {esc(it['source'])}</span>
+<h3><a href="{esc(it['url'])}">{esc(it['title'])}</a></h3><p>{esc(it['summary'])}</p></li>""" for it in days[d])
+        out += f'<section class="nday"><h2>{fdate(d)}</h2><ul class="nlist">{rows}</ul></section>'
+    body = f"""
+<style>
+.nhead{{background:#16191c;color:#fff;padding-block:clamp(40px,6vw,72px) 36px}}
+.nhead h1{{font:700 clamp(36px,5vw,56px)/1.04 var(--disp);margin:0 0 14px;letter-spacing:-.02em}}
+.nhead p{{color:#c3cbd2;max-width:42em;margin:0;font-size:18px}}
+.nday{{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(16px,3vw,40px);border-bottom:1px solid var(--line);padding:28px 0}}
+.nday h2{{font:700 18px var(--disp);margin:4px 0 0}}
+.nlist{{list-style:none;margin:0;padding:0;display:grid;gap:22px}}
+.nlist h3{{font:700 clamp(18px,2vw,22px)/1.25 var(--disp);margin:4px 0 6px}}
+.nlist h3 a{{color:var(--ink);text-decoration:none}}.nlist h3 a:hover{{color:var(--accent)}}
+.nlist p{{margin:0;color:var(--soft);max-width:68ch}}
+.nnote{{font-size:13.5px;color:var(--soft);padding-top:24px}}
+@media(max-width:720px){{.nday{{grid-template-columns:minmax(0,1fr);gap:8px}}}}
+</style>
+<section class="nhead"><div class="wrap">
+<h1>AI governance news</h1>
+<p>Two or three developments a day from regulators, standards bodies and expert analysis across the web, each summarized in a sentence. Links open the original source.</p>
+</div></section>
+<section class="wrap"><p class="nnote">Headlines and summaries are written by Evoke Strategic Solutions; each link opens the original source.</p>{out}</section>
+{subscribe()}
+"""
+    return page(f"AI governance news | {ORG}",
+                f"Daily AI governance news digest from {ORG}: two or three links a day to regulatory, standards and policy developments, each with a one-sentence summary, grouped by date.",
+                body, 0, "news")
+
 # ---------- about ----------
 def about():
     principles = [
@@ -587,6 +623,7 @@ def main():
     open(OUT + "/index.html", "w").write(home())
     open(OUT + "/publications.html", "w").write(pubs())
     open(OUT + "/feed.xml", "w").write(feed())
+    open(OUT + "/news.html", "w").write(news())
     open(OUT + "/about.html", "w").write(about())
     open(OUT + "/404.html", "w").write(notfound())
     open(OUT + "/assets/favicon.svg", "w").write(FAVICON)
