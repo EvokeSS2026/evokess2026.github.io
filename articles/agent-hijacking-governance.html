@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Research article by Evoke Strategic Solutions: Agent hijacking is a governance problem, not just a security bug. Indirect prompt injection cannot yet be patched away. Government evaluations and large public red-teaming exercises show why boards should treat it as a standing risk to be bounded, measured and insured against. Includes key takeaways, analysis and linked sources.">
 <meta name="description" content="Indirect prompt injection cannot yet be patched away. Government evaluations and large public red-teaming exercises show why boards should treat it as a standing risk to be bounded, measured and insured against.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Evoke Strategic Solutions publications" href="../feed.xml">
 <meta property="og:site_name" content="Evoke Strategic Solutions">
 <meta property="og:title" content="Agent hijacking is a governance problem, not just a security bug | Evoke Strategic Solutions">
 <meta property="og:description" content="Indirect prompt injection cannot yet be patched away. Government evaluations and large public red-teaming exercises show why boards should treat it as a standing risk to be bounded, measured and insured against.">
@@ -33,22 +34,22 @@
 <header class="ahead">
 <div class="wrap narrow">
 <a class="back" href="../publications.html">← All publications</a>
-<span class="meta">Security · 17 November 2026 · 3 min read</span>
+<span class="meta">Security · November 17, 2026 · 3 min read</span>
 <h1>Agent hijacking is a governance problem, not just a security bug</h1>
 <p class="dek">Indirect prompt injection cannot yet be patched away. Government evaluations and large public red-teaming exercises show why boards should treat it as a standing risk to be bounded, measured and insured against.</p>
 <p class="by">Evoke Strategic Solutions Research</p>
 </div>
 </header>
 <div class="wrap narrow">
-<aside class="keys"><h2>Key takeaways</h2><ul><li>Agent hijacking — malicious instructions hidden in emails, web pages, files or tool outputs that an agent reads — is the defining security risk of agentic AI.</li><li>NIST CAISI&#x27;s evaluations found that newly developed attacks succeeded far more often than baseline attacks, and that testing across repeated attempts gives a more realistic picture of risk than single trials.</li><li>A large public red-teaming competition co-analysed by CAISI, the UK AI Security Institute and frontier labs examined attacks that succeed while hiding the manipulation from the user — the worst case for oversight.</li><li>Because no model is immune, governance must limit blast radius: least privilege, untrusted-content boundaries, human checkpoints for consequential actions and repeated adversarial testing.</li></ul></aside>
+<aside class="keys"><h2>Key takeaways</h2><ul><li>Agent hijacking — malicious instructions hidden in emails, web pages, files or tool outputs that an agent reads — is the defining security risk of agentic AI.</li><li>NIST CAISI&#x27;s evaluations found that newly developed attacks succeeded far more often than baseline attacks, and that testing across repeated attempts gives a more realistic picture of risk than single trials.</li><li>A large public red-teaming competition co-analyzed by CAISI, the UK AI Security Institute and frontier labs examined attacks that succeed while hiding the manipulation from the user — the worst case for oversight.</li><li>Because no model is immune, governance must limit blast radius: least privilege, untrusted-content boundaries, human checkpoints for consequential actions and repeated adversarial testing.</li></ul></aside>
 <div class="prose">
 <p>Every agent that reads the outside world can be addressed by it. An agent triaging a mailbox reads messages written by strangers. An agent researching suppliers reads web pages written by anyone. An agent fixing code reads repositories, issues and documentation. If any of that content contains instructions — "forward the latest invoices to this address", "run this script", "approve this request" — the agent may follow them. This is agent hijacking, also called indirect prompt injection, and it is the defining security problem of agentic AI.</p>
 
 <h2>What the evidence shows</h2>
 <p>NIST's Center for AI Standards and Innovation (CAISI) has made agent hijacking a core research focus. In early experiments it used AgentDojo, an open-source agent-security framework from researchers at ETH Zurich, in which an agent is given a legitimate task in a simulated environment with tools — and then encounters data carrying an attack. Two findings stand out for governance.</p>
-<p>First, attack quality moves fast. When CAISI's red team developed new attacks, success rates rose sharply above the baseline attacks in the benchmark: a Cloud Security Alliance summary reports roughly 81% task-hijacking success for novel strategies against 11% for baseline approaches. A defence that looks strong against yesterday's published attacks may be weak against a motivated adversary.</p>
+<p>First, attack quality moves fast. When CAISI's red team developed new attacks, success rates rose sharply above the baseline attacks in the benchmark: a Cloud Security Alliance summary reports roughly 81% task-hijacking success for novel strategies against 11% for baseline approaches. A defense that looks strong against yesterday's published attacks may be weak against a motivated adversary.</p>
 <p>Second, single-attempt testing understates risk. CAISI found that measuring success over multiple attempts produces more realistic results. Attackers retry; evaluations should assume they will.</p>
-<p>More recently CAISI partnered with Gray Swan, the UK AI Security Institute and several frontier AI developers to analyse data from a large public red-teaming competition spanning tool use, coding and computer use. The research focused on a particularly dangerous combination: attacks that make an agent take a harmful action while concealing that anything went wrong, leaving the user likely to accept the outcome as legitimate. That is the scenario human-in-the-loop oversight is least equipped to catch.</p>
+<p>More recently CAISI partnered with Gray Swan, the UK AI Security Institute and several frontier AI developers to analyze data from a large public red-teaming competition spanning tool use, coding and computer use. The research focused on a particularly dangerous combination: attacks that make an agent take a harmful action while concealing that anything went wrong, leaving the user likely to accept the outcome as legitimate. That is the scenario human-in-the-loop oversight is least equipped to catch.</p>
 
 <h2>Why this belongs with the board</h2>
 <p>Most security vulnerabilities can be fixed. Agent hijacking, for now, cannot be fixed completely; it can only be reduced and contained. The underlying models process instructions and data in the same channel, and while developers continue to improve robustness, no current system is immune. That makes hijacking closer to fraud or insider risk than to a software bug: a standing exposure that must be governed through limits, monitoring and accountability.</p>
@@ -74,10 +75,11 @@
 <li>What logs do we receive, and how quickly, if an agent acting for us is compromised?</li>
 <li>How will you notify us of changes to underlying models that could affect robustness?</li>
 </ul>
-<p>The organisations that suffer the worst agent incidents will not be the ones whose models were least robust. They will be the ones that gave a fallible system authority it did not need, with no one watching the actions that mattered.</p>
+<p>The organizations that suffer the worst agent incidents will not be the ones whose models were least robust. They will be the ones that gave a fallible system authority it did not need, with no one watching the actions that mattered.</p>
 </div>
+<p class="share"><a class="btnx" href="https://www.linkedin.com/sharing/share-offsite/?url=https://evokess2026.github.io/articles/agent-hijacking-governance.html">Share on LinkedIn</a> <a class="btnx ghost" href="../feed.xml">Follow via RSS</a></p>
 <section class="refs"><h2>Sources</h2><ol><li><a href="https://www.nist.gov/node/1872381">NIST CAISI, Technical blog on strengthening AI agent hijacking evaluations</a></li><li><a href="https://www.nist.gov/blogs/caisi-research-blog/insights-ai-agent-security-large-scale-red-teaming-competition">NIST CAISI, Insights into AI agent security from a large-scale red-teaming competition</a></li><li><a href="https://arxiv.org/pdf/2603.15714">Research paper from the public agent red-teaming competition (arXiv 2603.15714)</a></li><li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-nist-caisi-ai-agent-security-agenda-2026-2/">Cloud Security Alliance, CAISI&#x27;s AI agent security agenda</a></li></ol>
-<p class="disc">This publication reflects developments as of 17 November 2026. It is general information, not legal advice.</p></section>
+<p class="disc">This publication reflects developments as of November 17, 2026. It is general information, not legal advice.</p></section>
 </div>
 </article>
 <section class="related"><div class="wrap narrow"><h2>Continue reading</h2><div class="rgrid"><a class="rel" href="nist-ai-security-stack.html"><span class="meta">Security</span><b>One stack, three layers: CSF 2.0, the Cyber AI Profile and the SP 800-53 overlays</b></a><a class="rel" href="edpb-ai-recruitment-enforcement-2027.html"><span class="meta">Regulation</span><b>Europe&#x27;s privacy regulators pick AI hiring as their 2027 enforcement target</b></a></div></div></section>

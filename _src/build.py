@@ -1,0 +1,574 @@
+import os, re, random, html, datetime, shutil
+import glob, importlib.util, sys
+SRC = os.path.dirname(os.path.abspath(__file__))
+def _load_articles():
+    out = []
+    for fn in sorted(glob.glob(os.path.join(SRC, "articles_*.py"))):
+        spec = importlib.util.spec_from_file_location(os.path.basename(fn)[:-3], fn)
+        m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        for k, v in vars(m).items():
+            if k.startswith("ARTICLES") and isinstance(v, list): out += v
+    return out
+
+OUT = os.environ.get("EVOKE_OUT") or (sys.argv[1] if len(sys.argv) > 1 else os.path.join(SRC, "site"))
+SITE_URL = "https://evokess2026.github.io"
+ARTS = sorted(_load_articles(), key=lambda a: a["date"], reverse=True)
+ORG = "Evoke Strategic Solutions"
+
+def fdate(d):
+    return datetime.date.fromisoformat(d).strftime("%B %-d, %Y")
+
+def words(a):
+    return len(re.sub(r"<[^>]+>", " ", a["body"]).split())
+
+def mins(a):
+    return max(3, round(words(a) / 230))
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+# ---------- generated pictures ----------
+def lattice(w=720, h=520, seed=7, cols=13, rows=9):
+    r = random.Random(seed)
+    gx, gy = w / (cols + 1), h / (rows + 1)
+    pts = {}
+    for i in range(cols):
+        for j in range(rows):
+            pts[(i, j)] = ((i + 1) * gx + r.uniform(-gx * .28, gx * .28),
+                           (j + 1) * gy + r.uniform(-gy * .28, gy * .28))
+    lines = []
+    for (i, j), (x, y) in pts.items():
+        for di, dj in ((1, 0), (0, 1), (1, 1)):
+            k = (i + di, j + dj)
+            if k in pts and r.random() < (.75 if (di, dj) != (1, 1) else .25):
+                x2, y2 = pts[k]
+                lines.append(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{x2:.1f}" y2="{y2:.1f}"/>')
+    # governed path
+    path, i, j = [], 0, r.randint(2, rows - 3)
+    while i < cols:
+        path.append(pts[(i, j)])
+        i += 1
+        j = min(rows - 1, max(0, j + r.choice((-1, 0, 0, 1))))
+    d = "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in path)
+    dots = "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{1.6 + r.random()*1.6:.1f}"/>' for x, y in pts.values())
+    rings = "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="9"/>' for x, y in path[::3])
+    pdots = "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4"/>' for x, y in path)
+    return (f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="A lattice of connected nodes with one highlighted path running through it" preserveAspectRatio="xMidYMid slice">'
+            f'<g stroke="#5b6670" stroke-width="1" opacity=".55">{"".join(lines)}</g>'
+            f'<g fill="#c3cbd2">{dots}</g>'
+            f'<path d="{d}" fill="none" stroke="#e8251a" stroke-width="2.5"/>'
+            f'<g fill="#e8251a">{pdots}</g>'
+            f'<g fill="none" stroke="#ffffff" stroke-width="1.2" opacity=".8">{rings}</g></svg>')
+
+def motif(seed):
+    r = random.Random(seed)
+    bars = ""
+    for k in range(12):
+        hgt = r.randint(10, 60)
+        col = "#e8251a" if k == r.randint(0, 11) else "currentColor"
+        bars += f'<rect x="{k*10+2}" y="{70-hgt}" width="6" height="{hgt}" fill="{col}"/>'
+    return f'<svg viewBox="0 0 124 72" aria-hidden="true" class="motif">{bars}</svg>'
+
+LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true" class="mark"><rect width="32" height="32" rx="3" fill="currentColor"/>'
+        '<rect x="8" y="8" width="16" height="3" fill="var(--bgx)"/><rect x="8" y="14.5" width="11" height="3" fill="var(--bgx)"/>'
+        '<rect x="8" y="21" width="16" height="3" fill="var(--bgx)"/><circle cx="24" cy="16" r="2.4" fill="#e8251a"/></svg>')
+
+# ---------- shared page shell ----------
+def page(title, search, body, depth=0, active="", desc="", ogtype="website"):
+    p = "../" * depth
+    nav = [("index.html#research", "Research areas", "research"), ("publications.html", "Publications", "pubs"),
+           ("about.html", "About", "about"), ("index.html#contact", "Contact", "contact")]
+    navh = "".join(f'<a href="{p}{h}"{" aria-current=page" if k==active else ""}>{t}</a>' for h, t, k in nav)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="claude:search" content="{esc(search)}">
+<meta name="description" content="{esc(desc or search[:300])}">
+<link rel="icon" href="{p}assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Evoke Strategic Solutions publications" href="{p}feed.xml">
+<meta property="og:site_name" content="Evoke Strategic Solutions">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc or search[:200])}">
+<meta property="og:type" content="{ogtype}">
+<meta property="og:image" content="{p}assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16191c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{p}assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap bar">
+<a class="brand" href="{p}index.html">{LOGO}<span>Evoke <b>Strategic Solutions</b></span></a>
+<nav aria-label="Main">{navh}</nav>
+</div>
+</header>
+<main id="main">
+{body}
+</main>
+<footer class="foot">
+<div class="wrap fgrid">
+<div><a class="brand" href="{p}index.html">{LOGO}<span>Evoke <b>Strategic Solutions</b></span></a>
+<p>Independent research and advisory on the governance of advanced AI.</p></div>
+<div><h4>Explore</h4><a href="{p}publications.html">Publications</a><a href="{p}index.html#research">Research areas</a><a href="{p}about.html">About</a><a href="{p}index.html#contact">Request a briefing</a></div>
+<div><h4>Latest</h4>{"".join(f'<a href="{p}articles/{a["slug"]}.html">{esc(a["title"].split(":")[0])}</a>' for a in ARTS[:3])}</div>
+</div>
+<div class="wrap legal">© {datetime.date(2026,12,17).year} {ORG}. Publications are for general information and are not legal advice.</div>
+</footer>
+<script src="{p}assets/site.js"></script>
+</body>
+</html>
+"""
+
+# ---------- home ----------
+def home():
+    lead, rest = ARTS[0], ARTS[1:5]
+    areas = [
+        ("Standards and frameworks", "NIST's SI RMF 2.0, the Cyber AI Profile, SP 800-53 overlays and ISO/IEC 42001 — what changes, and how to map existing programs to them.", "NIST & standards"),
+        ("Agentic AI governance", "Identity, delegated authority, oversight and evidence for AI systems that take actions on behalf of people and organizations.", "Agentic AI"),
+        ("AI security", "Agent hijacking, model supply chain and the controls that bound the impact of failures that cannot yet be prevented.", "Security"),
+        ("Regulation and policy", "The EU AI Act, U.S. state laws and federal preemption, translated into one operating model for multinational compliance.", "Regulation"),
+        ("Evaluation and assurance", "How to test AI systems credibly — and how to tell when a benchmark or vendor claim is measuring the wrong thing.", "Evaluation"),
+        ("Strategy and operating models", "Practical governance for organizations of every size, from risk scoring and tiering to programs that fit the team you have.", "Strategy"),
+        ("AI engineering governance", "Controls built into the AI lifecycle itself — design, data, build, evaluation, release and change — so compliance evidence is produced by the work.", "Engineering"),
+    ]
+    counts = {t: sum(1 for a in ARTS if a["topic"] == t) for _, _, t in areas}
+    area_html = "".join(
+        f'<a class="area" href="publications.html#{slugify(t)}"><h3>{n}</h3><p>{d}</p><span>{counts[t]} publication{"s" if counts[t]!=1 else ""} →</span></a>'
+        for n, d, t in areas)
+    rest_html = "".join(
+        f'<li><a href="articles/{a["slug"]}.html"><span class="meta">{a["topic"]} · {fdate(a["date"])}</span><b>{esc(a["title"])}</b></a></li>'
+        for a in rest)
+    body = f"""
+<style>
+.hero{{background:#16191c;color:#fff}}
+.hero .wrap{{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(40px,7vw,96px)}}
+.hero h1{{font:700 clamp(36px,5.2vw,58px)/1.04 var(--disp);margin:0 0 20px;letter-spacing:-.02em}}
+.hero p.lede{{font-size:clamp(17px,1.5vw,19px);color:#c3cbd2;max-width:34em;margin:0 0 28px}}
+.hero .pic{{aspect-ratio:72/52;width:100%;background:#1d2125;border-radius:4px;overflow:hidden}}
+.hero .pic svg{{width:100%;height:100%;display:block}}
+.btns{{display:flex;flex-wrap:wrap;gap:12px}}
+.btn{{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:3px;font:600 15px var(--disp);text-decoration:none;background:#e8251a;color:#fff}}
+.btn.ghost{{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #5b6670}}
+.btn:hover{{filter:brightness(1.08)}}
+.strip{{border-top:1px solid #2a3036}}
+.strip .wrap{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-block:22px;color:#c3cbd2;font-size:14px}}
+.strip b{{display:block;color:#fff;font:600 16px var(--disp)}}
+@media(max-width:820px){{.hero .wrap{{grid-template-columns:minmax(0,1fr)}}.strip .wrap{{grid-template-columns:minmax(0,1fr)}}}}
+</style>
+<section class="hero">
+<div class="wrap">
+<div>
+<h1>Independent research for the governance of advanced AI.</h1>
+<p class="lede">{ORG} helps leaders turn fast-moving standards, regulation and evidence into governance programs that hold up — for the systems they run today and the agents they will deploy next.</p>
+<div class="btns"><a class="btn" href="publications.html">Read our publications</a><a class="btn ghost" href="#contact">Request a briefing</a></div>
+</div>
+<div class="pic">{lattice()}</div>
+</div>
+<div class="strip"><div class="wrap">
+<div><b>Evidence first</b>Every publication cites primary sources: statutes, standards and government research.</div>
+<div><b>Built for decisions</b>Analysis ends in actions an executive committee can assign.</div>
+<div><b>Independent</b>No product to sell. Our view is shaped by the evidence alone.</div>
+</div></div>
+</section>
+
+<style>
+.latest{{padding-block:clamp(48px,7vw,88px)}}
+.lgrid{{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}}
+.leadcard{{display:block;text-decoration:none;color:inherit;background:var(--panel);padding:clamp(24px,3vw,40px);border-radius:4px}}
+.leadcard .motif{{display:block;width:124px;height:72px;color:var(--ink);margin-bottom:20px}}
+.leadcard h3{{font:700 clamp(26px,2.8vw,36px)/1.1 var(--disp);margin:8px 0 14px;letter-spacing:-.01em}}
+.leadcard p{{margin:0 0 18px;color:var(--soft)}}
+.leadcard:hover h3{{text-decoration:underline;text-decoration-color:#e8251a;text-underline-offset:4px}}
+.rlist{{list-style:none;margin:0;padding:0}}
+.rlist li{{border-top:1px solid var(--line)}}
+.rlist li:last-child{{border-bottom:1px solid var(--line)}}
+.rlist a{{display:block;padding:18px 0;text-decoration:none;color:inherit}}
+.rlist b{{display:block;font:600 18px/1.3 var(--disp);margin-top:4px}}
+.rlist a:hover b{{color:var(--accent)}}
+@media(max-width:820px){{.lgrid{{grid-template-columns:minmax(0,1fr)}}}}
+</style>
+<section class="latest">
+<div class="wrap">
+<div class="shead"><h2>Latest research</h2><a href="publications.html">All {len(ARTS)} publications →</a></div>
+<div class="lgrid">
+<a class="leadcard" href="articles/{lead['slug']}.html">{motif(1)}
+<span class="meta">{lead['topic']} · {fdate(lead['date'])} · {mins(lead)} min read</span>
+<h3>{esc(lead['title'])}</h3><p>{esc(lead['dek'])}</p><span class="more">Read the analysis →</span></a>
+<ul class="rlist">{rest_html}</ul>
+</div>
+</div>
+</section>
+
+<style>
+.research{{background:var(--panel);padding-block:clamp(48px,7vw,88px)}}
+.areas{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px}}
+.area{{display:block;text-decoration:none;color:inherit;border-top:2px solid var(--ink);padding:20px 0 28px}}
+.area h3{{font:700 22px/1.2 var(--disp);margin:0 0 8px}}
+.area p{{margin:0 0 12px;color:var(--soft)}}
+.area span{{font:600 14px var(--disp);color:var(--accent)}}
+.area:hover h3{{color:var(--accent)}}
+</style>
+<section class="research" id="research">
+<div class="wrap">
+<div class="shead"><h2>Research areas</h2></div>
+<div class="areas">{area_html}</div>
+</div>
+</section>
+
+<style>
+.approach{{padding-block:clamp(48px,7vw,88px)}}
+.agrid{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px)}}
+.agrid h2{{font:700 clamp(30px,3.6vw,44px)/1.08 var(--disp);margin:0;letter-spacing:-.01em}}
+.steps{{display:grid;gap:0}}
+.steps div{{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;border-top:1px solid var(--line);padding:20px 0}}
+.steps b{{font:600 17px var(--disp)}}
+.steps p{{margin:0;color:var(--soft)}}
+@media(max-width:820px){{.agrid{{grid-template-columns:minmax(0,1fr)}}.steps div{{grid-template-columns:minmax(0,1fr);gap:4px}}}}
+</style>
+<section class="approach" id="approach">
+<div class="wrap agrid">
+<h2>From signal to operating model.</h2>
+<div class="steps">
+<div><b>Track</b><p>We follow standards bodies, regulators, legislatures and government research labs, reading the primary documents rather than the headlines.</p></div>
+<div><b>Interpret</b><p>We separate what has changed from what has merely been renamed, and identify where obligations from different regimes overlap or conflict.</p></div>
+<div><b>Translate</b><p>We turn findings into controls, decision rights and board questions that fit the programs organizations already run.</p></div>
+<div><b>Brief</b><p>We deliver the analysis as publications, executive briefings and working sessions with governance, legal, security and product teams.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+.contact{{background:#16191c;color:#fff;padding-block:clamp(48px,7vw,88px)}}
+.cgrid{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}}
+.contact h2{{font:700 clamp(30px,3.6vw,44px)/1.08 var(--disp);margin:0 0 16px}}
+.contact p{{color:#c3cbd2;margin:0 0 16px}}
+.cform{{display:grid;gap:14px}}
+.cform label{{display:grid;gap:6px;font:500 14px var(--disp);color:#c3cbd2}}
+.cform input,.cform textarea,.cform select{{font:16px var(--body);padding:12px 14px;border-radius:3px;border:1px solid #3a424a;background:#1d2125;color:#fff;min-height:46px}}
+.cform input:focus,.cform textarea:focus,.cform select:focus{{outline:2px solid #e8251a;outline-offset:1px}}
+.cform button{{justify-self:start;border:0;cursor:pointer}}
+.note{{font-size:13px;color:#8c969f}}
+#sent{{color:#fff;font-weight:600}}
+@media(max-width:820px){{.cgrid{{grid-template-columns:minmax(0,1fr)}}}}
+</style>
+<section class="contact" id="contact">
+<div class="wrap cgrid">
+<div>
+<h2>Request a briefing.</h2>
+<p>We brief boards, executive committees and governance teams on the developments covered in our publications, tailored to your sector and regulatory exposure.</p>
+<p class="note">Email address to be added.</p>
+</div>
+<form class="cform" id="cform">
+<label>Name<input id="c-name" name="name" autocomplete="name" required></label>
+<label>Organization<input id="c-org" name="org" autocomplete="organization"></label>
+<label>Work email<input id="c-email" name="email" type="email" autocomplete="email" required></label>
+<label>Topic<select id="c-topic" name="topic"><option>NIST SI RMF 2.0</option><option>Agentic AI governance</option><option>AI security</option><option>EU AI Act and U.S. state law</option><option>Evaluation and assurance</option><option>AI engineering governance</option><option>Other</option></select></label>
+<label>Message<textarea id="c-msg" name="message" rows="4"></textarea></label>
+<button class="btn" type="submit">Send request</button>
+<p class="note" id="sent" hidden></p>
+<p class="note">This form needs a form service connected before it can deliver messages (see the README).</p>
+</form>
+</div>
+</section>
+"""
+    return page(f"{ORG} | AI governance research",
+                f"Home page of {ORG}, an AI governance research and advisory organization. Visitors read the latest research on NIST frameworks, AI agents, AI security, regulation and evaluation, browse research areas and request a briefing. Dark hero with a network-lattice illustration and a red accent.",
+                body, 0, "")
+
+def slugify(t):
+    return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
+
+# ---------- publications ----------
+def pubs():
+    topics = sorted({a["topic"] for a in ARTS})
+    chips = '<button type="button" class="chip" aria-pressed="true" data-t="all">All</button>' + "".join(
+        f'<button type="button" class="chip" aria-pressed="false" data-t="{slugify(t)}">{t}</button>' for t in topics)
+    rows = "".join(f"""<li class="pub" data-t="{slugify(a['topic'])}" data-s="{esc((a['title']+' '+a['dek']+' '+a['topic']).lower())}">
+<a href="articles/{a['slug']}.html">
+<div class="pdate"><b>{datetime.date.fromisoformat(a['date']).strftime('%b %-d')}</b>{a['date'][:4]}</div>
+<div><span class="meta">{a['topic']} · {mins(a)} min read</span><h2>{esc(a['title'])}</h2><p>{esc(a['dek'])}</p></div>
+{motif(i+1)}
+</a></li>""" for i, a in enumerate(ARTS))
+    body = f"""
+<style>
+.phead{{background:#16191c;color:#fff;padding-block:clamp(40px,6vw,72px) 32px}}
+.phead h1{{font:700 clamp(36px,5vw,56px)/1.04 var(--disp);margin:0 0 14px;letter-spacing:-.02em}}
+.phead p{{color:#c3cbd2;max-width:40em;margin:0 0 28px;font-size:18px}}
+.tools{{display:flex;flex-wrap:wrap;gap:10px;align-items:center}}
+.chip{{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #3a424a;background:transparent;color:#fff;font:500 15px var(--disp);cursor:pointer}}
+.chip[aria-pressed=true]{{background:#e8251a;border-color:#e8251a}}
+.chip:focus-visible,.search:focus-visible{{outline:2px solid #fff;outline-offset:2px}}
+.search{{flex:1 1 220px;min-height:44px;padding:0 14px;border-radius:3px;border:1.5px solid #3a424a;background:#1d2125;color:#fff;font:16px var(--body)}}
+.plist{{list-style:none;margin:0;padding:0}}
+.pub a{{display:grid;grid-template-columns:90px minmax(0,1fr) 124px;gap:clamp(16px,3vw,40px);padding:28px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;align-items:start}}
+.pdate{{font-size:14px;color:var(--soft)}}
+.pdate b{{display:block;font:700 22px var(--disp);color:var(--ink)}}
+.pub h2{{font:700 clamp(20px,2.2vw,26px)/1.2 var(--disp);margin:6px 0 8px}}
+.pub p{{margin:0;color:var(--soft);max-width:62ch}}
+.pub .motif{{width:124px;height:72px;color:var(--ink);opacity:.85}}
+.pub a:hover h2{{color:var(--accent)}}
+.empty{{padding:40px 0;color:var(--soft)}}
+.count{{font:500 14px var(--disp);color:var(--soft);padding-top:24px}}
+@media(max-width:720px){{.pub a{{grid-template-columns:minmax(0,1fr)}}.pdate{{display:flex;gap:6px;align-items:baseline}}.pdate b{{font-size:16px}}.pub .motif{{display:none}}}}
+</style>
+<section class="phead">
+<div class="wrap">
+<h1>Publications</h1>
+<p>Analysis of the standards, regulation and research shaping AI governance, written for leaders who must act on it.</p>
+<div class="tools" role="group" aria-label="Filter publications">{chips}
+<input class="search" id="q" type="search" placeholder="Search publications" aria-label="Search publications"></div>
+</div>
+</section>
+<section class="wrap">
+<p class="count" id="count" aria-live="polite">{len(ARTS)} publications</p>
+<ul class="plist" id="plist">{rows}</ul>
+<p class="empty" id="empty" hidden>No publications match. Try another topic or search term.</p>
+</section>
+"""
+    return page(f"Publications | {ORG}",
+                f"Publications library of {ORG}: AI governance articles on NIST SI RMF 2.0, governing AI agents, agent hijacking, the NIST AI security stack, state AI laws and preemption, evaluation integrity and the EU AI Act Digital Omnibus. Readers filter by topic, search, and open each article.",
+                body, 0, "pubs")
+
+# ---------- article ----------
+def article(a):
+    i = ARTS.index(a)
+    nxt = ARTS[(i + 1) % len(ARTS)]
+    prv = ARTS[i - 1]
+    tk = "".join(f"<li>{esc(t)}</li>" for t in a["takeaways"])
+    refs = "".join(f'<li><a href="{esc(u)}">{esc(t)}</a></li>' for t, u in a["refs"])
+    related = "".join(f'<a class="rel" href="{x["slug"]}.html"><span class="meta">{x["topic"]}</span><b>{esc(x["title"])}</b></a>' for x in (prv, nxt))
+    body = f"""
+<article>
+<header class="ahead">
+<div class="wrap narrow">
+<a class="back" href="../publications.html">← All publications</a>
+<span class="meta">{a['topic']} · {fdate(a['date'])} · {mins(a)} min read</span>
+<h1>{esc(a['title'])}</h1>
+<p class="dek">{esc(a['dek'])}</p>
+<p class="by">{ORG} Research</p>
+</div>
+</header>
+<div class="wrap narrow">
+<aside class="keys"><h2>Key takeaways</h2><ul>{tk}</ul></aside>
+<div class="prose">{a['body']}</div>
+<p class="share"><a class="btnx" href="https://www.linkedin.com/sharing/share-offsite/?url={SITE_URL}/articles/{a['slug']}.html">Share on LinkedIn</a> <a class="btnx ghost" href="../feed.xml">Follow via RSS</a></p>
+<section class="refs"><h2>Sources</h2><ol>{refs}</ol>
+<p class="disc">This publication reflects developments as of {fdate(a['date'])}. It is general information, not legal advice.</p></section>
+</div>
+</article>
+<section class="related"><div class="wrap narrow"><h2>Continue reading</h2><div class="rgrid">{related}</div></div></section>
+"""
+    return page(f"{a['title'].split(':')[0]} | {ORG}",
+                f"Research article by {ORG}: {a['title']}. {a['dek']} Includes key takeaways, analysis and linked sources.",
+                body, 1, "pubs", a["dek"], "article")
+
+CSS = """:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--bgx:light-dark(#ffffff,#16191c);--ink:light-dark(#0e1012,#eef1f3);--soft:light-dark(#4a535b,#a9b2ba);--panel:light-dark(#e6eaed,#1f2428);--line:light-dark(#cdd4da,#323a41);--accent:light-dark(#c8180e,#ff4a3d);--disp:"Inter Tight",Inter,system-ui,sans-serif;--body:Inter,system-ui,sans-serif;--serif:"Source Serif 4",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);overflow-x:clip}
+a{color:var(--accent)}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+.narrow{max-width:820px}
+.meta{font:500 13.5px var(--disp);color:var(--soft)}
+.hero .meta,.phead .meta{color:#a9b2ba}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:#fff;color:#000;padding:8px 12px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:#16191c;color:#fff;border-bottom:1px solid #2a3036;--bgx:#16191c}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font:500 17px var(--disp)}
+.brand b{font-weight:700}.mark{width:30px;height:30px;color:#fff}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{color:#c3cbd2;text-decoration:none;font:500 15px var(--disp);padding:10px 12px;border-radius:3px}
+.top nav a:hover,.top nav a[aria-current]{color:#fff;background:#252a2f}
+@media(max-width:640px){.top{position:static}.bar{padding-block:10px}.top nav a{padding:8px 10px;font-size:14px}}
+.shead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.shead h2{font:700 clamp(28px,3.2vw,40px)/1.1 var(--disp);margin:0;letter-spacing:-.01em}
+.shead a,.more{font:600 15px var(--disp);color:var(--accent);text-decoration:none}
+.foot{background:#0e1012;color:#a9b2ba;padding-block:48px 24px;--bgx:#0e1012}
+.foot .brand{color:#fff}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
+.foot h4{font:600 14px var(--disp);color:#fff;margin:4px 0 12px}
+.foot a:not(.brand){display:block;color:#a9b2ba;text-decoration:none;padding:4px 0;font-size:15px}
+.foot a:hover{color:#fff}
+.legal{border-top:1px solid #2a3036;margin-top:32px;padding-top:20px;font-size:13px}
+@media(max-width:720px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.ahead{background:#16191c;color:#fff;padding-block:clamp(32px,5vw,64px)}
+.back{display:inline-block;color:#c3cbd2;text-decoration:none;font:500 14px var(--disp);margin-bottom:24px}
+.back:hover{color:#fff}
+.ahead .meta{display:block;color:#a9b2ba}
+.ahead h1{font:700 clamp(32px,4.4vw,50px)/1.06 var(--disp);margin:12px 0 18px;letter-spacing:-.02em}
+.dek{font-size:clamp(17px,1.6vw,20px);color:#c3cbd2;margin:0 0 20px}
+.by{font:600 14px var(--disp);color:#fff;margin:0;padding-left:12px;border-left:3px solid #e8251a}
+.keys{background:var(--panel);padding:24px 28px;margin:40px 0 8px;border-radius:4px}
+.keys h2{font:700 18px var(--disp);margin:0 0 10px}
+.keys ul{margin:0;padding-left:20px}.keys li{margin:8px 0}
+.prose{font:18px/1.7 var(--serif)}
+.prose h2{font:700 clamp(24px,2.6vw,30px)/1.2 var(--disp);margin:48px 0 12px;letter-spacing:-.01em}
+.prose h3{font:600 20px/1.3 var(--disp);margin:32px 0 8px}
+.prose p,.prose li{max-width:68ch}
+.prose li{margin:8px 0}
+.prose table{width:100%;border-collapse:collapse;font:15px/1.5 var(--body);margin:24px 0}
+.prose th{text-align:left;font:600 14px var(--disp);border-bottom:2px solid var(--ink);padding:10px 12px 10px 0}
+.prose td{border-bottom:1px solid var(--line);padding:12px 12px 12px 0;vertical-align:top}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px;margin:24px 0;font:15px/1.5 var(--body)}
+.tiers.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}.tiers.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.tiers div{background:var(--panel);padding:18px 20px}
+.tiers b{display:block;font:700 16px var(--disp);margin-bottom:6px}
+.tiers div:first-child b{color:var(--accent)}
+.refs{border-top:2px solid var(--ink);margin-top:56px;padding-top:20px}
+.refs h2{font:700 20px var(--disp);margin:0 0 8px}
+.refs li{margin:8px 0;font-size:15px}
+.upd{background:var(--panel);border-left:3px solid #e8251a;padding:14px 18px;font:15px/1.55 var(--body)}
+.share{margin:40px 0 0}
+.disc{font-size:13.5px;color:var(--soft)}
+.related{background:var(--panel);padding-block:48px;margin-top:56px}
+.related h2{font:700 22px var(--disp);margin:0 0 16px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.rel{display:block;text-decoration:none;color:inherit;border-top:2px solid var(--ink);padding-top:14px}
+.rel b{display:block;font:600 18px/1.3 var(--disp);margin-top:4px}
+.rel:hover b{color:var(--accent)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;white-space:normal}.stack td:empty{display:none}}
+.btnx{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;margin:4px 8px 4px 0;border-radius:3px;font:600 15px var(--disp);text-decoration:none;background:#e8251a;color:#fff}.btnx.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.ahead .btnx.ghost{color:#fff;box-shadow:inset 0 0 0 1.5px #5b6670}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+"""
+
+JS = """{
+for(const t of document.querySelectorAll('table.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of [...t.rows].slice(1))[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}
+const list=document.getElementById('plist');
+if(list){
+  const chips=[...document.querySelectorAll('.chip')],q=document.getElementById('q'),cnt=document.getElementById('count'),empty=document.getElementById('empty');
+  let topic='all';
+  const run=()=>{const s=q.value.trim().toLowerCase();let n=0;for(const li of list.children){const ok=(topic==='all'||li.dataset.t===topic)&&(!s||li.dataset.s.includes(s));li.hidden=!ok;if(ok)n++}cnt.textContent=n+(n===1?' publication':' publications');empty.hidden=n>0};
+  const set=t=>{topic=chips.some(c=>c.dataset.t===t)?t:'all';chips.forEach(c=>c.setAttribute('aria-pressed',c.dataset.t===topic));run()};
+  chips.forEach(c=>c.addEventListener('click',()=>{set(c.dataset.t);history.replaceState(null,'',c.dataset.t==='all'?location.pathname:'#'+c.dataset.t)}));
+  q.addEventListener('input',run);
+  addEventListener('hashchange',()=>set(location.hash.slice(1)));
+  set(location.hash.slice(1));
+}
+const f=document.getElementById('cform');
+if(f)f.addEventListener('submit',e=>{e.preventDefault();const s=document.getElementById('sent');s.hidden=false;s.textContent='Thank you. This preview cannot send messages yet; connect a form service to receive requests.';});
+}
+"""
+
+
+# ---------- about ----------
+def about():
+    principles = [
+        ("Primary sources", "We read the statute, the standard and the government research paper, not only commentary about them, and we link every source so readers can check our work."),
+        ("Independence", "We do not sell software or certifications. Our conclusions are shaped by the evidence, not by a product roadmap."),
+        ("Even-handedness", "Where a development is contested, we set out the strongest arguments on each side before saying what it means for the organizations we serve."),
+        ("Actionability", "Every publication ends in decisions an executive team can assign, with owners and timelines rather than abstractions."),
+        ("Corrections", "When we get something wrong, or a draft we analyzed changes, we update the publication and say what changed."),
+    ]
+    serve = [
+        ("Boards and executive committees", "Briefings on where AI governance obligations are heading and which questions to ask management."),
+        ("Governance, risk and compliance teams", "Mapping between frameworks and regulations, and operating models that satisfy several at once."),
+        ("Security and technology leaders", "Controls for agentic systems, AI supply chains and the evaluation of AI products before purchase."),
+        ("Research and policy organizations", "Independent analysis of standards and regulatory developments for programs with a public-interest mission."),
+    ]
+    ph = "".join(f'<div><b>{t}</b><p>{d}</p></div>' for t, d in principles)
+    sv = "".join(f'<div><b>{t}</b><p>{d}</p></div>' for t, d in serve)
+    body = f"""
+<style>
+.ahero{{background:#16191c;color:#fff}}
+.ahero .wrap{{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(40px,6vw,80px)}}
+.ahero h1{{font:700 clamp(34px,4.8vw,54px)/1.05 var(--disp);margin:0 0 18px;letter-spacing:-.02em}}
+.ahero p{{color:#c3cbd2;font-size:clamp(17px,1.5vw,19px);margin:0 0 14px;max-width:36em}}
+.ahero .pic{{aspect-ratio:72/52;background:#1d2125;border-radius:4px;overflow:hidden}}
+.ahero .pic svg{{width:100%;height:100%;display:block}}
+.blk{{padding-block:clamp(48px,7vw,88px)}}
+.blk.alt{{background:var(--panel)}}
+.two{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,72px)}}
+.two h2{{font:700 clamp(28px,3.4vw,42px)/1.08 var(--disp);margin:0;letter-spacing:-.01em}}
+.rows div{{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;border-top:1px solid var(--line);padding:20px 0}}
+.rows b{{font:600 17px/1.3 var(--disp)}}
+.rows p{{margin:0;color:var(--soft)}}
+.mission{{font:600 clamp(22px,2.6vw,30px)/1.3 var(--disp);max-width:30em;margin:0;letter-spacing:-.01em}}
+.mission em{{font-style:normal;color:var(--accent)}}
+@media(max-width:820px){{.ahero .wrap,.two{{grid-template-columns:minmax(0,1fr)}}.rows div{{grid-template-columns:minmax(0,1fr);gap:4px}}}}
+</style>
+<section class="ahero"><div class="wrap">
+<div><h1>About Evoke Strategic Solutions</h1>
+<p>We are a research and advisory organization focused on one question: how should institutions govern AI systems that are becoming more capable, more autonomous and more consequential every year?</p>
+<p>We track the standards, regulation and technical research that shape the answer, and turn it into guidance leaders can act on.</p></div>
+<div class="pic">{lattice(seed=11)}</div>
+</div></section>
+
+<section class="blk"><div class="wrap">
+<p class="mission">Our mission is to help organizations adopt advanced AI with <em>governance that holds up</em> — to auditors, to regulators, to the public and to the evidence.</p>
+</div></section>
+
+<section class="blk alt"><div class="wrap two">
+<h2>Who we serve</h2>
+<div class="rows">{sv}</div>
+</div></section>
+
+<section class="blk"><div class="wrap two">
+<h2>Our editorial standards</h2>
+<div class="rows">{ph}</div>
+</div></section>
+
+<section class="blk alt"><div class="wrap two">
+<h2>Start with our research.</h2>
+<div><p style="margin:0 0 20px;color:var(--soft);max-width:36em">Our publications cover NIST's frameworks, the governance of AI agents, AI security, U.S. and EU regulation, and evaluation integrity.</p>
+<a class="btnx" href="publications.html">Browse publications</a> <a class="btnx ghost" href="index.html#contact">Request a briefing</a></div>
+</div></section>
+"""
+    return page(f"About | {ORG}",
+                f"About page for {ORG}: its mission in AI governance research, who it serves, and its editorial standards on primary sources, independence, even-handedness, actionability and corrections.",
+                body, 0, "about")
+
+def notfound():
+    body = """
+<section class="ahead" style="min-height:60vh;display:grid;align-items:center"><div class="wrap narrow">
+<span class="meta">Error 404</span>
+<h1>This page could not be found.</h1>
+<p class="dek">It may have moved, or the link may be mistyped. Our full research library is one click away.</p>
+<p><a class="btnx" href="/publications.html">Browse publications</a> <a class="btnx ghost" href="/index.html">Go to the home page</a></p>
+</div></section>"""
+    return page(f"Page not found | {ORG}", f"Page-not-found screen for {ORG} with links to publications and the home page.", body, 0, "")
+
+FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="5" fill="#16191c"/><rect x="8" y="8" width="16" height="3" fill="#fff"/><rect x="8" y="14.5" width="11" height="3" fill="#fff"/><rect x="8" y="21" width="16" height="3" fill="#fff"/><circle cx="24" cy="16" r="2.4" fill="#e8251a"/></svg>"""
+
+def feed():
+    from email.utils import format_datetime
+    items = ""
+    for a in ARTS[:30]:
+        d = datetime.datetime.fromisoformat(a["date"] + "T12:00:00+00:00")
+        u = f"{SITE_URL}/articles/{a['slug']}.html"
+        items += f"<item><title>{esc(a['title'])}</title><link>{u}</link><guid isPermaLink=\"true\">{u}</guid><pubDate>{format_datetime(d)}</pubDate><category>{esc(a['topic'])}</category><description>{esc(a['dek'])}</description></item>\n"
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>Evoke Strategic Solutions: Publications</title>
+<link>{SITE_URL}/publications.html</link>
+<description>Independent research on the governance of advanced AI.</description>
+<language>en-us</language>
+{items}</channel></rss>
+"""
+
+def main():
+    os.makedirs(OUT + "/articles", exist_ok=True); os.makedirs(OUT + "/assets", exist_ok=True)
+    open(OUT + "/assets/site.css", "w").write(CSS)
+    open(OUT + "/assets/site.js", "w").write(JS)
+    open(OUT + "/index.html", "w").write(home())
+    open(OUT + "/publications.html", "w").write(pubs())
+    open(OUT + "/feed.xml", "w").write(feed())
+    open(OUT + "/about.html", "w").write(about())
+    open(OUT + "/404.html", "w").write(notfound())
+    open(OUT + "/assets/favicon.svg", "w").write(FAVICON)
+    open(OUT + "/robots.txt", "w").write("User-agent: *\nAllow: /\n")
+    shutil.copy(os.path.join(SRC, "social-card.png"), OUT + "/assets/social-card.png")
+    for a in ARTS:
+        open(f"{OUT}/articles/{a['slug']}.html", "w").write(article(a))
+    for a in ARTS:
+        print(a["date"], words(a), "words", a["slug"])
+
+main()

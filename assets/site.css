@@ -56,6 +56,7 @@ a{color:var(--accent)}
 .refs h2{font:700 20px var(--disp);margin:0 0 8px}
 .refs li{margin:8px 0;font-size:15px}
 .upd{background:var(--panel);border-left:3px solid #e8251a;padding:14px 18px;font:15px/1.55 var(--body)}
+.share{margin:40px 0 0}
 .disc{font-size:13.5px;color:var(--soft)}
 .related{background:var(--panel);padding-block:48px;margin-top:56px}
 .related h2{font:700 22px var(--disp);margin:0 0 16px}

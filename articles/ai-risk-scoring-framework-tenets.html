@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten tenets of a defensible AI risk scoring framework | Evoke Strategic Solutions</title>
+<meta name="claude:search" content="Research article by Evoke Strategic Solutions: Ten tenets of a defensible AI risk scoring framework. Every AI governance program eventually needs a way to decide which systems deserve scrutiny. A good risk score is simple enough to apply consistently and rigorous enough to defend to a regulator. Here are the principles that separate the two. Includes key takeaways, analysis and linked sources.">
+<meta name="description" content="Every AI governance program eventually needs a way to decide which systems deserve scrutiny. A good risk score is simple enough to apply consistently and rigorous enough to defend to a regulator. Here are the principles that separate the two.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Evoke Strategic Solutions publications" href="../feed.xml">
+<meta property="og:site_name" content="Evoke Strategic Solutions">
+<meta property="og:title" content="Ten tenets of a defensible AI risk scoring framework | Evoke Strategic Solutions">
+<meta property="og:description" content="Every AI governance program eventually needs a way to decide which systems deserve scrutiny. A good risk score is simple enough to apply consistently and rigorous enough to defend to a regulator. Here are the principles that separate the two.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="../assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16191c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap bar">
+<a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true" class="mark"><rect width="32" height="32" rx="3" fill="currentColor"/><rect x="8" y="8" width="16" height="3" fill="var(--bgx)"/><rect x="8" y="14.5" width="11" height="3" fill="var(--bgx)"/><rect x="8" y="21" width="16" height="3" fill="var(--bgx)"/><circle cx="24" cy="16" r="2.4" fill="#e8251a"/></svg><span>Evoke <b>Strategic Solutions</b></span></a>
+<nav aria-label="Main"><a href="../index.html#research">Research areas</a><a href="../publications.html" aria-current=page>Publications</a><a href="../about.html">About</a><a href="../index.html#contact">Contact</a></nav>
+</div>
+</header>
+<main id="main">
+
+<article>
+<header class="ahead">
+<div class="wrap narrow">
+<a class="back" href="../publications.html">← All publications</a>
+<span class="meta">Strategy · September 15, 2026 · 4 min read</span>
+<h1>Ten tenets of a defensible AI risk scoring framework</h1>
+<p class="dek">Every AI governance program eventually needs a way to decide which systems deserve scrutiny. A good risk score is simple enough to apply consistently and rigorous enough to defend to a regulator. Here are the principles that separate the two.</p>
+<p class="by">Evoke Strategic Solutions Research</p>
+</div>
+</header>
+<div class="wrap narrow">
+<aside class="keys"><h2>Key takeaways</h2><ul><li>Risk scoring exists to allocate scarce governance attention. It should sort AI uses into a few tiers that each trigger a defined set of controls.</li><li>Score the use case, not the model: the same model can be trivial in one setting and high-risk in another.</li><li>Combine a small number of anchored dimensions, such as impact on people, autonomy, reversibility, scale, data sensitivity and opacity, with hard triggers that override the score for legally defined high-risk uses.</li><li>Use the worst critical dimension, not an average, so a severe risk cannot be diluted by benign ones.</li><li>Calibrate, document and reassess: test the framework on real cases, record the rationale for each score, and re-score when the system or its use changes.</li></ul></aside>
+<div class="prose">
+<p>Sooner or later, every organization that takes AI governance seriously runs into the same problem: there are more AI uses than there are people to review them. A risk scoring framework is how you decide where that attention goes. Done well, it lets a drafting assistant pass through in a day while a hiring tool gets a full review. Done badly, it becomes a spreadsheet of numbers nobody believes, or a box-ticking exercise that scores everything "medium."</p>
+<p>Established references point the way. The NIST AI Risk Management Framework's Map function asks organizations to understand context, impacts and likelihood before deciding how to manage risk. The EU AI Act sorts uses into prohibited, high-risk, transparency-only and minimal tiers. Canada's Algorithmic Impact Assessment tool, used under the federal Directive on Automated Decision-Making, turns a questionnaire into impact levels that determine required safeguards. The OECD's framework for classifying AI systems describes the dimensions that matter. Drawing on these, we see ten tenets of a defensible framework.</p>
+
+<h2>1. Score the use, not the model</h2>
+<p>A large language model summarizing meeting notes and the same model screening job applicants carry completely different risks. Risk lives in the combination of system, purpose, context and the people affected. Register and score each use case separately.</p>
+
+<h2>2. Keep the purpose explicit: tiers drive controls</h2>
+<p>The output of a risk score is not a number; it is a decision about what happens next. Define three or four tiers, and for each one specify the required reviews, approvals, testing, documentation and monitoring. If a tier does not change what anyone does, it is not needed.</p>
+
+<h2>3. Use a small number of meaningful dimensions</h2>
+<p>Frameworks with thirty factors produce false precision and inconsistent answers. Six to eight dimensions usually capture what matters:</p>
+<table class="stack">
+<thead><tr><th>Dimension</th><th>Low</th><th>High</th></tr></thead>
+<tbody>
+<tr><td>Impact on people</td><td>Internal convenience; no individual affected</td><td>Influences access to jobs, credit, housing, insurance, health care, education or public benefits</td></tr>
+<tr><td>Autonomy</td><td>Suggests; a person decides and acts</td><td>Acts or decides without human review</td></tr>
+<tr><td>Reversibility</td><td>Errors easily caught and corrected</td><td>Errors hard to detect or impossible to undo</td></tr>
+<tr><td>Scale</td><td>A few users or decisions</td><td>Thousands of people or decisions, or public-facing</td></tr>
+<tr><td>Data sensitivity</td><td>Public or non-personal data</td><td>Special-category, health, financial or children's data</td></tr>
+<tr><td>Opacity</td><td>Behavior well understood and explainable</td><td>Hard to explain, third-party black box, or frequently changing</td></tr>
+<tr><td>Vulnerability of those affected</td><td>Professional users with recourse</td><td>Consumers, patients, children or people with limited alternatives</td></tr>
+<tr><td>Security exposure</td><td>Closed internal inputs</td><td>Reads untrusted content or can take actions in other systems</td></tr>
+</tbody></table>
+
+<h2>4. Anchor every scale with concrete descriptions</h2>
+<p>"Rate impact from 1 to 5" invites ten reviewers to give ten different answers. Write a short, specific description for each level of each dimension, as in the table above, so that two reviewers looking at the same system reach the same score.</p>
+
+<h2>5. Use hard triggers that override the score</h2>
+<p>Some uses are high-risk by definition, whatever the arithmetic says. Uses that fall into legally defined categories, such as EU AI Act high-risk areas, consequential decisions under U.S. state law, or regulated clinical or credit decisions, should be assigned to the top tier automatically. Prohibited practices should be screened out before scoring begins.</p>
+
+<h2>6. Let the worst critical dimension dominate</h2>
+<p>Averaging lets a severe risk be diluted by benign ones: a system with high impact on people but low data sensitivity and small scale can come out "medium." Use a rule such as "the tier equals the highest rating on any critical dimension," with critical dimensions including impact on people, autonomy and reversibility.</p>
+
+<h2>7. Separate inherent and residual risk</h2>
+<p>Score the use before controls to decide how much scrutiny it needs. Then record residual risk after controls to decide whether it can go ahead. Mixing the two lets teams talk their way into a lower tier by promising mitigations that have not been built.</p>
+
+<h2>8. Avoid false precision</h2>
+<p>A score of 3.47 implies a confidence nobody has. Report tiers, and the dimension ratings behind them, not decimals. Precision belongs in the evidence, not the arithmetic.</p>
+
+<h2>9. Calibrate and document</h2>
+<p>Before rolling the framework out, score ten to twenty real use cases with several reviewers and compare answers. Where they diverge, rewrite the anchors. For every scored system, record who scored it, the rating on each dimension and the reasoning. That record is what you will show an auditor, a regulator or a customer.</p>
+
+<h2>10. Re-score on change, and on a schedule</h2>
+<p>A risk score is a snapshot. A new data source, a new user group, a vendor model update, added autonomy or expansion to a new jurisdiction can all move a system up a tier. Build change triggers into intake and procurement, and review all high-tier systems at least annually.</p>
+
+<h2>Putting it together</h2>
+<div class="tiers">
+<div><b>Tier 1: Low</b><span>Policy and inventory only. Self-service approval for listed tools.</span></div>
+<div><b>Tier 2: Moderate</b><span>Owner sign-off, vendor questionnaire, documented human review and basic testing.</span></div>
+<div><b>Tier 3: High</b><span>Full impact assessment, independent testing, executive approval, notices to affected people and ongoing monitoring.</span></div>
+<div><b>Prohibited</b><span>Screened out at intake; not deployed.</span></div>
+</div>
+<p>A risk scoring framework is not a measuring instrument; it is a triage system. Its value lies in consistency, transparency and the controls it triggers. Organizations that keep it simple, anchor it to real cases and let the worst risk drive the outcome will spend their governance effort where it matters, and be able to explain why.</p>
+</div>
+<p class="share"><a class="btnx" href="https://www.linkedin.com/sharing/share-offsite/?url=https://evokess2026.github.io/articles/ai-risk-scoring-framework-tenets.html">Share on LinkedIn</a> <a class="btnx ghost" href="../feed.xml">Follow via RSS</a></p>
+<section class="refs"><h2>Sources</h2><ol><li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST, Artificial Intelligence Risk Management Framework (AI RMF 1.0)</a></li><li><a href="https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/algorithmic-impact-assessment.html">Government of Canada, Algorithmic Impact Assessment tool</a></li><li><a href="https://www.oecd.org/en/publications/oecd-framework-for-the-classification-of-ai-systems_cb6d9eca-en.html">OECD, Framework for the Classification of AI Systems</a></li><li><a href="https://www.iso.org/standard/77304.html">ISO/IEC 23894:2023, AI guidance on risk management</a></li><li><a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">European Commission, AI Act regulatory framework</a></li></ol>
+<p class="disc">This publication reflects developments as of September 15, 2026. It is general information, not legal advice.</p></section>
+</div>
+</article>
+<section class="related"><div class="wrap narrow"><h2>Continue reading</h2><div class="rgrid"><a class="rel" href="ai-governance-midsize-organizations.html"><span class="meta">Strategy</span><b>Big-company obligations, midsize teams: the AI governance challenge for midsize organizations</b></a><a class="rel" href="ai-governance-engineering-stage.html"><span class="meta">Engineering</span><b>Governance at the engineering stage: building AI controls into the pipeline, not onto it</b></a></div></div></section>
+
+</main>
+<footer class="foot">
+<div class="wrap fgrid">
+<div><a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true" class="mark"><rect width="32" height="32" rx="3" fill="currentColor"/><rect x="8" y="8" width="16" height="3" fill="var(--bgx)"/><rect x="8" y="14.5" width="11" height="3" fill="var(--bgx)"/><rect x="8" y="21" width="16" height="3" fill="var(--bgx)"/><circle cx="24" cy="16" r="2.4" fill="#e8251a"/></svg><span>Evoke <b>Strategic Solutions</b></span></a>
+<p>Independent research and advisory on the governance of advanced AI.</p></div>
+<div><h4>Explore</h4><a href="../publications.html">Publications</a><a href="../index.html#research">Research areas</a><a href="../about.html">About</a><a href="../index.html#contact">Request a briefing</a></div>
+<div><h4>Latest</h4><a href="../articles/ai-governance-engineering-stage.html">Governance at the engineering stage</a><a href="../articles/colorado-admt-act-compliance.html">Colorado&#x27;s ADMT Act goes live</a><a href="../articles/nist-si-rmf-2-draft.html">From AI to SI</a></div>
+</div>
+<div class="wrap legal">© 2026 Evoke Strategic Solutions. Publications are for general information and are not legal advice.</div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
