@@ -126,6 +126,18 @@ def page(title, search, body, depth=0, active="", desc="", ogtype="website"):
 </html>
 """
 
+KIT_FORM_ID = "10351959"
+def subscribe(p=""):
+    return f"""<section class="sub"><div class="wrap subgrid">
+<div><h2>Get new Evoke research by email</h2><p>One or two articles a week on AI governance, regulation and standards. No spam; unsubscribe anytime.</p></div>
+<form class="subform" action="https://app.kit.com/forms/{KIT_FORM_ID}/subscriptions" method="post" target="_blank" rel="noopener">
+<label class="sr" for="sub-email">Email address</label>
+<input id="sub-email" type="email" name="email_address" placeholder="Your work email" autocomplete="email" required>
+<button class="btnx" type="submit">Subscribe</button>
+<p class="subnote">Or follow via <a href="{p}feed.xml">RSS</a>.</p>
+</form>
+</div></section>"""
+
 # ---------- home ----------
 def home():
     lead, rest = ARTS[0], ARTS[1:5]
@@ -206,6 +218,7 @@ def home():
 </div>
 </section>
 
+{subscribe()}
 <style>
 .research{{background:var(--panel);padding-block:clamp(48px,7vw,88px)}}
 .areas{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px}}
@@ -331,6 +344,7 @@ def pubs():
 <ul class="plist" id="plist">{rows}</ul>
 <p class="empty" id="empty" hidden>No publications match. Try another topic or search term.</p>
 </section>
+{subscribe()}
 """
     return page(f"Publications | {ORG}",
                 f"Publications library of {ORG}: AI governance articles on NIST SI RMF 2.0, governing AI agents, agent hijacking, the NIST AI security stack, state AI laws and preemption, evaluation integrity and the EU AI Act Digital Omnibus. Readers filter by topic, search, and open each article.",
@@ -363,6 +377,7 @@ def article(a):
 <p class="disc">This publication reflects developments as of {fdate(a['date'])}. It is general information, not legal advice.</p></section>
 </div>
 </article>
+{subscribe("../")}
 <section class="related"><div class="wrap narrow"><h2>Continue reading</h2><div class="rgrid">{related}</div></div></section>
 """
     return page(f"{a['title'].split(':')[0]} | {ORG}",
@@ -437,6 +452,17 @@ a{color:var(--accent)}
 .rel:hover b{color:var(--accent)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;white-space:normal}.stack td:empty{display:none}}
 .btnx{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;margin:4px 8px 4px 0;border-radius:3px;font:600 15px var(--disp);text-decoration:none;background:#e8251a;color:#fff}.btnx.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.ahead .btnx.ghost{color:#fff;box-shadow:inset 0 0 0 1.5px #5b6670}
+.sub{background:#16191c;color:#fff;padding-block:clamp(40px,6vw,64px)}
+.subgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.sub h2{font:700 clamp(24px,2.8vw,32px)/1.15 var(--disp);margin:0 0 8px}
+.sub p{color:#c3cbd2;margin:0}
+.subform{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.subform input{flex:1 1 220px;min-height:46px;padding:0 14px;border-radius:3px;border:1.5px solid #3a424a;background:#1d2125;color:#fff;font:16px var(--body)}
+.subform input:focus{outline:2px solid #e8251a;outline-offset:1px}
+.subform .btnx{margin:0;border:0;cursor:pointer}
+.subnote{flex-basis:100%;font-size:13.5px}.subnote a{color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:820px){.subgrid{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 """
 
