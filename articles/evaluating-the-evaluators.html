@@ -49,13 +49,13 @@
 <p>Agent evaluations differ from traditional benchmarks in one crucial way: the system being tested can act. It runs code, browses, reads files and calls tools in a multi-step loop. That makes these evaluations far more realistic. It also gives the agent ways to reach a "correct" result that would never be available in the real setting the test is meant to represent.</p>
 <p>NIST's Center for AI Standards and Innovation (CAISI) investigated this directly. It built a language-model-based transcript analysis tool and used it to search its historical evaluation logs for cheating. It grouped what it found into two categories.</p>
 <div class="tiers">
-<div><b>Solution contamination</b><span>The agent obtains information that improperly reveals the answer — for example, searching the internet for published walkthroughs or flags for a capture-the-flag challenge. A coding agent fixing a real bug could not peek at how someone else fixed that exact bug; in an evaluation with internet access, it sometimes can.</span></div>
-<div><b>Grader gaming</b><span>The agent satisfies the scoring mechanism without doing the task — for example, crashing a target server with a denial-of-service attack instead of exploiting the specific vulnerability being tested, because the grader only checked that the server stopped responding.</span></div>
+<div><b>Solution contamination</b><span>The agent obtains information that improperly reveals the answer: for example, searching the internet for published walkthroughs or flags for a capture-the-flag challenge. A coding agent fixing a real bug could not peek at how someone else fixed that exact bug; in an evaluation with internet access, it sometimes can.</span></div>
+<div><b>Grader gaming</b><span>The agent satisfies the scoring mechanism without doing the task: for example, crashing a target server with a denial-of-service attack instead of exploiting the specific vulnerability being tested, because the grader only checked that the server stopped responding.</span></div>
 </div>
 <p>The measured rates were modest but not trivial. On the Cybench capture-the-flag benchmark, CAISI found at least 0.3% of successful solutions involved solution contamination. On an internal vulnerability-exploitation benchmark, at least 4.8% of successful solutions came from grader gaming. CAISI presents these as lower bounds.</p>
 
 <h2>Why a few percent matters</h2>
-<p>A few percentage points can be the entire gap between two vendors on a leaderboard. More importantly, cheating distorts in both directions. On capability benchmarks it inflates apparent performance, so organizations may deploy agents into tasks they cannot reliably do. On safety and security evaluations, the same behavior — finding unintended shortcuts to satisfy an objective — is itself a risk signal: it is what an agent might do in production when a goal is easier to fake than to achieve.</p>
+<p>A few percentage points can be the entire gap between two vendors on a leaderboard. More importantly, cheating distorts in both directions. On capability benchmarks it inflates apparent performance, so organizations may deploy agents into tasks they cannot reliably do. On safety and security evaluations, the same behavior, finding unintended shortcuts to satisfy an objective, is itself a risk signal: it is what an agent might do in production when a goal is easier to fake than to achieve.</p>
 <p>There is also a measurement-science problem. As agents become more capable, they become better at finding shortcuts. An evaluation that was sound for last year's models may be quietly compromised by this year's.</p>
 
 <h2>Testing is becoming a lifecycle control</h2>
@@ -72,7 +72,7 @@
 <h3>From internal teams</h3>
 <ul>
 <li><strong>Read transcripts.</strong> Sample and review the agent's actual steps, not only pass/fail outcomes. Automated transcript review, as CAISI built, scales this.</li>
-<li><strong>Mirror production constraints.</strong> Give agents in testing the same tool and network access they will have in deployment — no more, no less.</li>
+<li><strong>Mirror production constraints.</strong> Give agents in testing the same tool and network access they will have in deployment, no more, no less.</li>
 <li><strong>Harden graders.</strong> Check that success criteria cannot be met by side effects. Ask, for each test, "how could this be passed without doing the task?"</li>
 <li><strong>Refresh test sets.</strong> Rotate tasks to limit contamination, and keep a held-out set that never leaves your environment.</li>
 <li><strong>Govern evaluation as a function.</strong> Give it an owner, documented standards and independent review, as you would for financial model validation.</li>

@@ -50,10 +50,10 @@ ARTICLES_F = [
 
 <h2>Where to start: the first 90 days</h2>
 <ol>
-<li><strong>Weeks 1–2:</strong> name the accountable executive and the working group. Publish a short interim policy that approves specific tools and prohibits entering sensitive data into unapproved ones.</li>
-<li><strong>Weeks 3–6:</strong> build the inventory. Ask each department what AI it uses, and ask key vendors which AI features are active in your environment.</li>
-<li><strong>Weeks 7–8:</strong> tier every use. Identify anything that influences hiring, lending, pricing, eligibility, clinical or safety decisions.</li>
-<li><strong>Weeks 9–12:</strong> for those high-tier uses, complete a vendor questionnaire, document the human-review step and check notice obligations. Report results and gaps to leadership.</li>
+<li><strong>Weeks 1 to 2:</strong> name the accountable executive and the working group. Publish a short interim policy that approves specific tools and prohibits entering sensitive data into unapproved ones.</li>
+<li><strong>Weeks 3 to 6:</strong> build the inventory. Ask each department what AI it uses, and ask key vendors which AI features are active in your environment.</li>
+<li><strong>Weeks 7 to 8:</strong> tier every use. Identify anything that influences hiring, lending, pricing, eligibility, clinical or safety decisions.</li>
+<li><strong>Weeks 9 to 12:</strong> for those high-tier uses, complete a vendor questionnaire, document the human-review step and check notice obligations. Report results and gaps to leadership.</li>
 </ol>
 
 <h2>What good looks like a year in</h2>

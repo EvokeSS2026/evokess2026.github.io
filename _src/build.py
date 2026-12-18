@@ -143,13 +143,13 @@ def subscribe(p=""):
 def home():
     lead, rest = ARTS[0], ARTS[1:5]
     areas = [
-        ("Standards and frameworks", "NIST's SI RMF 2.0, the Cyber AI Profile, SP 800-53 overlays and ISO/IEC 42001 — what changes, and how to map existing programs to them.", "NIST & standards"),
+        ("Standards and frameworks", "NIST's SI RMF 2.0, the Cyber AI Profile, SP 800-53 overlays and ISO/IEC 42001: what changes, and how to map existing programs to them.", "NIST & standards"),
         ("Agentic AI governance", "Identity, delegated authority, oversight and evidence for AI systems that take actions on behalf of people and organizations.", "Agentic AI"),
         ("AI security", "Agent hijacking, model supply chain and the controls that bound the impact of failures that cannot yet be prevented.", "Security"),
         ("Regulation and policy", "The EU AI Act, U.S. state laws and federal preemption, translated into one operating model for multinational compliance.", "Regulation"),
-        ("Evaluation and assurance", "How to test AI systems credibly — and how to tell when a benchmark or vendor claim is measuring the wrong thing.", "Evaluation"),
+        ("Evaluation and assurance", "How to test AI systems credibly, and how to tell when a benchmark or vendor claim is measuring the wrong thing.", "Evaluation"),
         ("Strategy and operating models", "Practical governance for organizations of every size, from risk scoring and tiering to programs that fit the team you have.", "Strategy"),
-        ("AI engineering governance", "Controls built into the AI lifecycle itself — design, data, build, evaluation, release and change — so compliance evidence is produced by the work.", "Engineering"),
+        ("AI engineering governance", "Controls built into the AI lifecycle itself (design, data, build, evaluation, release and change), so compliance evidence is produced by the work.", "Engineering"),
     ]
     counts = {t: sum(1 for a in ARTS if a["topic"] == t) for _, _, t in areas}
     area_html = "".join(
@@ -179,7 +179,7 @@ def home():
 <div class="wrap">
 <div>
 <h1>Independent research for the governance of advanced AI.</h1>
-<p class="lede">{ORG} helps leaders turn fast-moving standards, regulation and evidence into governance programs that hold up — for the systems they run today and the agents they will deploy next.</p>
+<p class="lede">{ORG} helps leaders turn fast-moving standards, regulation and evidence into governance programs that hold up, for the systems they run today and the agents they will deploy next.</p>
 <div class="btns"><a class="btn" href="publications.html">Read our publications</a><a class="btn ghost" href="{CAL_URL}" target="_blank" rel="noopener">Book a briefing</a></div>
 </div>
 <div class="pic">{lattice()}</div>
@@ -566,7 +566,7 @@ def about():
 </div></section>
 
 <section class="blk"><div class="wrap">
-<p class="mission">Our mission is to help organizations adopt advanced AI with <em>governance that holds up</em> — to auditors, to regulators, to the public and to the evidence.</p>
+<p class="mission">Our mission is to help organizations adopt advanced AI with <em>governance that holds up</em>: to auditors, to regulators, to the public and to the evidence.</p>
 </div></section>
 
 <section class="blk alt"><div class="wrap two">

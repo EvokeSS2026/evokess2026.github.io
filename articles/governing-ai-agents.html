@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Governing agents | Evoke Strategic Solutions</title>
-<meta name="claude:search" content="Research article by Evoke Strategic Solutions: Governing agents: identity, delegation and accountability when software acts. AI agents turn model risk into operational risk. NIST&#x27;s agent standards work points toward a governance model built on identity, scoped authority and evidence — not on trusting the model to behave. Includes key takeaways, analysis and linked sources.">
-<meta name="description" content="AI agents turn model risk into operational risk. NIST&#x27;s agent standards work points toward a governance model built on identity, scoped authority and evidence — not on trusting the model to behave.">
+<meta name="claude:search" content="Research article by Evoke Strategic Solutions: Governing agents: identity, delegation and accountability when software acts. AI agents turn model risk into operational risk. NIST&#x27;s agent standards work points toward a governance model built on identity, scoped authority and evidence, not on trusting the model to behave. Includes key takeaways, analysis and linked sources.">
+<meta name="description" content="AI agents turn model risk into operational risk. NIST&#x27;s agent standards work points toward a governance model built on identity, scoped authority and evidence, not on trusting the model to behave.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Evoke Strategic Solutions publications" href="../feed.xml">
 <meta property="og:site_name" content="Evoke Strategic Solutions">
 <meta property="og:title" content="Governing agents | Evoke Strategic Solutions">
-<meta property="og:description" content="AI agents turn model risk into operational risk. NIST&#x27;s agent standards work points toward a governance model built on identity, scoped authority and evidence — not on trusting the model to behave.">
+<meta property="og:description" content="AI agents turn model risk into operational risk. NIST&#x27;s agent standards work points toward a governance model built on identity, scoped authority and evidence, not on trusting the model to behave.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="../assets/social-card.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -36,7 +36,7 @@
 <a class="back" href="../publications.html">← All publications</a>
 <span class="meta">Agentic AI · October 6, 2026 · 4 min read</span>
 <h1>Governing agents: identity, delegation and accountability when software acts</h1>
-<p class="dek">AI agents turn model risk into operational risk. NIST&#x27;s agent standards work points toward a governance model built on identity, scoped authority and evidence — not on trusting the model to behave.</p>
+<p class="dek">AI agents turn model risk into operational risk. NIST&#x27;s agent standards work points toward a governance model built on identity, scoped authority and evidence, not on trusting the model to behave.</p>
 <p class="by">Evoke Strategic Solutions Research</p>
 </div>
 </header>
@@ -47,17 +47,17 @@
 <p>Those are not new questions. They are the questions identity and access management, segregation of duties and audit have answered for human employees and service accounts for decades. The emerging consensus in the standards community is that agent governance should reuse those answers wherever possible.</p>
 
 <h2>What NIST is building</h2>
-<p>On February 17, 2026 NIST's Center for AI Standards and Innovation (CAISI) announced the AI Agent Standards Initiative. Its stated premise is that agents can now work autonomously for hours — writing code, managing calendars, making purchases — but that adoption is held back by a lack of confidence in their reliability and by poor interoperability with the systems they must touch. The initiative has three pillars: facilitating industry-led technical standards and U.S. participation in international standards bodies; fostering community-led open protocols for agents; and research into agent security, authentication and identity infrastructure.</p>
-<p>In parallel, the National Cybersecurity Center of Excellence (NCCoE) published a concept paper on February 5, 2026, <em>Accelerating the Adoption of Software and AI Agent Identity and Authorization</em>, and has since released a summary of public comments and a rolling online resource hub. Stakeholders broadly supported the paper's central idea: apply existing identity standards to agentic systems rather than build a separate identity stack. A follow-on NIST blog identified credential sharing — agents operating with a human's password or token — as one of the practices that creates the most serious problems, and noted emerging work such as Workload Identity in Multi-System Environments (WIMSE) and the Identity Assertion JWT Authorization Grant that extend today's delegation protocols.</p>
+<p>On February 17, 2026 NIST's Center for AI Standards and Innovation (CAISI) announced the AI Agent Standards Initiative. Its stated premise is that agents can now work autonomously for hours (writing code, managing calendars, making purchases) but that adoption is held back by a lack of confidence in their reliability and by poor interoperability with the systems they must touch. The initiative has three pillars: facilitating industry-led technical standards and U.S. participation in international standards bodies; fostering community-led open protocols for agents; and research into agent security, authentication and identity infrastructure.</p>
+<p>In parallel, the National Cybersecurity Center of Excellence (NCCoE) published a concept paper on February 5, 2026, <em>Accelerating the Adoption of Software and AI Agent Identity and Authorization</em>, and has since released a summary of public comments and a rolling online resource hub. Stakeholders broadly supported the paper's central idea: apply existing identity standards to agentic systems rather than build a separate identity stack. A follow-on NIST blog identified credential sharing (agents operating with a human's password or token) as one of the practices that creates the most serious problems, and noted emerging work such as Workload Identity in Multi-System Environments (WIMSE) and the Identity Assertion JWT Authorization Grant that extend today's delegation protocols.</p>
 <p>All of this remains voluntary guidance. But it is the clearest signal available of what "reasonable" agent governance will look like to auditors, insurers and regulators.</p>
 
 <h2>Govern by autonomy, not by model</h2>
 <p>Most AI inventories classify systems by model or vendor. For agents, the more useful axis is how much the system can do without a person in the loop. We use four tiers:</p>
 <div class="tiers">
-<div><b>Tier 1 — Assist</b><span>Drafts and recommends. A human takes every action.</span></div>
-<div><b>Tier 2 — Act with approval</b><span>Prepares actions; a human approves each one before execution.</span></div>
-<div><b>Tier 3 — Act within bounds</b><span>Executes autonomously inside a defined scope, budget and toolset; humans review exceptions and samples.</span></div>
-<div><b>Tier 4 — Orchestrate</b><span>Plans, delegates to other agents and acquires tools at run time. Highest assurance required.</span></div>
+<div><b>Tier 1: Assist</b><span>Drafts and recommends. A human takes every action.</span></div>
+<div><b>Tier 2: Act with approval</b><span>Prepares actions; a human approves each one before execution.</span></div>
+<div><b>Tier 3: Act within bounds</b><span>Executes autonomously inside a defined scope, budget and toolset; humans review exceptions and samples.</span></div>
+<div><b>Tier 4: Orchestrate</b><span>Plans, delegates to other agents and acquires tools at run time. Highest assurance required.</span></div>
 </div>
 <p>Controls should step up with each tier. A Tier 1 drafting assistant needs acceptable-use rules and data controls. A Tier 4 orchestrator needs the full apparatus below, plus pre-deployment adversarial testing.</p>
 
@@ -75,7 +75,7 @@
 <p>Logs must answer, for any consequential action: which agent, acting for whom, under which delegation, using which tool, based on which inputs. Traceable logging is the only way to reconstruct an incident or demonstrate compliance after the fact.</p>
 
 <h3>5. Human checkpoints where it counts</h3>
-<p>Not every action needs approval; that defeats the purpose. But actions that are irreversible, high-value, externally visible or legally significant — payments, deletions, external communications, contract acceptance, changes to permissions — should require a human decision regardless of tier. Overrides and approvals should be tracked, so you can show that oversight is real and not a rubber stamp.</p>
+<p>Not every action needs approval; that defeats the purpose. But actions that are irreversible, high-value, externally visible or legally significant (payments, deletions, external communications, contract acceptance, changes to permissions) should require a human decision regardless of tier. Overrides and approvals should be tracked, so you can show that oversight is real and not a rubber stamp.</p>
 
 <h2>Questions for the executive committee</h2>
 <ul>

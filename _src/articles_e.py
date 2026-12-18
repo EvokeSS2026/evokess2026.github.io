@@ -15,13 +15,13 @@ ARTICLES_E = [
 <p>Recruitment has become one of the most automated decisions most organizations make. CV parsers, ranking engines, video-interview scoring and chatbot pre-screens now sit between many applicants and a human recruiter. On November 11, 2026, Europe's data protection regulators signaled that they intend to look closely at how those tools are used.</p>
 
 <h2>What the EDPB decided</h2>
-<p>At its November plenary, the EDPB chose automated decision-making in recruitment — explicitly including AI-driven decision-making — as the subject of its sixth Coordinated Enforcement Framework (CEF) action. The CEF is the mechanism through which national data protection authorities work on a single shared priority at the same time, using common questionnaires and methods, before the Board publishes consolidated findings.</p>
+<p>At its November plenary, the EDPB chose automated decision-making in recruitment, explicitly including AI-driven decision-making, as the subject of its sixth Coordinated Enforcement Framework (CEF) action. The CEF is the mechanism through which national data protection authorities work on a single shared priority at the same time, using common questionnaires and methods, before the Board publishes consolidated findings.</p>
 <p>The 2027 action will focus on two sets of rights under the GDPR in the context of candidate screening: the right not to be subject to a decision based solely on automated processing that significantly affects the individual (Article 22), and the related right of access to meaningful information about the logic involved. National authorities will join on a voluntary basis, and the action is scheduled to launch during 2027.</p>
 <p>Several authorities are already moving. France's CNIL made recruitment one of its 2026 control priorities, covering automated systems, information given to candidates and data retention, with a focus on large employers and recruitment firms.</p>
 
 <h2>Why this matters before the AI Act bites</h2>
 <p>Much of the commentary on AI in hiring has focused on the EU AI Act, which classifies systems used to analyze, filter or evaluate job candidates as high-risk. Under the Digital Omnibus, those obligations now apply from December 2, 2027 (see <a href="eu-ai-act-digital-omnibus.html">our analysis of the omnibus</a>). The EDPB's decision is a reminder that the GDPR has applied to automated hiring decisions since 2018. A screening tool that rejects candidates without meaningful human involvement needs a lawful basis under Article 22 today, not in 2027.</p>
-<p>That lawful basis is narrow. Solely automated decisions with significant effects are permitted only where necessary for a contract, authorized by law, or based on explicit consent — and practitioners note that consent is hard to rely on when an applicant cannot be considered without giving it, and that efficiency alone does not establish necessity.</p>
+<p>That lawful basis is narrow. Solely automated decisions with significant effects are permitted only where necessary for a contract, authorized by law, or based on explicit consent, and practitioners note that consent is hard to rely on when an applicant cannot be considered without giving it, and that efficiency alone does not establish necessity.</p>
 
 <h2>Where employers are exposed</h2>
 <h3>"Preparing" a decision can be making it</h3>
@@ -55,7 +55,7 @@ ARTICLES_E = [
 {
 "slug": "occ-fca-agentic-ai-financial-services",
 "title": "Financial regulators draw the line on AI agents: what the OCC and FCA now expect",
-"dek": "In November, U.S. bank supervisors and the UK's conduct regulator each set out how they will look at AI agents. Neither created new rules. Both made clear that autonomy raises the bar for control, oversight and accountability — and that responsibility stays with the firm.",
+"dek": "In November, U.S. bank supervisors and the UK's conduct regulator each set out how they will look at AI agents. Neither created new rules. Both made clear that autonomy raises the bar for control, oversight and accountability, and that responsibility stays with the firm.",
 "date": "2026-12-08",
 "topic": "Agentic AI",
 "takeaways": [
@@ -69,7 +69,7 @@ ARTICLES_E = [
 <p>Financial services is where AI agents meet money most directly: agents that move funds, initiate payments, arrange credit or make investment-related decisions. In the space of three weeks this November, supervisors on both sides of the Atlantic set out how they will assess them.</p>
 
 <h2>The OCC: an examiner's lens for AI</h2>
-<p>On November 4, 2026 the Office of the Comptroller of the Currency issued Bulletin 2026-54 and an accompanying supervisory framework on banks' use of AI — termed "Super Intelligence" in line with current federal terminology. Commentators have described it as the first federal banking agency guidance specifically addressing how examiners should review banks' AI use. The framework is an examiner resource: it creates no new supervisory expectations or enforceable standards, and banks are not expected to use it for self-assessment. But it shows clearly what examiners will ask.</p>
+<p>On November 4, 2026 the Office of the Comptroller of the Currency issued Bulletin 2026-54 and an accompanying supervisory framework on banks' use of AI, termed "Super Intelligence" in line with current federal terminology. Commentators have described it as the first federal banking agency guidance specifically addressing how examiners should review banks' AI use. The framework is an examiner resource: it creates no new supervisory expectations or enforceable standards, and banks are not expected to use it for self-assessment. But it shows clearly what examiners will ask.</p>
 <p>The framework organizes evaluation around six pillars:</p>
 <div class="tiers three">
 <div><b>Purpose</b><span>What the system or agent is authorized to do.</span></div>
@@ -79,7 +79,7 @@ ARTICLES_E = [
 <div><b>Resilience</b><span>Detecting, containing and recovering from failures while keeping critical operations running.</span></div>
 <div><b>Assurance</b><span>Evidence that controls keep working: testing, documentation, independent review and third-party oversight.</span></div>
 </div>
-<p>It also offers an illustrative risk-tiering method, weighing factors such as the consequences of a decision, reversibility, customer and financial impact, autonomy, data sensitivity, explainability and provenance — from critical uses such as autonomous payment agents to low-risk internal productivity tools. For agentic systems it points to controls including circuit breakers, rate limits, restricted permissions, fallback procedures and the ability to suspend or terminate an agent, with human approval or monitoring calibrated to consequence and reversibility.</p>
+<p>It also offers an illustrative risk-tiering method, weighing factors such as the consequences of a decision, reversibility, customer and financial impact, autonomy, data sensitivity, explainability and provenance, from critical uses such as autonomous payment agents to low-risk internal productivity tools. For agentic systems it points to controls including circuit breakers, rate limits, restricted permissions, fallback procedures and the ability to suspend or terminate an agent, with human approval or monitoring calibrated to consequence and reversibility.</p>
 <p>Three points stand out. First, examiners should not treat AI as a separate risk category; its risks belong inside existing operational, compliance, credit, model, cyber, privacy and third-party frameworks. Second, the framework notes that conventional model validation may not be sufficient for non-deterministic, frequently changing or third-party foundation models. Third, a nominal approval step is not oversight: reviewers need the expertise, information, authority and capacity to reject or halt actions.</p>
 
 <h2>The FCA: responsibility stays with the firm</h2>
@@ -88,7 +88,7 @@ ARTICLES_E = [
 <li>Regulated firms and their senior managers remain responsible for regulatory obligations, whether they build agentic AI, deploy it or rely on a third-party provider.</li>
 <li>Firms must show they understand the systems they use, the autonomy those systems have, the risks they create and the controls needed to manage them in real time and under stress.</li>
 <li>Under the Senior Managers and Certification Regime, senior managers should understand AI risks in their area, provide effective oversight and challenge deployment.</li>
-<li>Technology providers and social media platforms launching agentic products in the UK must consider whether they are carrying on regulated activities — describing a business as a technology provider does not remove the perimeter question.</li>
+<li>Technology providers and social media platforms launching agentic products in the UK must consider whether they are carrying on regulated activities; describing a business as a technology provider does not remove the perimeter question.</li>
 <li>AI providers should help consumers understand the limits of financial information their models generate.</li>
 </ul>
 <p>The FCA also asks firms to think about the reverse case: customers' own agents interacting with the firm. How does a firm know it is dealing with an agent, what consent is in place, what the agent is authorized to do, and how the customer gets help when something goes wrong?</p>
@@ -106,7 +106,7 @@ ARTICLES_E = [
 
 <h2>What firms should be able to show</h2>
 <ol>
-<li><strong>A defined mandate for every agent:</strong> the actions it may take, on which systems, with what limits — the "purpose" pillar in practice (see <a href="governing-ai-agents.html">Governing agents</a>).</li>
+<li><strong>A defined mandate for every agent:</strong> the actions it may take, on which systems, with what limits: the "purpose" pillar in practice (see <a href="governing-ai-agents.html">Governing agents</a>).</li>
 <li><strong>Stop mechanisms that work:</strong> circuit breakers, rate and value limits, and a tested ability to suspend an agent quickly.</li>
 <li><strong>Oversight with teeth:</strong> reviewers who can and do reject actions, with overrides tracked.</li>
 <li><strong>Adversarial testing:</strong> including for manipulation through untrusted content (see <a href="agent-hijacking-governance.html">Agent hijacking is a governance problem</a>).</li>
@@ -142,9 +142,9 @@ ARTICLES_E = [
 <p>Most of the attention on the EU AI Act this year has gone to what was postponed. The Digital Omnibus pushed high-risk obligations to December 2027 and August 2028 (see <a href="eu-ai-act-digital-omnibus.html">our analysis</a>). But the omnibus also brought some obligations forward or added new ones, and two of them took effect on December 2, 2026.</p>
 
 <h2>1. The marking deadline for existing generative AI systems</h2>
-<p>Article 50(2) of the AI Act requires providers of AI systems that generate synthetic audio, images, video or text — including general-purpose systems — to mark outputs in a machine-readable format so they can be detected as artificially generated, using technical solutions that are effective, interoperable, robust and reliable as far as technically feasible.</p>
+<p>Article 50(2) of the AI Act requires providers of AI systems that generate synthetic audio, images, video or text, including general-purpose systems, to mark outputs in a machine-readable format so they can be detected as artificially generated, using technical solutions that are effective, interoperable, robust and reliable as far as technically feasible.</p>
 <p>That duty has applied since August 2, 2026 to systems placed on the market from that date. Systems already on the market had a transitional period under new Article 111(4), which ended on December 2. From this week, legacy generative systems are held to the same standard as new ones.</p>
-<p>A few boundaries are worth knowing. Assistive editing functions, and systems that do not substantially alter the input or its meaning, are outside the marking duty. The other Article 50 obligations — including deployers' duty to disclose deepfakes and AI-generated text published to inform the public on matters of public interest — have applied since August 2 with no transition. The Commission's Code of Practice on transparency of AI-generated content is voluntary, but adherence is recognized as an adequate way to demonstrate compliance; providers that do not sign must show compliance by other means.</p>
+<p>A few boundaries are worth knowing. Assistive editing functions, and systems that do not substantially alter the input or its meaning, are outside the marking duty. The other Article 50 obligations, including deployers' duty to disclose deepfakes and AI-generated text published to inform the public on matters of public interest, have applied since August 2 with no transition. The Commission's Code of Practice on transparency of AI-generated content is voluntary, but adherence is recognized as an adequate way to demonstrate compliance; providers that do not sign must show compliance by other means.</p>
 
 <h2>2. Two new prohibited practices</h2>
 <p>The omnibus added two prohibitions to Article 5:</p>

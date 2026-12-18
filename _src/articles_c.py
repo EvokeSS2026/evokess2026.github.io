@@ -13,7 +13,7 @@ ARTICLES_C = [
   "Enforcement is by the Attorney General only, with a 60-day cure period for non-knowing, non-repeated violations until 2030. Pending litigation may affect timing, but it is not a reason to delay."
 ],
 "body": """
-<p>Two weeks from now, Colorado becomes the first state to apply a general-purpose law to automated decision-making across employment, lending, housing, insurance, education, health care and public benefits. The law is not the one Colorado passed in 2024. As we described in <a href="state-ai-laws-preemption-colorado.html">our earlier analysis</a>, SB 26-189 replaced the original Colorado AI Act in May 2026 with a narrower regime built on transparency and consumer rights instead of a general duty of care. But narrower is not the same as light. The Attorney General's final rules, adopted on November 19, 2026, turn the statute's rights into detailed, deadline-driven processes — and their definition of when a tool "materially influences" a decision will pull in more systems than many organizations expect.</p>
+<p>Two weeks from now, Colorado becomes the first state to apply a general-purpose law to automated decision-making across employment, lending, housing, insurance, education, health care and public benefits. The law is not the one Colorado passed in 2024. As we described in <a href="state-ai-laws-preemption-colorado.html">our earlier analysis</a>, SB 26-189 replaced the original Colorado AI Act in May 2026 with a narrower regime built on transparency and consumer rights instead of a general duty of care. But narrower is not the same as light. The Attorney General's final rules, adopted on November 19, 2026, turn the statute's rights into detailed, deadline-driven processes, and their definition of when a tool "materially influences" a decision will pull in more systems than many organizations expect.</p>
 
 <h2>The timeline</h2>
 <div class="tiers four">
@@ -33,11 +33,11 @@ ARTICLES_C = [
 <li>the output <strong>ranks, scores, classifies, recommends or draws an inference</strong> about the individual; and</li>
 <li>the decision-maker <strong>reviews it, uses it to screen data, or relies on it without human involvement</strong>.</li>
 </ol>
-<p>The presumption can be rebutted, but the routes are narrow. The organization can show the output was a de minimis factor. A hard cut-off rebuttal must be documented before the decision and cannot itself be derived from the tool's output. An independent-review rebuttal requires that the human decision-maker had the time reasonably needed to review all relevant evidence. And — the point most likely to surprise compliance teams — the fact that a human makes the final decision, or reviews the tool's inputs, does not on its own defeat the presumption. Deciding against the tool's recommendation remains evidence that it did not materially influence the outcome.</p>
+<p>The presumption can be rebutted, but the routes are narrow. The organization can show the output was a de minimis factor. A hard cut-off rebuttal must be documented before the decision and cannot itself be derived from the tool's output. An independent-review rebuttal requires that the human decision-maker had the time reasonably needed to review all relevant evidence. And, most surprising for many compliance teams, the fact that a human makes the final decision, or reviews the tool's inputs, does not on its own defeat the presumption. Deciding against the tool's recommendation remains evidence that it did not materially influence the outcome.</p>
 <p>In practice, any vendor tool that scores job applicants, ranks loan files, flags insurance claims or prioritizes benefit applications should be treated as in scope unless you can document why it is not.</p>
 
 <h2>What developers must do</h2>
-<p>Developers of covered ADMT — where the tool was marketed or licensed for consequential decisions — must give deployers documentation covering intended uses, known harmful or inappropriate uses, limitations and risks, categories of training data, instructions for use and monitoring, and information that supports human review. They must notify deployers of material updates within a reasonable time. The final rules add a useful clarification: handing over this documentation does not by itself establish that the tool materially influences decisions or that a decision is consequential.</p>
+<p>Developers of covered ADMT, where the tool was marketed or licensed for consequential decisions, must give deployers documentation covering intended uses, known harmful or inappropriate uses, limitations and risks, categories of training data, instructions for use and monitoring, and information that supports human review. They must notify deployers of material updates within a reasonable time. The final rules add a useful clarification: handing over this documentation does not by itself establish that the tool materially influences decisions or that a decision is consequential.</p>
 
 <h2>What deployers must do</h2>
 <table class="stack">
@@ -64,7 +64,7 @@ ARTICLES_C = [
 
 <h2>The two-week list</h2>
 <ol>
-<li><strong>Inventory tools that score, rank, classify, recommend or infer</strong> in the seven decision domains — including vendor tools embedded in HR, lending, claims and benefits platforms.</li>
+<li><strong>Inventory tools that score, rank, classify, recommend or infer</strong> in the seven decision domains, including vendor tools embedded in HR, lending, claims and benefits platforms.</li>
 <li><strong>Apply the presumption honestly.</strong> For each tool you treat as out of scope, write down why, before January 1. A pre-documented hard cut-off or a genuinely independent review process is evidence; a human signature on the final decision is not.</li>
 <li><strong>Publish pre-use notices</strong> in application flows, portals and job postings.</li>
 <li><strong>Build the adverse-outcome template</strong> and the 15-day information-request workflow, including named data sources from every vendor.</li>
@@ -73,7 +73,7 @@ ARTICLES_C = [
 <li><strong>Set three-year retention</strong> for review records and developer disclosures.</li>
 <li><strong>Brief leadership</strong> on residual risk, the cure period and the litigation, so decisions about borderline tools are made at the right level.</li>
 </ol>
-<p>Colorado's rewrite was widely described as a retreat. For organizations that make high-volume decisions about people, it may prove the opposite: the first law in the country that requires them to explain, on a deadline, how their tools shaped a decision — and to put a human with real authority in a position to change it.</p>
+<p>Colorado's rewrite was widely described as a retreat. For organizations that make high-volume decisions about people, it may prove the opposite: the first law in the country that requires them to explain, on a deadline, how their tools shaped a decision, and to put a human with real authority in a position to change it.</p>
 """,
 "refs": [
   ("Colorado Department of Law, cover letter on filing of final ADMT and Chatbot Safety Act rules, December 11, 2026", "https://coag.gov/app/uploads/2026/12/2026.12.11-ADMT-Chatbot-Cover-Letter_.pdf"),

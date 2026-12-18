@@ -24,3 +24,6 @@
 ## Files
 - Add each new article as its own file: `_src/articles_YYYYMMDD.py` containing `ARTICLES_YYYYMMDD = [ {...} ]`, with keys slug, title, dek, date (YYYY-MM-DD), topic, takeaways, body, refs.
 - Build into the repository root with `python3 _src/build.py "$PWD"` from the repository root. The build updates the home page, publications page, footers and the RSS feed automatically.
+
+## Punctuation
+- Never use em dashes (—) or en dashes (–). Use commas, parentheses, colons or separate sentences instead, and write number ranges with "to" (for example, "Days 1 to 30").

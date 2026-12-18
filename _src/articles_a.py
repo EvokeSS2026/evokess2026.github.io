@@ -12,7 +12,7 @@ ARTICLES_A = [
   "Public comments are due February 8, 2027. Firms that rely on the framework for audit or procurement have a narrow window to shape it."
 ],
 "body": """
-<p>When NIST published the AI Risk Management Framework in January 2023, it became the default vocabulary for AI governance in the United States: regulators cited it, procurement teams demanded it and boards learned its four verbs — Govern, Map, Measure, Manage. On December 9, 2026 NIST released the first full revision as an initial public draft. The renaming is what drew the headlines: in line with Executive Order 14434 of September 29, 2026, which directs executive agencies to use "Super Intelligence" in place of "Artificial Intelligence" in non-statutory documents, the framework is now the <em>Super Intelligence</em> Risk Management Framework, or SI RMF 2.0.</p>
+<p>When NIST published the AI Risk Management Framework in January 2023, it became the default vocabulary for AI governance in the United States: regulators cited it, procurement teams demanded it and boards learned its four verbs: Govern, Map, Measure, Manage. On December 9, 2026 NIST released the first full revision as an initial public draft. The renaming is what drew the headlines: in line with Executive Order 14434 of September 29, 2026, which directs executive agencies to use "Super Intelligence" in place of "Artificial Intelligence" in non-statutory documents, the framework is now the <em>Super Intelligence</em> Risk Management Framework, or SI RMF 2.0.</p>
 <p>For practitioners the name matters less than the content. The draft is deliberately conservative in structure and noticeably different in tone. Read closely, it tells you where federal expectations about AI risk are heading for the next several years.</p>
 
 <h2>The skeleton survives intact</h2>
@@ -30,7 +30,7 @@ ARTICLES_A = [
 <p>For the first time the framework speaks directly to systems that take actions. It calls for clear scope constraints, traceable logging and permission controls such as identity management and least-privilege design, and it points to CSF 2.0 and NIST's guidance on adversarial machine learning and secure generative AI development. Appendix B flags agentic and generative systems as areas that may need further guidelines, so expect more here. (We examine agent governance in depth in <a href="governing-ai-agents.html">Governing agents</a>.)</p>
 
 <h3>4. Accountability moves up to the board</h3>
-<p>Executive accountability becomes explicit, and the board of directors is named as part of governance and oversight. Human oversight is also sharpened: MAP 2.2 addresses human-in-the-loop protocols, MEASURE 3.3 asks organizations to track overrides, and a new appendix covers human–SI teaming.</p>
+<p>Executive accountability becomes explicit, and the board of directors is named as part of governance and oversight. Human oversight is also sharpened: MAP 2.2 addresses human-in-the-loop protocols, MEASURE 3.3 asks organizations to track overrides, and a new appendix covers teaming between people and SI systems.</p>
 
 <h3>5. Third parties carry more of the weight</h3>
 <p>GOVERN 6 now addresses closing transparency gaps with vendors and running TEVV on external products. MANAGE 3.2 covers monitoring changes to pre-trained models, and MAP 4.1 brings intellectual-property infringement risk into scope. For most enterprises, whose AI exposure is overwhelmingly bought rather than built, this may be the most operationally significant part of the revision.</p>
@@ -56,7 +56,7 @@ ARTICLES_A = [
 <li><strong>Keep bias testing scoped to your legal exposure,</strong> not to the narrowest framework text, and document the reasoning.</li>
 <li><strong>Comment.</strong> NIST is accepting comments until February 8, 2027. Organizations that rely on the framework for audit, insurance or procurement have a direct interest in how the final text treats agents, third parties and measurement.</li>
 </ol>
-<p>The draft also discloses that a generative AI model assisted in drafting it — a small detail, but a telling one. The standard-setters are now using the technology they standardize. Governance programs should assume the same of their vendors, and ask.</p>
+<p>The draft also discloses that a generative AI model assisted in drafting it: a small detail, but a telling one. The standard-setters are now using the technology they standardize. Governance programs should assume the same of their vendors, and ask.</p>
 """,
 "refs": [
   ("NIST, Super Intelligence Risk Management Framework 2.0, Initial Public Draft (SP 2400-101 ipd)", "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf"),
@@ -84,7 +84,7 @@ ARTICLES_A = [
 <h2>The federal campaign</h2>
 <p>The federal approach has several parts. Executive Order 14365, <em>Ensuring a National Policy Framework for Artificial Intelligence</em>, signed on December 11, 2025, directed the Attorney General to stand up an AI Litigation Task Force. The Attorney General's memorandum of January 9, 2026 gave the task force a single job: challenge state AI laws on the grounds that they unconstitutionally burden interstate commerce, are preempted by federal regulation or are otherwise unlawful. The order also tied access to some federal broadband funding to states avoiding what the administration regards as onerous AI laws, and asked the Commerce Department to evaluate which state laws fall into that category.</p>
 <p>On March 20, 2026 the White House released a National Policy Framework for AI with legislative recommendations to Congress for a unified federal regime. In June 2026 Representatives Jay Obernolte and Lori Trahan circulated a bipartisan discussion draft, the Great American AI Act, as the latest attempt at a nationwide framework.</p>
-<p>What none of this has done is preempt anything yet. An executive order cannot repeal a state statute. The litigation theories — dormant Commerce Clause, implied preemption, First Amendment — are, in the view of many practitioners, plausible in the abstract but largely untested against AI laws specifically. Observers have projected that challenges will take two to three years to resolve.</p>
+<p>What none of this has done is preempt anything yet. An executive order cannot repeal a state statute. The litigation theories, dormant Commerce Clause, implied preemption, First Amendment, are, in the view of many practitioners, plausible in the abstract but largely untested against AI laws specifically. Observers have projected that challenges will take two to three years to resolve.</p>
 
 <h2>Colorado blinks, but does not fold</h2>
 <p>Colorado's 2024 AI Act was the country's first comprehensive state AI statute, modelled loosely on the EU's risk-based approach. It drew immediate industry opposition, was delayed once to June 30, 2026, and was named in the December 2025 executive order. In April 2026 xAI sued to block its enforcement.</p>
@@ -94,7 +94,7 @@ ARTICLES_A = [
 <tbody>
 <tr><td>Scope</td><td>"High-risk" AI systems that are a substantial factor in consequential decisions</td><td>Automated decision-making technology used to materially influence a consequential decision</td></tr>
 <tr><td>Core duty</td><td>Affirmative duty of care to avoid algorithmic discrimination</td><td>Removed; existing anti-discrimination law applies to ADMT</td></tr>
-<tr><td>Emphasis</td><td>Risk management programs and impact assessments</td><td>Transparency, disclosure, consumer rights and vendor–deployer obligations</td></tr>
+<tr><td>Emphasis</td><td>Risk management programs and impact assessments</td><td>Transparency, disclosure, consumer rights and vendor and deployer obligations</td></tr>
 <tr><td>Carve-outs</td><td>Limited</td><td>Key exceptions for HIPAA-covered entities and FDA-regulated devices</td></tr>
 <tr><td>Enforcement</td><td>Attorney General; deceptive trade practice</td><td>Attorney General; deceptive trade practice; no private right of action</td></tr>
 <tr><td>Effective</td><td>June 30, 2026 (never took effect)</td><td>January 1, 2027</td></tr>
@@ -131,7 +131,7 @@ ARTICLES_A = [
 {
 "slug": "governing-ai-agents",
 "title": "Governing agents: identity, delegation and accountability when software acts",
-"dek": "AI agents turn model risk into operational risk. NIST's agent standards work points toward a governance model built on identity, scoped authority and evidence — not on trusting the model to behave.",
+"dek": "AI agents turn model risk into operational risk. NIST's agent standards work points toward a governance model built on identity, scoped authority and evidence, not on trusting the model to behave.",
 "date": "2026-10-06",
 "topic": "Agentic AI",
 "takeaways": [
@@ -145,17 +145,17 @@ ARTICLES_A = [
 <p>Those are not new questions. They are the questions identity and access management, segregation of duties and audit have answered for human employees and service accounts for decades. The emerging consensus in the standards community is that agent governance should reuse those answers wherever possible.</p>
 
 <h2>What NIST is building</h2>
-<p>On February 17, 2026 NIST's Center for AI Standards and Innovation (CAISI) announced the AI Agent Standards Initiative. Its stated premise is that agents can now work autonomously for hours — writing code, managing calendars, making purchases — but that adoption is held back by a lack of confidence in their reliability and by poor interoperability with the systems they must touch. The initiative has three pillars: facilitating industry-led technical standards and U.S. participation in international standards bodies; fostering community-led open protocols for agents; and research into agent security, authentication and identity infrastructure.</p>
-<p>In parallel, the National Cybersecurity Center of Excellence (NCCoE) published a concept paper on February 5, 2026, <em>Accelerating the Adoption of Software and AI Agent Identity and Authorization</em>, and has since released a summary of public comments and a rolling online resource hub. Stakeholders broadly supported the paper's central idea: apply existing identity standards to agentic systems rather than build a separate identity stack. A follow-on NIST blog identified credential sharing — agents operating with a human's password or token — as one of the practices that creates the most serious problems, and noted emerging work such as Workload Identity in Multi-System Environments (WIMSE) and the Identity Assertion JWT Authorization Grant that extend today's delegation protocols.</p>
+<p>On February 17, 2026 NIST's Center for AI Standards and Innovation (CAISI) announced the AI Agent Standards Initiative. Its stated premise is that agents can now work autonomously for hours (writing code, managing calendars, making purchases) but that adoption is held back by a lack of confidence in their reliability and by poor interoperability with the systems they must touch. The initiative has three pillars: facilitating industry-led technical standards and U.S. participation in international standards bodies; fostering community-led open protocols for agents; and research into agent security, authentication and identity infrastructure.</p>
+<p>In parallel, the National Cybersecurity Center of Excellence (NCCoE) published a concept paper on February 5, 2026, <em>Accelerating the Adoption of Software and AI Agent Identity and Authorization</em>, and has since released a summary of public comments and a rolling online resource hub. Stakeholders broadly supported the paper's central idea: apply existing identity standards to agentic systems rather than build a separate identity stack. A follow-on NIST blog identified credential sharing (agents operating with a human's password or token) as one of the practices that creates the most serious problems, and noted emerging work such as Workload Identity in Multi-System Environments (WIMSE) and the Identity Assertion JWT Authorization Grant that extend today's delegation protocols.</p>
 <p>All of this remains voluntary guidance. But it is the clearest signal available of what "reasonable" agent governance will look like to auditors, insurers and regulators.</p>
 
 <h2>Govern by autonomy, not by model</h2>
 <p>Most AI inventories classify systems by model or vendor. For agents, the more useful axis is how much the system can do without a person in the loop. We use four tiers:</p>
 <div class="tiers">
-<div><b>Tier 1 — Assist</b><span>Drafts and recommends. A human takes every action.</span></div>
-<div><b>Tier 2 — Act with approval</b><span>Prepares actions; a human approves each one before execution.</span></div>
-<div><b>Tier 3 — Act within bounds</b><span>Executes autonomously inside a defined scope, budget and toolset; humans review exceptions and samples.</span></div>
-<div><b>Tier 4 — Orchestrate</b><span>Plans, delegates to other agents and acquires tools at run time. Highest assurance required.</span></div>
+<div><b>Tier 1: Assist</b><span>Drafts and recommends. A human takes every action.</span></div>
+<div><b>Tier 2: Act with approval</b><span>Prepares actions; a human approves each one before execution.</span></div>
+<div><b>Tier 3: Act within bounds</b><span>Executes autonomously inside a defined scope, budget and toolset; humans review exceptions and samples.</span></div>
+<div><b>Tier 4: Orchestrate</b><span>Plans, delegates to other agents and acquires tools at run time. Highest assurance required.</span></div>
 </div>
 <p>Controls should step up with each tier. A Tier 1 drafting assistant needs acceptable-use rules and data controls. A Tier 4 orchestrator needs the full apparatus below, plus pre-deployment adversarial testing.</p>
 
@@ -173,7 +173,7 @@ ARTICLES_A = [
 <p>Logs must answer, for any consequential action: which agent, acting for whom, under which delegation, using which tool, based on which inputs. Traceable logging is the only way to reconstruct an incident or demonstrate compliance after the fact.</p>
 
 <h3>5. Human checkpoints where it counts</h3>
-<p>Not every action needs approval; that defeats the purpose. But actions that are irreversible, high-value, externally visible or legally significant — payments, deletions, external communications, contract acceptance, changes to permissions — should require a human decision regardless of tier. Overrides and approvals should be tracked, so you can show that oversight is real and not a rubber stamp.</p>
+<p>Not every action needs approval; that defeats the purpose. But actions that are irreversible, high-value, externally visible or legally significant (payments, deletions, external communications, contract acceptance, changes to permissions) should require a human decision regardless of tier. Overrides and approvals should be tracked, so you can show that oversight is real and not a rubber stamp.</p>
 
 <h2>Questions for the executive committee</h2>
 <ul>
@@ -207,10 +207,10 @@ ARTICLES_A = [
   "Organizations with mature SP 800-53 or CSF programs should treat AI as a scope extension of those programs, not a separate compliance track."
 ],
 "body": """
-<p>Ask a chief information security officer how to secure AI and you will often hear that there is no standard yet. That was true in 2023. It is much less true now. Over the past eighteen months NIST has been assembling a coherent, if still partly draft, stack of AI security guidance — and its defining feature is that it is built on frameworks most large organizations already use.</p>
+<p>Ask a chief information security officer how to secure AI and you will often hear that there is no standard yet. That was true in 2023. It is much less true now. Over the past eighteen months NIST has been assembling a coherent, if still partly draft, stack of AI security guidance, and its defining feature is that it is built on frameworks most large organizations already use.</p>
 
 <h2>Layer 1: CSF 2.0 sets the outcomes</h2>
-<p>The Cybersecurity Framework 2.0 describes what good security looks like in six functions — Govern, Identify, Protect, Detect, Respond and Recover — without prescribing how to achieve it. It is the common language between security teams, executives and boards. NIST's AI security work deliberately plugs into it rather than replacing it.</p>
+<p>The Cybersecurity Framework 2.0 describes what good security looks like in six functions (Govern, Identify, Protect, Detect, Respond and Recover) without prescribing how to achieve it. It is the common language between security teams, executives and boards. NIST's AI security work deliberately plugs into it rather than replacing it.</p>
 
 <h2>Layer 2: the Cyber AI Profile sets the priorities</h2>
 <p>On December 16, 2025 the NCCoE released the preliminary draft of NIST IR 8596, the <em>Cybersecurity Framework Profile for Artificial Intelligence</em>. A community profile tailors CSF outcomes to a sector or technology; NIST has published them for manufacturing, financial services and telecommunications, among others. This one emerged from a year of work with a community of interest that NIST says grew to more than 6,500 participants.</p>
@@ -223,7 +223,7 @@ ARTICLES_A = [
 <p>The draft proposed a three-level prioritization of CSF outcomes for each focus area. Comments closed on January 30, 2026, after a workshop on January 14, and NIST ran a series of community working sessions through spring 2026. Discussion papers from those sessions show the direction of travel: stronger treatment of the AI supply chain as foundational, and more role-specific guidance tied to the different actors in the AI lifecycle. NIST envisions CSF 2.0, the AI risk management framework and the Cyber AI Profile being used together.</p>
 
 <h2>Layer 3: SP 800-53 overlays set the controls</h2>
-<p>Outcomes and priorities still need controls. That is the job of the SP 800-53 control overlays project. An overlay takes the familiar SP 800-53 control catalog and tailors it — selecting, modifying and supplementing controls and setting parameter values — for a specific technology or use case. The project draws on SP 800-218A (secure development for generative AI), draft NIST AI 800-1 and NIST AI 100-2e2025, the adversarial machine learning taxonomy.</p>
+<p>Outcomes and priorities still need controls. That is the job of the SP 800-53 control overlays project. An overlay takes the familiar SP 800-53 control catalog and tailors it (selecting, modifying and supplementing controls and setting parameter values) for a specific technology or use case. The project draws on SP 800-218A (secure development for generative AI), draft NIST AI 800-1 and NIST AI 100-2e2025, the adversarial machine learning taxonomy.</p>
 <p>The concept paper, issued in August 2025, proposed overlays for several use cases, including generative AI, predictive AI and single- and multi-agent systems. In January 2026 NIST released an annotated outline for the first overlay, on using and fine-tuning predictive AI, with feedback requested by February 13, 2026. On October 20, 2026 the project was renamed from Control Overlays for Securing AI Systems (COSAiS) to Control Overlays for Super Intelligence Systems (COSIS), following the executive order on terminology; previously issued documents were not altered. As with the rest of the stack, use of the overlays is voluntary.</p>
 
 <h2>How the layers fit together</h2>
@@ -237,7 +237,7 @@ ARTICLES_A = [
 </tbody></table>
 
 <h2>What this means in practice</h2>
-<p><strong>Extend, don't duplicate.</strong> If you already assess systems against SP 800-53 — as federal agencies and many contractors do — AI systems should enter that process as a new class of system with additional controls, not as a parallel AI compliance program. The same applies to CSF-based programs.</p>
+<p><strong>Extend, don't duplicate.</strong> If you already assess systems against SP 800-53, as federal agencies and many contractors do, AI systems should enter that process as a new class of system with additional controls, not as a parallel AI compliance program. The same applies to CSF-based programs.</p>
 <p><strong>Start with the supply chain.</strong> Most enterprise AI risk sits in models, datasets and services bought from others. The community's push to strengthen supply-chain content in the Cyber AI Profile mirrors the growing weight NIST's AI guidance places on third-party risk.</p>
 <p><strong>Plan for agents now.</strong> The agent use cases in the overlay concept paper, the NCCoE identity project and CAISI's AI Agent Standards Initiative all point the same way: agents are treated as privileged software identities, subject to least privilege and full audit. Build that assumption into architecture reviews today.</p>
 <p><strong>Watch the drafts, but act on the direction.</strong> Specific control language will change before final publication. The architecture will not. Teams that align now will absorb the final documents as minor updates.</p>
