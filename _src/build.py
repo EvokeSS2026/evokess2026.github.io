@@ -77,7 +77,7 @@ LOGO = ('<svg viewBox="0 0 64 64" aria-hidden="true" class="mark"><rect width="6
 # ---------- shared page shell ----------
 def page(title, search, body, depth=0, active="", desc="", ogtype="website"):
     p = "../" * depth
-    nav = [("index.html#research", "Research areas", "research"), ("publications.html", "Publications", "pubs"), ("news.html", "News", "news"),
+    nav = [("services.html", "Services", "services"), ("index.html#research", "Research areas", "research"), ("publications.html", "Publications", "pubs"), ("news.html", "News", "news"),
            ("about.html", "About", "about"), ("index.html#contact", "Contact", "contact")]
     navh = "".join(f'<a href="{p}{h}"{" aria-current=page" if k==active else ""}>{t}</a>' for h, t, k in nav)
     return f"""<!DOCTYPE html>
@@ -119,7 +119,7 @@ def page(title, search, body, depth=0, active="", desc="", ogtype="website"):
 <div class="wrap fgrid">
 <div><a class="brand" href="{p}index.html">{LOGO}<span><b>Evoke</b> Strategic Solutions</span></a>
 <p>Independent research and advisory on the governance of advanced AI.</p></div>
-<div><h4>Explore</h4><a href="{p}publications.html">Publications</a><a href="{p}news.html">News</a><a href="{p}index.html#research">Research areas</a><a href="{p}about.html">About</a><a href="{CAL_URL}" target="_blank" rel="noopener">Book a briefing</a></div>
+<div><h4>Explore</h4><a href="{p}services.html">Services</a><a href="{p}publications.html">Publications</a><a href="{p}news.html">News</a><a href="{p}index.html#research">Research areas</a><a href="{p}about.html">About</a><a href="{CAL_URL}" target="_blank" rel="noopener">Book a briefing</a></div>
 <div><h4>Latest</h4>{"".join(f'<a href="{p}articles/{a["slug"]}.html">{esc(a["title"].split(":")[0])}</a>' for a in ARTS[:3])}</div>
 </div>
 <div class="wrap legal">© {datetime.date(2026,12,17).year} {ORG}. Publications are for general information and are not legal advice.</div>
@@ -235,6 +235,26 @@ def home():
 <div class="wrap">
 <div class="shead"><h2>Research areas</h2></div>
 <div class="areas">{area_html}</div>
+</div>
+</section>
+
+<style>
+.svteaser{{padding-block:clamp(48px,7vw,88px);background:var(--panel)}}
+.svlist{{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:24px;margin-bottom:28px}}
+.svlist a{{display:block;border-top:2px solid var(--ink);padding-top:16px;color:inherit;text-decoration:none}}
+.svlist b{{display:block;font:700 20px/1.2 var(--disp);margin-bottom:6px}}
+.svlist span{{color:var(--soft)}}
+.svlist a:hover b{{color:var(--accent)}}
+</style>
+<section class="svteaser" id="services">
+<div class="wrap">
+<div class="shead"><h2>Services</h2></div>
+<div class="svlist">
+<a href="services.html#briefings-and-advice"><b>Briefings and advice</b><span>Board and executive briefings, workshops and on-call advisory.</span></a>
+<a href="services.html#assessments-and-reviews"><b>Assessments and reviews</b><span>Readiness assessments against NIST, ISO/IEC 42001 and the EU AI Act, plus AI vendor reviews.</span></a>
+<a href="services.html#programs-and-ongoing-support"><b>Programs and ongoing support</b><span>Governance program builds, advisory retainers and fractional AI governance leadership.</span></a>
+</div>
+<a class="btnx" href="services.html">Explore our services</a>
 </div>
 </section>
 
@@ -525,6 +545,102 @@ def news():
                 body, 0, "news")
 
 # ---------- about ----------
+SERVICES = [
+    ("Briefings and advice", "Fast, senior input for leaders who need to understand what has changed and what to do about it.", [
+        ("Introductory briefing", "A complimentary 30-minute video call on the AI governance developments most relevant to your sector and regulatory exposure.",
+         ["The two or three developments that matter most to you", "Questions to take back to your team", "A view on whether further support would help"], "Any leader starting to scope AI governance"),
+        ("Board and executive briefings", "A tailored session of 60 to 90 minutes for a board, committee or executive team, with a short pre-read prepared for your organization.",
+         ["Pre-read on obligations and risks in your sector", "Questions directors should ask management", "Written summary of decisions and follow-ups"], "Boards, audit and risk committees, executive teams"),
+        ("Working sessions and workshops", "Half-day or full-day sessions that move a team from discussion to decisions, such as AI risk tiering, EU AI Act scoping or an agentic AI incident tabletop.",
+         ["Facilitated session designed around your systems", "Draft decisions, owners and next steps", "Materials your team can reuse"], "Governance, legal, security and product teams"),
+        ("On-call advisory", "Focused advice on a specific question, such as how a new rule applies to a planned deployment or how to answer a regulator or customer.",
+         ["Direct access to a senior advisor", "A clear written answer with sources", "Flexible, as-needed scheduling"], "Teams with a pressing question and a deadline"),
+    ]),
+    ("Assessments and reviews", "Independent, evidence-based views of where you stand and what to fix first.", [
+        ("AI governance readiness assessment", "A three to four week review of your AI policies, inventory, risk processes and controls against the NIST AI RMF, ISO/IEC 42001, the EU AI Act and applicable U.S. state laws.",
+         ["Gap analysis mapped to each framework", "Prioritized 12-month roadmap", "Board-ready summary of findings"], "Organizations preparing for regulation, audit or certification"),
+        ("AI vendor and system review", "Due diligence on an AI vendor, platform or internal AI system before you buy, renew or release it.",
+         ["Review of data use, security, evaluation evidence and contract terms", "Risk rating with conditions for approval", "Questions and clauses to put to the vendor"], "Procurement, security and business owners"),
+    ]),
+    ("Programs and ongoing support", "Hands-on help to build governance that works in practice and keeps pace with change.", [
+        ("Governance program build", "An eight to twelve week engagement to stand up a working AI governance program sized to your organization.",
+         ["AI policy and acceptable use standards", "AI inventory and risk tiering method", "Decision rights, review process and escalation paths", "Implementation roadmap with owners"], "Organizations moving from ad hoc practice to a formal program"),
+        ("Advisory retainer", "Ongoing senior counsel each month, with regular regulatory updates and support for key decisions as they arise.",
+         ["Monthly briefing on developments that affect you", "Review of high-risk use cases and policies", "Board and committee preparation"], "Teams that want an experienced advisor on call"),
+        ("Fractional AI governance lead", "Part-time leadership of your AI governance program while you build internal capability or recruit a permanent lead.",
+         ["Ownership of the governance agenda and roadmap", "Chairing or supporting the AI review committee", "Coaching and handover to your permanent team"], "Organizations without a dedicated AI governance leader"),
+    ]),
+]
+
+def services():
+    groups = ""
+    for gi, (gname, gdesc, items) in enumerate(SERVICES):
+        cards = ""
+        for name, desc, gets, best in items:
+            li = "".join(f"<li>{esc(g)}</li>" for g in gets)
+            cards += f'<article class="svc"><h3>{esc(name)}</h3><p>{esc(desc)}</p><h4>What you get</h4><ul>{li}</ul><p class="best"><b>Best for:</b> {esc(best)}</p></article>'
+        groups += f'<section class="blk{" alt" if gi % 2 else ""}" id="{slugify(gname)}"><div class="wrap"><div class="ghead"><h2>{esc(gname)}</h2><p>{esc(gdesc)}</p></div><div class="svcs">{cards}</div></div></section>'
+    body = f"""
+<style>
+.ahero{{background:#16191c;color:#fff}}
+.ahero .wrap{{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(40px,6vw,80px)}}
+.ahero h1{{font:700 clamp(34px,4.8vw,54px)/1.05 var(--disp);margin:0 0 18px;letter-spacing:-.02em}}
+.ahero p{{color:#c3cbd2;font-size:clamp(17px,1.5vw,19px);margin:0 0 14px;max-width:36em}}
+.ahero .pic{{aspect-ratio:72/52;background:#1d2125;border-radius:4px;overflow:hidden}}
+.ahero .pic svg{{width:100%;height:100%;display:block}}
+.ahero .btnx{{margin-top:8px}}
+.blk{{padding-block:clamp(48px,7vw,88px)}}
+.blk.alt{{background:var(--panel)}}
+.ghead{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(16px,5vw,72px);align-items:end;margin-bottom:32px}}
+.ghead h2{{font:700 clamp(28px,3.4vw,42px)/1.08 var(--disp);margin:0;letter-spacing:-.01em}}
+.ghead p{{margin:0;color:var(--soft);font-size:18px;max-width:34em}}
+.svcs{{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(20px,3vw,32px)}}
+.svc{{border-top:2px solid var(--ink);padding-top:20px;display:flex;flex-direction:column}}
+.svc h3{{font:700 22px/1.2 var(--disp);margin:0 0 10px}}
+.svc p{{margin:0 0 14px;color:var(--soft)}}
+.svc h4{{font:600 13px var(--disp);letter-spacing:.06em;text-transform:uppercase;margin:4px 0 8px;color:var(--ink)}}
+.svc ul{{margin:0 0 16px;padding-left:20px;color:var(--soft)}}
+.svc li{{margin:4px 0}}
+.svc li::marker{{color:var(--accent)}}
+.svc .best{{margin-top:auto;font-size:15px}}
+.svc .best b{{color:var(--ink)}}
+.how{{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:24px;counter-reset:s}}
+.how div{{border-top:1px solid var(--line);padding-top:16px}}
+.how b{{display:block;font:600 18px var(--disp);margin-bottom:6px}}
+.how b::before{{counter-increment:s;content:counter(s,decimal-leading-zero);color:var(--accent);margin-right:10px}}
+.how p{{margin:0;color:var(--soft)}}
+.scta{{background:#16191c;color:#fff;padding-block:clamp(48px,7vw,88px)}}
+.scta h2{{font:700 clamp(28px,3.4vw,42px)/1.08 var(--disp);margin:0 0 14px}}
+.scta p{{color:#c3cbd2;margin:0 0 22px;max-width:38em}}
+@media(max-width:820px){{.ahero .wrap,.ghead{{grid-template-columns:minmax(0,1fr)}}}}
+</style>
+<section class="ahero"><div class="wrap">
+<div><h1>Services</h1>
+<p>We help boards, executives and governance teams turn fast-moving AI standards and regulation into decisions, controls and programs that hold up.</p>
+<p>Every engagement is grounded in the same primary-source research behind our publications, and scoped to your sector, your systems and the team you have.</p>
+<a class="btnx" href="{CAL_URL}" target="_blank" rel="noopener">Book an introductory briefing</a></div>
+<div class="pic">{lattice(seed=23)}</div>
+</div></section>
+{groups}
+<section class="blk"><div class="wrap">
+<div class="ghead"><h2>How an engagement works</h2><p>Clear scope, fixed fees and deliverables your team can use the day we hand them over.</p></div>
+<div class="how">
+<div><b>Introductory briefing</b><p>A short call to understand your AI use, obligations and priorities.</p></div>
+<div><b>Scope and proposal</b><p>A written proposal with objectives, deliverables, timeline and a fixed fee, so there are no surprises.</p></div>
+<div><b>Delivery</b><p>Working sessions with your team, drafts for review and regular check-ins until the work is done.</p></div>
+<div><b>Follow-through</b><p>A handover of everything we produce, and optional ongoing support as rules and systems change.</p></div>
+</div>
+</div></section>
+<section class="scta"><div class="wrap">
+<h2>Not sure where to start?</h2>
+<p>Book a 30-minute introductory briefing. We will cover the developments that matter most for your organization and suggest the right next step, whether or not that involves working with us.</p>
+<a class="btnx" href="{CAL_URL}" target="_blank" rel="noopener">Book a briefing</a>
+</div></section>
+"""
+    return page(f"Services | {ORG}",
+                f"Services offered by {ORG}: board and executive AI governance briefings, workshops, on-call advisory, AI governance readiness assessments, AI vendor and system reviews, governance program builds, advisory retainers and fractional AI governance leadership.",
+                body, 0, "services", desc="AI governance briefings, assessments, vendor reviews, program builds and ongoing advisory for boards and governance teams.")
+
 def about():
     principles = [
         ("Primary sources", "We read the statute, the standard and the government research paper, not only commentary about them, and we link every source so readers can check our work."),
@@ -628,6 +744,7 @@ def main():
     open(OUT + "/feed.xml", "w").write(feed())
     open(OUT + "/news.html", "w").write(news())
     open(OUT + "/about.html", "w").write(about())
+    open(OUT + "/services.html", "w").write(services())
     open(OUT + "/404.html", "w").write(notfound())
     open(OUT + "/assets/favicon.svg", "w").write(FAVICON)
     open(OUT + "/robots.txt", "w").write("User-agent: *\nAllow: /\n")
