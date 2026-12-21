@@ -1,186 +1,194 @@
 [
- {
-  "date": "2026-12-20",
-  "title": "Senate unanimously passes Chip Security Act within export controls package",
-  "source": "Office of Senator Tom Cotton",
-  "url": "https://www.cotton.senate.gov/news/press-releases/cotton-bill-to-tighten-chip-export-controls-passes-senate/",
-  "summary": "The Senate passed the Chip Security Act as part of the Export Controls Modernization Act. It would require security features such as location verification on controlled AI chip exports to detect illegal diversion, and calls for study of further safeguards.",
-  "topic": "Security"
- },
- {
-  "date": "2026-12-16",
-  "title": "Four states sue nine AI developers to halt high-risk frontier model releases",
-  "source": "CIO Dive",
-  "url": "https://www.ciodive.com/news/open-ai-anthropic-lawsuit-states-safety/886108/",
-  "summary": "A bipartisan group of attorneys general from Rhode Island, Kentucky, New Mexico and New Hampshire sued major US and Chinese AI labs, seeking a court order pausing training and release of high-risk models until their safety is independently established.",
-  "topic": "Regulation"
- },
- {
-  "date": "2026-12-16",
-  "title": "Google agrees to record $1 billion FTC penalty over Gemini and children's privacy",
-  "source": "GovTech",
-  "url": "https://www.govtech.com/education/k-12/google-to-pay-record-1b-settlement-over-ai-in-schools",
-  "summary": "The FTC alleged Google switched Gemini on by default for under-13 users without parental notice, violating COPPA. The proposed settlement requires AI-free search options for children and schools, signaling regulators will scrutinize AI defaults for minors.",
-  "topic": "Privacy"
- },
- {
-  "date": "2026-12-16",
-  "title": "House Democrats release ten-principle AI Bill of Rights framework",
-  "source": "Nextgov/FCW",
-  "url": "https://www.nextgov.com/artificial-intelligence/2026/12/house-democrats-release-ai-bill-rights-ahead-next-congress/417841/",
-  "summary": "A House Democratic commission published a non-binding framework covering pre-deployment review of frontier models, civil rights, privacy, workers and data centers. Leadership plans a House vote on it as a resolution early in the next Congress.",
-  "topic": "Strategy"
- },
- {
-  "date": "2026-12-14",
-  "title": "UK competition regulator orders Meta to keep WhatsApp open to rival AI agents",
-  "source": "UK Competition and Markets Authority",
-  "url": "https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp",
-  "summary": "Five days after opening an abuse-of-dominance investigation, the CMA imposed interim measures requiring Meta to let third-party AI assistants and agents keep reaching UK WhatsApp users on the terms that applied before the probe began.",
-  "topic": "Agentic AI"
- },
- {
-  "date": "2026-12-11",
-  "title": "California executive order prepares agencies for pending AI safety laws",
-  "source": "Office of the Governor of California",
-  "url": "https://www.gov.ca.gov/2026-12-11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/",
-  "summary": "Executive Order N-16-26 directs state agencies to build the groundwork for proposed AI safety legislation, including emergency shutdown procedures and limits on self-improving AI, before any such bill has passed.",
-  "topic": "Regulation"
- },
- {
-  "date": "2026-12-10",
-  "title": "NIST publishes draft successor to the AI Risk Management Framework",
-  "source": "NIST",
-  "url": "https://www.nist.gov/node/1914251",
-  "summary": "The initial public draft of the Super Intelligence Risk Management Framework 2.0 keeps the AI RMF's structure while adding agentic guidance and a lifecycle built on continuous testing. Comments are due February 8, 2027.",
-  "topic": "NIST & standards"
- },
- {
-  "date": "2026-12-08",
-  "title": "Microsoft asks Congress for a comprehensive AI safety law in early 2027",
-  "source": "Nextgov/FCW",
-  "url": "https://www.nextgov.com/artificial-intelligence/2026/12/microsoft-president-calls-ai-regulation-we-should-not-wait/417634/",
-  "summary": "Microsoft published a white paper proposing five steps, including government evaluation of the most advanced models before release, and urged bipartisan legislation in the first half of 2027.",
-  "topic": "Regulation"
- },
- {
-  "date": "2026-12-03",
-  "title": "DOJ sets out how prosecutors will judge corporate AI compliance programs",
-  "source": "Morgan Lewis",
-  "url": "https://www.morganlewis.com/pubs/2026/12/doj-issues-new-ai-compliance-guidance-emphasizing-testing-and-control-effectiveness",
-  "summary": "New Justice Department guidance supplements its Evaluation of Corporate Compliance Programs with expectations for testing AI systems and the effectiveness of controls at companies that build, deploy or use AI.",
-  "topic": "Regulation"
- },
- {
-  "date": "2026-12-02",
-  "title": "EU AI Act marking deadline and two new prohibitions take effect",
-  "source": "William Fry",
-  "url": "https://www.williamfry.com/knowledge/ai-act-prohibitions-and-marking-deadline/",
-  "summary": "Generative AI systems already on the EU market must now mark their output in a machine-readable way, and AI that creates non-consensual intimate imagery or child sexual abuse material is now a prohibited practice.",
-  "topic": "Regulation"
- },
- {
-  "date": "2026-11-24",
-  "title": "FCA sets out its approach to agentic AI in financial services",
-  "source": "Financial Conduct Authority",
-  "url": "https://www.fca.org.uk/firms/innovation/ai-approach/agentic-ai",
-  "summary": "The UK conduct regulator said firms and their senior managers stay responsible for AI agents they build, deploy or buy, and that technology providers launching agentic products must check whether they are carrying on regulated activities.",
-  "topic": "Agentic AI"
- },
- {
-  "date": "2026-11-19",
-  "title": "Colorado adopts final rules for its automated decision-making law",
-  "source": "Ogletree Deakins",
-  "url": "https://ogletree.com/insights-resources/blog-posts/colorado-adopts-new-automated-decisionmaking-technology-rules/",
-  "summary": "The Attorney General adopted rules implementing SB 26-189, including a rebuttable presumption that tools which rank, score or recommend materially influence decisions. The rules take effect January 14, 2027.",
-  "topic": "Regulation"
- },
- {
-  "date": "2026-11-18",
-  "title": "California report recommends mandatory frontier AI safety standards",
-  "source": "Office of the Governor of California",
-  "url": "https://www.gov.ca.gov/2026/11/18/governor-newsoms-nation-leading-ai-safety-framework-is-getting-even-stronger/",
-  "summary": "The report \"AI Safety in 2026 and Beyond\" proposes baseline safety standards, independent verification of developers' practices and emergency shutdown authority, as recommendations for legislation in 2027.",
-  "topic": "Regulation"
- },
- {
-  "date": "2026-11-16",
-  "title": "UK regulators set expectations for firms launching personal AI agents",
-  "source": "Regulation Tomorrow",
-  "url": "https://www.regulationtomorrow.com/2026/11/drcf-letter-on-personal-ai-agents/",
-  "summary": "The CMA, FCA, ICO and Ofcom wrote jointly to ministers through the Digital Regulation Cooperation Forum, saying personal AI agents must give users real control and a clear understanding of agent-specific risks.",
-  "topic": "Agentic AI"
- },
- {
-  "date": "2026-11-12",
-  "title": "EU privacy regulators pick AI-driven recruitment for 2027 coordinated enforcement",
-  "source": "LexisNexis",
-  "url": "https://www.lexisnexis.co.uk/legal/news/edpb-adopts-korea-adequacy-statement-processor-bcr-recommendations-selects-2027-enforcement-topic",
-  "summary": "The European Data Protection Board chose automated decision-making in recruitment, including AI screening tools, as its next coordinated enforcement topic, focusing on candidates' rights under the GDPR.",
-  "topic": "Privacy"
- },
- {
-  "date": "2026-11-10",
-  "title": "New York opens registration for large frontier AI developers under the RAISE Act",
-  "source": "TechCrunch",
-  "url": "https://techcrunch.com/2026/11/10/openai-anthropic-face-new-oversight-as-new-yorks-ai-safety-law-takes-effect/",
-  "summary": "The state launched a registration portal that large frontier developers must use by January 1, 2027, when the RAISE Act's safety framework and incident-reporting duties begin.",
-  "topic": "Regulation"
- },
- {
-  "date": "2026-11-04",
-  "title": "OCC issues framework for examining banks' use of AI",
-  "source": "Consumer Finance Monitor (Mayer Brown)",
-  "url": "https://www.consumerfinancemonitor.com/2026/11/06/occ-issues-supervisory-framework-for-banks-use-of-super-intelligence-a-risk-based-approach-to-generative-and-agentic-ai/",
-  "summary": "Bulletin 2026-54 gives examiners a risk-based lens for generative and agentic AI at national banks, built on six pillars from purpose and control to oversight and assurance. It creates no new enforceable standards.",
-  "topic": "Agentic AI"
- },
- {
-  "date": "2026-10-31",
-  "title": "New York State Bar approves AI ethics guidelines for lawyers",
-  "source": "New York State Bar Association",
-  "url": "https://nysba.org/wp-content/uploads/2026/10/APPROVED-REPORT-AIETC-Ethics-Guidelines-2026-10-23-11AM-V7-FINAL-with-comments.pdf",
-  "summary": "The association's House of Delegates approved practical guidance on how lawyers' existing ethical duties apply to their use of generative AI tools.",
-  "topic": "Strategy"
- },
- {
-  "date": "2026-10-26",
-  "title": "New York courts remind attorneys they own the accuracy of AI-assisted filings",
-  "source": "Lexology",
-  "url": "https://www.lexology.com/library/detail.aspx?g=d6bd611d-349d-420b-b24f-370974a467db",
-  "summary": "New guidance from the state court system does not ban AI or require disclosure of its use, but stresses that whoever signs a court paper is responsible for its accuracy.",
-  "topic": "Strategy"
- },
- {
-  "date": "2026-10-20",
-  "title": "NIST renames its SP 800-53 AI control overlays project",
-  "source": "NIST Computer Security Resource Center",
-  "url": "https://csrc.nist.gov/Projects/cosis",
-  "summary": "Control Overlays for Securing AI Systems became Control Overlays for Super Intelligence Systems under the federal terminology order. The work on tailoring SP 800-53 controls for AI use cases continues.",
-  "topic": "NIST & standards"
- },
- {
-  "date": "2026-10-19",
-  "title": "FCA publishes good and poor practice examples for firms using AI",
-  "source": "Latham & Watkins",
-  "url": "https://www.lw.com/insights/2026/10/FCA-Issues-Guidance-for-Firms-on-Their-Use-of-AI",
-  "summary": "The UK regulator's new guidance shows how existing rules apply to AI, urging boards to set a risk appetite for AI and to check whether current risk frameworks need adapting.",
-  "topic": "Strategy"
- },
- {
-  "date": "2026-10-14",
-  "title": "Eight state attorneys general sue OpenAI over ChatGPT safety claims",
-  "source": "Troutman Pepper Locke",
-  "url": "https://www.troutman.com/insights/eight-state-ags-sue-openai-over-chatgpt-safety-and-consumer-protection/",
-  "summary": "Coordinated suits filed in eight state courts allege deceptive practices about ChatGPT's safety for children and other users, relying on consumer protection law rather than AI-specific statutes. The claims have not been decided.",
-  "topic": "Regulation"
- },
- {
-  "date": "2026-10-05",
-  "title": "California's No Robo Bosses Act adds to employer AI obligations",
-  "source": "Gibson Dunn",
-  "url": "https://www.gibsondunn.com/artificial-intelligence-in-employment-newsletter-october-2026/",
-  "summary": "A new employment AI review notes the governor signed the No Robo Bosses Act on September 30, as automated decision-making rules for employers multiply across states.",
-  "topic": "Regulation"
- }
+  {
+    "date": "2026-12-20",
+    "title": "Senate unanimously passes Chip Security Act within export controls package",
+    "source": "Office of Senator Tom Cotton",
+    "url": "https://www.cotton.senate.gov/news/press-releases/cotton-bill-to-tighten-chip-export-controls-passes-senate/",
+    "summary": "The Senate passed the Chip Security Act as part of the Export Controls Modernization Act. It would require security features such as location verification on controlled AI chip exports to detect illegal diversion, and calls for study of further safeguards.",
+    "topic": "Security"
+  },
+  {
+    "date": "2026-12-16",
+    "title": "Four states sue nine AI developers to halt high-risk frontier model releases",
+    "source": "CIO Dive",
+    "url": "https://www.ciodive.com/news/open-ai-anthropic-lawsuit-states-safety/886108/",
+    "summary": "A bipartisan group of attorneys general from Rhode Island, Kentucky, New Mexico and New Hampshire sued major US and Chinese AI labs, seeking a court order pausing training and release of high-risk models until their safety is independently established.",
+    "topic": "Regulation"
+  },
+  {
+    "date": "2026-12-16",
+    "title": "Google agrees to record $1 billion FTC penalty over Gemini and children's privacy",
+    "source": "GovTech",
+    "url": "https://www.govtech.com/education/k-12/google-to-pay-record-1b-settlement-over-ai-in-schools",
+    "summary": "The FTC alleged Google switched Gemini on by default for under-13 users without parental notice, violating COPPA. The proposed settlement requires AI-free search options for children and schools, signaling regulators will scrutinize AI defaults for minors.",
+    "topic": "Privacy"
+  },
+  {
+    "date": "2026-12-16",
+    "title": "House Democrats release ten-principle AI Bill of Rights framework",
+    "source": "Nextgov/FCW",
+    "url": "https://www.nextgov.com/artificial-intelligence/2026/12/house-democrats-release-ai-bill-rights-ahead-next-congress/417841/",
+    "summary": "A House Democratic commission published a non-binding framework covering pre-deployment review of frontier models, civil rights, privacy, workers and data centers. Leadership plans a House vote on it as a resolution early in the next Congress.",
+    "topic": "Strategy"
+  },
+  {
+    "date": "2026-12-14",
+    "title": "UK competition regulator orders Meta to keep WhatsApp open to rival AI agents",
+    "source": "UK Competition and Markets Authority",
+    "url": "https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp",
+    "summary": "Five days after opening an abuse-of-dominance investigation, the CMA imposed interim measures requiring Meta to let third-party AI assistants and agents keep reaching UK WhatsApp users on the terms that applied before the probe began.",
+    "topic": "Agentic AI"
+  },
+  {
+    "date": "2026-12-11",
+    "title": "California executive order prepares agencies for pending AI safety laws",
+    "source": "Office of the Governor of California",
+    "url": "https://www.gov.ca.gov/2026-12-11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/",
+    "summary": "Executive Order N-16-26 directs state agencies to build the groundwork for proposed AI safety legislation, including emergency shutdown procedures and limits on self-improving AI, before any such bill has passed.",
+    "topic": "Regulation"
+  },
+  {
+    "date": "2026-12-10",
+    "title": "NIST publishes draft successor to the AI Risk Management Framework",
+    "source": "NIST",
+    "url": "https://www.nist.gov/node/1914251",
+    "summary": "The initial public draft of the Super Intelligence Risk Management Framework 2.0 keeps the AI RMF's structure while adding agentic guidance and a lifecycle built on continuous testing. Comments are due February 8, 2027.",
+    "topic": "NIST & standards"
+  },
+  {
+    "date": "2026-12-08",
+    "title": "Microsoft asks Congress for a comprehensive AI safety law in early 2027",
+    "source": "Nextgov/FCW",
+    "url": "https://www.nextgov.com/artificial-intelligence/2026/12/microsoft-president-calls-ai-regulation-we-should-not-wait/417634/",
+    "summary": "Microsoft published a white paper proposing five steps, including government evaluation of the most advanced models before release, and urged bipartisan legislation in the first half of 2027.",
+    "topic": "Regulation"
+  },
+  {
+    "date": "2026-12-03",
+    "title": "DOJ sets out how prosecutors will judge corporate AI compliance programs",
+    "source": "Morgan Lewis",
+    "url": "https://www.morganlewis.com/pubs/2026/12/doj-issues-new-ai-compliance-guidance-emphasizing-testing-and-control-effectiveness",
+    "summary": "New Justice Department guidance supplements its Evaluation of Corporate Compliance Programs with expectations for testing AI systems and the effectiveness of controls at companies that build, deploy or use AI.",
+    "topic": "Regulation"
+  },
+  {
+    "date": "2026-12-02",
+    "title": "EU AI Act marking deadline and two new prohibitions take effect",
+    "source": "William Fry",
+    "url": "https://www.williamfry.com/knowledge/ai-act-prohibitions-and-marking-deadline/",
+    "summary": "Generative AI systems already on the EU market must now mark their output in a machine-readable way, and AI that creates non-consensual intimate imagery or child sexual abuse material is now a prohibited practice.",
+    "topic": "Regulation"
+  },
+  {
+    "date": "2026-11-24",
+    "title": "FCA sets out its approach to agentic AI in financial services",
+    "source": "Financial Conduct Authority",
+    "url": "https://www.fca.org.uk/firms/innovation/ai-approach/agentic-ai",
+    "summary": "The UK conduct regulator said firms and their senior managers stay responsible for AI agents they build, deploy or buy, and that technology providers launching agentic products must check whether they are carrying on regulated activities.",
+    "topic": "Agentic AI"
+  },
+  {
+    "date": "2026-11-19",
+    "title": "Colorado adopts final rules for its automated decision-making law",
+    "source": "Ogletree Deakins",
+    "url": "https://ogletree.com/insights-resources/blog-posts/colorado-adopts-new-automated-decisionmaking-technology-rules/",
+    "summary": "The Attorney General adopted rules implementing SB 26-189, including a rebuttable presumption that tools which rank, score or recommend materially influence decisions. The rules take effect January 14, 2027.",
+    "topic": "Regulation"
+  },
+  {
+    "date": "2026-11-18",
+    "title": "California report recommends mandatory frontier AI safety standards",
+    "source": "Office of the Governor of California",
+    "url": "https://www.gov.ca.gov/2026/11/18/governor-newsoms-nation-leading-ai-safety-framework-is-getting-even-stronger/",
+    "summary": "The report \"AI Safety in 2026 and Beyond\" proposes baseline safety standards, independent verification of developers' practices and emergency shutdown authority, as recommendations for legislation in 2027.",
+    "topic": "Regulation"
+  },
+  {
+    "date": "2026-11-16",
+    "title": "UK regulators set expectations for firms launching personal AI agents",
+    "source": "Regulation Tomorrow",
+    "url": "https://www.regulationtomorrow.com/2026/11/drcf-letter-on-personal-ai-agents/",
+    "summary": "The CMA, FCA, ICO and Ofcom wrote jointly to ministers through the Digital Regulation Cooperation Forum, saying personal AI agents must give users real control and a clear understanding of agent-specific risks.",
+    "topic": "Agentic AI"
+  },
+  {
+    "date": "2026-11-12",
+    "title": "EU privacy regulators pick AI-driven recruitment for 2027 coordinated enforcement",
+    "source": "LexisNexis",
+    "url": "https://www.lexisnexis.co.uk/legal/news/edpb-adopts-korea-adequacy-statement-processor-bcr-recommendations-selects-2027-enforcement-topic",
+    "summary": "The European Data Protection Board chose automated decision-making in recruitment, including AI screening tools, as its next coordinated enforcement topic, focusing on candidates' rights under the GDPR.",
+    "topic": "Privacy"
+  },
+  {
+    "date": "2026-11-10",
+    "title": "New York opens registration for large frontier AI developers under the RAISE Act",
+    "source": "TechCrunch",
+    "url": "https://techcrunch.com/2026/11/10/openai-anthropic-face-new-oversight-as-new-yorks-ai-safety-law-takes-effect/",
+    "summary": "The state launched a registration portal that large frontier developers must use by January 1, 2027, when the RAISE Act's safety framework and incident-reporting duties begin.",
+    "topic": "Regulation"
+  },
+  {
+    "date": "2026-11-04",
+    "title": "OCC issues framework for examining banks' use of AI",
+    "source": "Consumer Finance Monitor (Mayer Brown)",
+    "url": "https://www.consumerfinancemonitor.com/2026/11/06/occ-issues-supervisory-framework-for-banks-use-of-super-intelligence-a-risk-based-approach-to-generative-and-agentic-ai/",
+    "summary": "Bulletin 2026-54 gives examiners a risk-based lens for generative and agentic AI at national banks, built on six pillars from purpose and control to oversight and assurance. It creates no new enforceable standards.",
+    "topic": "Agentic AI"
+  },
+  {
+    "date": "2026-10-31",
+    "title": "New York State Bar approves AI ethics guidelines for lawyers",
+    "source": "New York State Bar Association",
+    "url": "https://nysba.org/wp-content/uploads/2026/10/APPROVED-REPORT-AIETC-Ethics-Guidelines-2026-10-23-11AM-V7-FINAL-with-comments.pdf",
+    "summary": "The association's House of Delegates approved practical guidance on how lawyers' existing ethical duties apply to their use of generative AI tools.",
+    "topic": "Strategy"
+  },
+  {
+    "date": "2026-10-26",
+    "title": "New York courts remind attorneys they own the accuracy of AI-assisted filings",
+    "source": "Lexology",
+    "url": "https://www.lexology.com/library/detail.aspx?g=d6bd611d-349d-420b-b24f-370974a467db",
+    "summary": "New guidance from the state court system does not ban AI or require disclosure of its use, but stresses that whoever signs a court paper is responsible for its accuracy.",
+    "topic": "Strategy"
+  },
+  {
+    "date": "2026-10-20",
+    "title": "NIST renames its SP 800-53 AI control overlays project",
+    "source": "NIST Computer Security Resource Center",
+    "url": "https://csrc.nist.gov/Projects/cosis",
+    "summary": "Control Overlays for Securing AI Systems became Control Overlays for Super Intelligence Systems under the federal terminology order. The work on tailoring SP 800-53 controls for AI use cases continues.",
+    "topic": "NIST & standards"
+  },
+  {
+    "date": "2026-10-19",
+    "title": "FCA publishes good and poor practice examples for firms using AI",
+    "source": "Latham & Watkins",
+    "url": "https://www.lw.com/insights/2026/10/FCA-Issues-Guidance-for-Firms-on-Their-Use-of-AI",
+    "summary": "The UK regulator's new guidance shows how existing rules apply to AI, urging boards to set a risk appetite for AI and to check whether current risk frameworks need adapting.",
+    "topic": "Strategy"
+  },
+  {
+    "date": "2026-10-14",
+    "title": "Eight state attorneys general sue OpenAI over ChatGPT safety claims",
+    "source": "Troutman Pepper Locke",
+    "url": "https://www.troutman.com/insights/eight-state-ags-sue-openai-over-chatgpt-safety-and-consumer-protection/",
+    "summary": "Coordinated suits filed in eight state courts allege deceptive practices about ChatGPT's safety for children and other users, relying on consumer protection law rather than AI-specific statutes. The claims have not been decided.",
+    "topic": "Regulation"
+  },
+  {
+    "date": "2026-10-05",
+    "title": "California's No Robo Bosses Act adds to employer AI obligations",
+    "source": "Gibson Dunn",
+    "url": "https://www.gibsondunn.com/artificial-intelligence-in-employment-newsletter-october-2026/",
+    "summary": "A new employment AI review notes the governor signed the No Robo Bosses Act on September 30, as automated decision-making rules for employers multiply across states.",
+    "topic": "Regulation"
+  },
+  {
+    "date": "2026-12-19",
+    "title": "China-hosted World AI Cooperation Organization begins operating in Shanghai",
+    "source": "Ministry of Foreign Affairs of the People's Republic of China",
+    "url": "https://www.fmprc.gov.cn/mfa_eng/wjbzhd/202612/t20261219_12082985.html",
+    "summary": "The intergovernmental body held its first council plenary and started operations, with China offering members training, financing and AI safety support. It creates a new China-led forum in global AI governance alongside UN-based processes.",
+    "topic": "Strategy"
+  }
 ]
