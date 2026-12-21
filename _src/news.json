@@ -1,5 +1,13 @@
 [
  {
+  "date": "2026-12-20",
+  "title": "Senate unanimously passes Chip Security Act within export controls package",
+  "source": "Office of Senator Tom Cotton",
+  "url": "https://www.cotton.senate.gov/news/press-releases/cotton-bill-to-tighten-chip-export-controls-passes-senate/",
+  "summary": "The Senate passed the Chip Security Act as part of the Export Controls Modernization Act. It would require security features such as location verification on controlled AI chip exports to detect illegal diversion, and calls for study of further safeguards.",
+  "topic": "Security"
+ },
+ {
   "date": "2026-12-16",
   "title": "Four states sue nine AI developers to halt high-risk frontier model releases",
   "source": "CIO Dive",
