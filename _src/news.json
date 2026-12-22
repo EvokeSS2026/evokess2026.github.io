@@ -198,5 +198,21 @@
     "url": "https://english.news.cn/20261221/acb438e2c88c4518bd8dfa6bb9ae1e1a/c.html",
     "summary": "Leaders of the NPC Standing Committee placed a draft Artificial Intelligence Law on the agenda for the December 28-31 session. It marks a shift from China's targeted rules on generative AI and content labeling toward comprehensive AI legislation.",
     "topic": "Regulation"
+  },
+  {
+    "date": "2026-12-20",
+    "title": "New York enacts AI image provenance and training-data disclosure laws",
+    "source": "Gadget Review",
+    "url": "https://www.gadgetreview.com/new-york-gov-hochul-signs-new-ai-law-requiring-companies-to-label-deepfakes",
+    "summary": "Governor Hochul signed two bills requiring AI providers to embed metadata marking AI-generated images and generative AI developers to publish high-level summaries of their training datasets, adding new transparency duties for companies serving New York.",
+    "topic": "Regulation"
+  },
+  {
+    "date": "2026-12-22",
+    "title": "White House AI task force says existing federal laws can address AI harms",
+    "source": "Associated Press (BNN Bloomberg)",
+    "url": "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/22/facing-ai-fears-trump-task-force-says-in-new-memo-it-will-enforce-laws-to-protect-americans/",
+    "summary": "A 19-page task force memo maps existing federal powers, including DOJ fraud statutes and FTC and Treasury authorities, onto AI risks and urges agencies to enforce them, signaling an enforcement-first approach while leaving room for new authorities.",
+    "topic": "Regulation"
   }
 ]
