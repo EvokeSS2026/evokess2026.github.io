@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering governance from zero | Evoke Strategic Solutions</title>
+<meta name="claude:search" content="Research article by Evoke Strategic Solutions: Engineering governance from zero: six foundations any AI team can put in place this quarter. Most AI teams do not need a governance platform to get started. They need six habits that cost little, use tools they already have, and produce the evidence regulators, auditors and customers will eventually ask for. Includes key takeaways, analysis and linked sources.">
+<meta name="description" content="Most AI teams do not need a governance platform to get started. They need six habits that cost little, use tools they already have, and produce the evidence regulators, auditors and customers will eventually ask for.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Evoke Strategic Solutions publications" href="../feed.xml">
+<meta property="og:site_name" content="Evoke Strategic Solutions">
+<meta property="og:title" content="Engineering governance from zero | Evoke Strategic Solutions">
+<meta property="og:description" content="Most AI teams do not need a governance platform to get started. They need six habits that cost little, use tools they already have, and produce the evidence regulators, auditors and customers will eventually ask for.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://evokess2026.github.io/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16191c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap bar">
+<a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true" class="mark"><rect width="64" height="64" rx="12" fill="currentColor"/><rect x="15" y="16" width="30" height="6" rx="1" fill="var(--bgx)"/><rect x="15" y="29" width="21" height="6" rx="1" fill="var(--bgx)"/><rect x="15" y="42" width="30" height="6" rx="1" fill="var(--bgx)"/><circle cx="46" cy="32" r="4.5" fill="#e8251a"/></svg><span><b>Evoke</b> Strategic Solutions</span></a>
+<nav aria-label="Main"><a href="../services.html">Services</a><a href="../index.html#research">Research areas</a><a href="../publications.html" aria-current=page>Publications</a><a href="../news.html">News</a><a href="../about.html">About</a><a href="../index.html#contact">Contact</a></nav>
+</div>
+</header>
+<main id="main">
+
+<article>
+<header class="ahead">
+<div class="wrap narrow">
+<a class="back" href="../publications.html">← All publications</a>
+<span class="meta">Engineering · December 22, 2026 · 3 min read</span>
+<h1>Engineering governance from zero: six foundations any AI team can put in place this quarter</h1>
+<p class="dek">Most AI teams do not need a governance platform to get started. They need six habits that cost little, use tools they already have, and produce the evidence regulators, auditors and customers will eventually ask for.</p>
+<p class="by">Evoke Strategic Solutions Research</p>
+</div>
+</header>
+<div class="wrap narrow">
+<aside class="keys"><h2>Key takeaways</h2><ul><li>Governance at the engineering stage does not have to start big. An inventory, named owners, versioned prompts and configurations, a basic pre-release test, logging and short change notes cover most of what frameworks ask for first.</li><li>These foundations map directly to established guidance: NIST&#x27;s AI RMF calls for an AI inventory, and the joint NCSC and CISA secure development guidelines cover documentation, asset management, logging and monitoring.</li><li>Logging is worth doing early. The EU AI Act requires high-risk systems to record events automatically over their lifetime, and adding logs after launch is far harder than building them in.</li><li>Good enough to start means every AI system is listed, owned, reproducible, tested against a small fixed set of cases, logged and explained when it changes. Sophistication can come later.</li></ul></aside>
+<div class="prose">
+<p>In our earlier piece on <a href="ai-governance-engineering-stage.html">governance at the engineering stage</a>, we argued that compliance evidence should be a by-product of how AI is built, not a separate project bolted on at the end. A fair response from smaller teams is: where do we start if we have nothing? This article answers that question. The six foundations below need no new budget, no dedicated tooling and no governance committee. They do need discipline.</p>
+
+<h2>Why start at the engineering level</h2>
+<p>Policies set intent, but evidence is created where systems are built. When an auditor, a customer or a regulator asks how an AI system works, what changed and how it was tested, the answer lives in repositories, configuration files and logs. Teams that capture this as they go can answer in an afternoon. Teams that do not end up reconstructing history, usually under deadline pressure.</p>
+<p>The foundations also line up with guidance most organizations already recognize. NIST's AI Risk Management Framework includes a subcategory, GOVERN 1.6, on having mechanisms to inventory AI systems, resourced according to risk. The secure AI development guidelines published by the UK NCSC with CISA and other partners in November 2023 cover documentation, asset and technical debt management, and logging and monitoring across the lifecycle.</p>
+
+<h2>The six foundations</h2>
+<div class="tiers three">
+<div><b>1. Inventory</b><p>A single list of every AI system and feature in use or in development, including vendor tools and internal prototypes. Name, purpose, model or vendor, data used and status are enough to begin.</p></div>
+<div><b>2. Ownership</b><p>One named person accountable for each entry: someone who can explain what the system does and approve changes. A system without an owner should not ship.</p></div>
+<div><b>3. Version control for prompts and configs</b><p>Prompts, system instructions, model versions, temperature settings and tool permissions belong in the repository, reviewed like code. If you cannot reproduce last month's behavior, you cannot explain it.</p></div>
+<div><b>4. Basic evaluation before release</b><p>A small, fixed set of test cases (typical requests, edge cases and things the system must refuse) run before every release, with results saved. Twenty good cases beat none.</p></div>
+<div><b>5. Logging</b><p>Record inputs, outputs, model version, user or calling service, and errors, with retention and access rules agreed with privacy and security teams.</p></div>
+<div><b>6. Change notes</b><p>A few lines for every material change: what changed, why, who approved it and what was tested. This is the start of the audit trail.</p></div>
+</div>
+
+<h2>Logging deserves early attention</h2>
+<p>Of the six, logging is the hardest to add later and the most likely to be required. Article 12 of the EU AI Act requires high-risk AI systems to allow automatic recording of events over the system's lifetime, and Article 19 requires providers to keep those logs for at least six months unless other law says otherwise. As we noted in our <a href="eu-ai-act-digital-omnibus.html">analysis of the Digital Omnibus</a>, the high-risk dates have moved, but the substance of the obligation has not. Even for systems that will never be high-risk, logs are what turn an incident from a mystery into a fixable bug.</p>
+
+<h2>What "good enough to start" looks like</h2>
+<p>A team is off the starting line when it can answer five questions for any AI system within an hour: What is it and who owns it? Which model, prompt and configuration is running today? How was this version tested? What has it done recently? What changed since the last release, and why? None of this requires an AI governance platform. A spreadsheet, a repository and the logging stack you already run will do.</p>
+<p>From there, sophistication can grow in proportion to risk. Higher-risk systems earn more rigorous evaluation, formal review gates and the scoring approach we described in our <a href="ai-risk-scoring-framework-tenets.html">tenets for AI risk scoring</a>. Low-risk systems keep the light version. The point is that every system starts with the same floor.</p>
+
+<h2>Practical steps for leaders</h2>
+<ol>
+<li>Ask each team to submit its AI systems to a shared inventory within 30 days, including vendor tools and pilots, with a named owner for each.</li>
+<li>Set a rule that prompts, model versions and AI configuration live in version control and go through the same review as code.</li>
+<li>Require a saved, repeatable test set and results for every AI release, sized to the system's risk.</li>
+<li>Agree a minimum logging standard with security and privacy, including what is recorded, who can see it and how long it is kept.</li>
+<li>Add a short change note template to the release process and check that it is used.</li>
+<li>Review the inventory quarterly to retire unused systems and flag those that need deeper governance.</li>
+</ol>
+</div>
+<p class="cta">Want to discuss what this means for your organization? <a href="https://cal.com/weikko-lund-hxrmgu/30min" target="_blank" rel="noopener">Book a 30-minute briefing</a>.</p>
+<p class="share"><a class="btnx" href="https://www.linkedin.com/sharing/share-offsite/?url=https://evokess2026.github.io/articles/engineering-governance-foundations.html">Share on LinkedIn</a> <a class="btnx ghost" href="../feed.xml">Follow via RSS</a></p>
+<section class="refs"><h2>Sources</h2><ol><li><a href="https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf">NIST, Artificial Intelligence Risk Management Framework (AI RMF 1.0), NIST AI 100-1</a></li><li><a href="https://airc.nist.gov/docs/NIST_AI_RMF_to_ISO_IEC_42001_Crosswalk.pdf">NIST and ISO, NIST AI RMF to ISO/IEC 42001 crosswalk</a></li><li><a href="https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development">UK NCSC, CISA and partners, Guidelines for secure AI system development</a></li><li><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-12">European Commission AI Act Service Desk, Article 12: Record-keeping</a></li><li><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-19">European Commission AI Act Service Desk, Article 19: Automatically generated logs</a></li><li><a href="https://cisa.gov/news-events/alerts/2024/04/15/joint-guidance-deploying-ai-systems-securely">NSA, CISA and partners, Deploying AI Systems Securely (April 2024)</a></li></ol>
+<p class="disc">This publication reflects developments as of December 22, 2026. It is general information, not legal advice.</p></section>
+</div>
+</article>
+<section class="sub"><div class="wrap subgrid">
+<div><h2>Get new Evoke research by email</h2><p>One or two articles a week on AI governance, regulation and standards. No spam; unsubscribe anytime.</p></div>
+<form class="subform" action="https://app.kit.com/forms/10351959/subscriptions" method="post" target="_blank" rel="noopener">
+<label class="sr" for="sub-email">Email address</label>
+<input id="sub-email" type="email" name="email_address" placeholder="Your work email" autocomplete="email" required>
+<button class="btnx" type="submit">Subscribe</button>
+<p class="subnote">Or follow via <a href="../feed.xml">RSS</a>.</p>
+</form>
+</div></section>
+<section class="related"><div class="wrap narrow"><h2>Continue reading</h2><div class="rgrid"><a class="rel" href="ai-risk-scoring-framework-tenets.html"><span class="meta">Strategy</span><b>Ten tenets of a defensible AI risk scoring framework</b></a><a class="rel" href="ai-governance-engineering-stage.html"><span class="meta">Engineering</span><b>Governance at the engineering stage: building AI controls into the pipeline, not onto it</b></a></div></div></section>
+
+</main>
+<footer class="foot">
+<div class="wrap fgrid">
+<div><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true" class="mark"><rect width="64" height="64" rx="12" fill="currentColor"/><rect x="15" y="16" width="30" height="6" rx="1" fill="var(--bgx)"/><rect x="15" y="29" width="21" height="6" rx="1" fill="var(--bgx)"/><rect x="15" y="42" width="30" height="6" rx="1" fill="var(--bgx)"/><circle cx="46" cy="32" r="4.5" fill="#e8251a"/></svg><span><b>Evoke</b> Strategic Solutions</span></a>
+<p>Independent research and advisory on the governance of advanced AI.</p></div>
+<div><h4>Explore</h4><a href="../services.html">Services</a><a href="../publications.html">Publications</a><a href="../news.html">News</a><a href="../index.html#research">Research areas</a><a href="../about.html">About</a><a href="https://cal.com/weikko-lund-hxrmgu/30min" target="_blank" rel="noopener">Book a briefing</a></div>
+<div><h4>Latest</h4><a href="../articles/engineering-governance-foundations.html">Engineering governance from zero</a><a href="../articles/ai-governance-engineering-stage.html">Governance at the engineering stage</a><a href="../articles/colorado-admt-act-compliance.html">Colorado&#x27;s ADMT Act goes live</a></div>
+</div>
+<div class="wrap legal">© 2026 Evoke Strategic Solutions. Publications are for general information and are not legal advice.</div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
