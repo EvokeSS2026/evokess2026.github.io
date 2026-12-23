@@ -214,5 +214,29 @@
     "url": "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/22/facing-ai-fears-trump-task-force-says-in-new-memo-it-will-enforce-laws-to-protect-americans/",
     "summary": "A 19-page task force memo maps existing federal powers, including DOJ fraud statutes and FTC and Treasury authorities, onto AI risks and urges agencies to enforce them, signaling an enforcement-first approach while leaving room for new authorities.",
     "topic": "Regulation"
+  },
+  {
+    "date": "2026-12-21",
+    "title": "Congress sends AI chip export control bill to the President after 331-0 House vote",
+    "source": "The Next Web",
+    "url": "https://thenextweb.com/news/house-passes-ai-chip-export-controls-331-0-trump",
+    "summary": "The House unanimously passed the Export Controls Modernization Act a day after the Senate, writing curbs on top AI chip sales into law, quadrupling maximum civil fines and targeting unauthorized model distillation. The White House has not said whether it will sign.",
+    "topic": "Regulation"
+  },
+  {
+    "date": "2026-12-21",
+    "title": "Kenya's central bank bars payment firms from onboarding customers on AI decisions alone",
+    "source": "TechAfrica News",
+    "url": "https://techafricanews.com/2026/12/21/kenyas-central-bank-puts-limits-on-ai-only-customer-and-merchant-onboarding/",
+    "summary": "A Central Bank of Kenya directive requires payment service providers to keep human oversight of AI onboarding, validate AI systems independently, test for bias and use deepfake-resistant liveness checks, showing financial regulators turning AI governance expectations into binding rules.",
+    "topic": "Regulation"
+  },
+  {
+    "date": "2026-12-22",
+    "title": "EU data protection supervisor finds CV-scoring tool makes automated decisions",
+    "source": "PPC Land",
+    "url": "https://ppc.land/recruiters-can-ignore-this-eu-hiring-ai-it-still-decides-watchdog-says/",
+    "summary": "The EDPS published the exit report of its first AI regulatory sandbox pilot, concluding that interview shortlisting with the Commission's job-matching tool counts as automated decision-making even when recruiters can override scores. The guidance is preliminary but relevant to AI hiring tools.",
+    "topic": "Privacy"
   }
 ]
