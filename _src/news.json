@@ -238,5 +238,21 @@
     "url": "https://ppc.land/recruiters-can-ignore-this-eu-hiring-ai-it-still-decides-watchdog-says/",
     "summary": "The EDPS published the exit report of its first AI regulatory sandbox pilot, concluding that interview shortlisting with the Commission's job-matching tool counts as automated decision-making even when recruiters can override scores. The guidance is preliminary but relevant to AI hiring tools.",
     "topic": "Privacy"
+  },
+  {
+    "date": "2026-12-22",
+    "title": "India's competition regulator to examine WhatsApp's block on rival AI assistants",
+    "source": "Reuters (The Star)",
+    "url": "https://www.thestar.com.my/tech/tech-news/2026/12/22/exclusive-whatsapp-hit-with-india-antitrust-scrutiny-over-its-blocking-of-rival-ai-agents",
+    "summary": "Reuters reports the Competition Commission of India will review a complaint that Meta abuses its dominance by barring general-purpose AI assistants from WhatsApp, which has over 500 million Indian users. It adds to scrutiny of AI agent access in the EU, Brazil and the UK.",
+    "topic": "Regulation"
+  },
+  {
+    "date": "2026-12-23",
+    "title": "Justice Department drops its challenge to Colorado's repealed AI discrimination law",
+    "source": "Bloomberg Law",
+    "url": "https://news.bloomberglaw.com/daily-labor-report/musk-led-suit-challenging-colorado-ai-law-ends-as-doj-drops-out",
+    "summary": "DOJ voluntarily dismissed its First Amendment claims against Colorado's 2024 AI Act days after xAI exited, ending the administration's first court challenge to a state AI law. Colorado's narrower replacement law on automated employment and admissions decisions takes effect January 1.",
+    "topic": "Regulation"
   }
 ]
