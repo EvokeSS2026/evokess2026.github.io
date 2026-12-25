@@ -254,5 +254,21 @@
     "url": "https://news.bloomberglaw.com/daily-labor-report/musk-led-suit-challenging-colorado-ai-law-ends-as-doj-drops-out",
     "summary": "DOJ voluntarily dismissed its First Amendment claims against Colorado's 2024 AI Act days after xAI exited, ending the administration's first court challenge to a state AI law. Colorado's narrower replacement law on automated employment and admissions decisions takes effect January 1.",
     "topic": "Regulation"
+  },
+  {
+    "date": "2026-12-23",
+    "title": "OpenAI's CEO proposes a federal agency to oversee the most capable AI systems",
+    "source": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+    "summary": "Sam Altman called for a new US agency covering only frontier labs whose systems could cause catastrophic harm, with shared capability limits and safety cases required before exceeding them, adding an industry voice to the debate over federal frontier AI oversight.",
+    "topic": "Strategy"
+  },
+  {
+    "date": "2026-12-24",
+    "title": "India opens consultation on a risk-based AI framework with lifecycle accountability",
+    "source": "Business Standard",
+    "url": "https://www.business-standard.com/industry/news/meity-proposes-ai-framework-to-extend-accountability-across-lifecycle-126122401360_1.html",
+    "summary": "India's IT ministry released a draft AI regulatory framework that tiers systems by risk, spreads duties across developers, deployers and platforms, proposes an AI Safety Institute and adds safeguards for AI agents. Comments are due January 31.",
+    "topic": "Regulation"
   }
 ]
