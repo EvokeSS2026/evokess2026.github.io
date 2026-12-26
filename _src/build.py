@@ -720,6 +720,8 @@ def workingpapers():
 .ahero p{{color:#c3cbd2;font-size:clamp(17px,1.5vw,19px);margin:0 0 14px;max-width:36em}}
 .ahero .pic{{aspect-ratio:72/52;background:#1d2125;border-radius:4px;overflow:hidden}}
 .ahero .pic svg{{width:100%;height:100%;display:block}}
+.wplogo{{justify-self:center;width:min(100%,360px)}}
+.wplogo img{{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 0 0 1px #2a2f34}}
 .btnrow{{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}}
 .btnghost{{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid #c3cbd2;color:#fff;text-decoration:none;font:600 15px var(--disp);border-radius:3px}}
 .btnghost:hover{{border-color:#fff}}
@@ -752,7 +754,7 @@ def workingpapers():
 <p>A free, open series on how AI systems are governed and what works in practice. We invite researchers and practitioners to share early research, case reports, audits, replications and null results.</p>
 <p>Every paper gets a permanent DOI on Zenodo, is free to read, and costs nothing to submit.</p>
 <div class="btnrow"><a class="btnx" href="{WP_SUBMIT}" target="_blank" rel="noopener">Submit a working paper</a><a class="btnghost" href="{WP_URL}" target="_blank" rel="noopener">Browse the series</a></div></div>
-<div class="pic">{lattice(seed=41)}</div>
+<div class="wplogo"><img src="assets/brand/raigwp-logo-square.svg" width="600" height="600" alt="Responsible AI Governance Working Papers logo"></div>
 </div></section>
 
 <section class="blk"><div class="wrap">
