@@ -270,5 +270,13 @@
     "url": "https://www.business-standard.com/industry/news/meity-proposes-ai-framework-to-extend-accountability-across-lifecycle-126122401360_1.html",
     "summary": "India's IT ministry released a draft AI regulatory framework that tiers systems by risk, spreads duties across developers, deployers and platforms, proposes an AI Safety Institute and adds safeguards for AI agents. Comments are due January 31.",
     "topic": "Regulation"
+  },
+  {
+    "date": "2026-12-24",
+    "title": "Dutch court orders Meta to stop selling its smart glasses over privacy concerns",
+    "source": "CNN (via KESQ)",
+    "url": "https://kesq.com/news/national-world/cnn-world/2026/12/24/dutch-court-orders-meta-to-stop-selling-smart-glasses-over-privacy-infringement/",
+    "summary": "An Amsterdam court found Meta's camera glasses can record people without consent, ordered sales halted and barred using Dutch residents' recordings for AI training. Meta plans to appeal; the case tests how privacy law constrains AI-enabled wearables.",
+    "topic": "Privacy"
   }
 ]
