@@ -77,7 +77,7 @@ LOGO = ('<svg viewBox="0 0 64 64" aria-hidden="true" class="mark"><rect width="6
 # ---------- shared page shell ----------
 def page(title, search, body, depth=0, active="", desc="", ogtype="website"):
     p = "../" * depth
-    nav = [("services.html", "Services", "services"), ("index.html#research", "Research areas", "research"), ("publications.html", "Publications", "pubs"), ("news.html", "News", "news"),
+    nav = [("services.html", "Services", "services"), ("index.html#research", "Research areas", "research"), ("publications.html", "Publications", "pubs"), ("working-papers.html", "Working papers", "wp"), ("news.html", "News", "news"),
            ("about.html", "About", "about"), ("index.html#contact", "Contact", "contact")]
     navh = "".join(f'<a href="{p}{h}"{" aria-current=page" if k==active else ""}>{t}</a>' for h, t, k in nav)
     return f"""<!DOCTYPE html>
@@ -119,7 +119,7 @@ def page(title, search, body, depth=0, active="", desc="", ogtype="website"):
 <div class="wrap fgrid">
 <div><a class="brand" href="{p}index.html">{LOGO}<span><b>Evoke</b> Strategic Solutions</span></a>
 <p>Independent research and advisory on the governance of advanced AI.</p></div>
-<div><h4>Explore</h4><a href="{p}services.html">Services</a><a href="{p}publications.html">Publications</a><a href="{p}news.html">News</a><a href="{p}index.html#research">Research areas</a><a href="{p}about.html">About</a><a href="{CAL_URL}" target="_blank" rel="noopener">Book a briefing</a></div>
+<div><h4>Explore</h4><a href="{p}services.html">Services</a><a href="{p}publications.html">Publications</a><a href="{p}working-papers.html">Working papers</a><a href="{p}news.html">News</a><a href="{p}index.html#research">Research areas</a><a href="{p}about.html">About</a><a href="{CAL_URL}" target="_blank" rel="noopener">Book a briefing</a></div>
 <div><h4>Latest</h4>{"".join(f'<a href="{p}articles/{a["slug"]}.html">{esc(a["title"].split(":")[0])}</a>' for a in ARTS[:3])}</div>
 </div>
 <div class="wrap legal">© {datetime.date(2026,12,17).year} {ORG}. Publications are for general information and are not legal advice.</div>
@@ -707,6 +707,98 @@ def about():
                 f"About page for {ORG}: its mission in AI governance research, who it serves, and its editorial standards on primary sources, independence, even-handedness, actionability and corrections.",
                 body, 0, "about")
 
+WP_URL = "https://zenodo.org/communities/raigwp/"
+WP_SUBMIT = "https://zenodo.org/uploads/new?community=raigwp"
+
+def workingpapers():
+    body = f"""
+<style>
+.ahero{{background:#16191c;color:#fff}}
+.ahero .wrap{{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(40px,6vw,80px)}}
+.ahero .kick{{font:600 13px var(--disp);letter-spacing:.08em;text-transform:uppercase;color:#ff6a5f;margin:0 0 12px}}
+.ahero h1{{font:700 clamp(32px,4.6vw,52px)/1.06 var(--disp);margin:0 0 18px;letter-spacing:-.02em}}
+.ahero p{{color:#c3cbd2;font-size:clamp(17px,1.5vw,19px);margin:0 0 14px;max-width:36em}}
+.ahero .pic{{aspect-ratio:72/52;background:#1d2125;border-radius:4px;overflow:hidden}}
+.ahero .pic svg{{width:100%;height:100%;display:block}}
+.btnrow{{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}}
+.btnghost{{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid #c3cbd2;color:#fff;text-decoration:none;font:600 15px var(--disp);border-radius:3px}}
+.btnghost:hover{{border-color:#fff}}
+.blk{{padding-block:clamp(48px,7vw,88px)}}
+.blk.alt{{background:var(--panel)}}
+.ghead{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(16px,5vw,72px);align-items:end;margin-bottom:32px}}
+.ghead h2{{font:700 clamp(28px,3.4vw,42px)/1.08 var(--disp);margin:0;letter-spacing:-.01em}}
+.ghead p{{margin:0;color:var(--soft);font-size:18px;max-width:34em}}
+.cards{{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:clamp(20px,3vw,32px)}}
+.cards div{{border-top:2px solid var(--ink);padding-top:18px}}
+.cards b{{display:block;font:700 20px/1.2 var(--disp);margin-bottom:8px}}
+.cards p{{margin:0;color:var(--soft)}}
+.how{{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:24px;counter-reset:s}}
+.how div{{border-top:1px solid var(--line);padding-top:16px}}
+.how b{{display:block;font:600 18px var(--disp);margin-bottom:6px}}
+.how b::before{{counter-increment:s;content:counter(s,decimal-leading-zero);color:var(--accent);margin-right:10px}}
+.how p{{margin:0;color:var(--soft)}}
+.pol{{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px 40px;margin:0;padding:0;list-style:none}}
+.pol li{{border-top:1px solid var(--line);padding-top:14px;color:var(--soft)}}
+.pol li b{{color:var(--ink)}}
+.wcta{{background:#16191c;color:#fff;padding-block:clamp(48px,7vw,88px)}}
+.wcta h2{{font:700 clamp(28px,3.4vw,42px)/1.08 var(--disp);margin:0 0 14px}}
+.wcta p{{color:#c3cbd2;margin:0 0 22px;max-width:40em}}
+.note{{font-size:15px;color:var(--soft);margin-top:24px}}
+@media(max-width:820px){{.ahero .wrap,.ghead{{grid-template-columns:minmax(0,1fr)}}}}
+</style>
+<section class="ahero"><div class="wrap">
+<div><p class="kick">Call for papers</p>
+<h1>Responsible AI Governance Working Papers</h1>
+<p>A free, open series on how AI systems are governed and what works in practice. We invite researchers and practitioners to share early research, case reports, audits, replications and null results.</p>
+<p>Every paper gets a permanent DOI on Zenodo, is free to read, and costs nothing to submit.</p>
+<div class="btnrow"><a class="btnx" href="{WP_SUBMIT}" target="_blank" rel="noopener">Submit a working paper</a><a class="btnghost" href="{WP_URL}" target="_blank" rel="noopener">Browse the series</a></div></div>
+<div class="pic">{lattice(seed=41)}</div>
+</div></section>
+
+<section class="blk"><div class="wrap">
+<div class="ghead"><h2>What we publish</h2><p>Research on AI risk management, auditing, accountability, fairness, safety, regulation, procurement and oversight. The aim is to give people who build, oversee and regulate AI better evidence to work from.</p></div>
+<div class="cards">
+<div><b>Early research</b><p>Work in progress that is ready for discussion, with a clear question, method and sources.</p></div>
+<div><b>Case reports</b><p>How an organization governed a real AI system: what was tried, what worked and what did not.</p></div>
+<div><b>Audits and evaluations</b><p>Independent reviews of AI systems, controls or governance programs, with methods described.</p></div>
+<div><b>Replications and null results</b><p>Attempts to repeat earlier findings, and results that did not pan out. Both are welcome.</p></div>
+</div>
+<p class="note">Marketing material, and opinion without evidence or a clear argument, are out of scope.</p>
+</div></section>
+
+<section class="blk alt"><div class="wrap">
+<div class="ghead"><h2>How to submit</h2><p>Submissions go through Zenodo, the open research repository run by CERN. You will need a free Zenodo account.</p></div>
+<div class="how">
+<div><b>Prepare your paper</b><p>A PDF with title, authors, abstract, sources, and disclosures of funding, employment, any stake in the systems studied, and AI use beyond basic language editing.</p></div>
+<div><b>Upload to the series</b><p>Use the submit button, which opens a new Zenodo upload already linked to the series. Add the details and choose a CC BY license.</p></div>
+<div><b>Editor check</b><p>An editor reviews scope, clarity, sources, disclosures and basic soundness, and aims to reply within 14 days. This is not peer review.</p></div>
+<div><b>Publication</b><p>Accepted papers appear in the series with a DOI, labeled Editor checked, or Peer reviewed if you requested two independent reviews.</p></div>
+</div>
+</div></section>
+
+<section class="blk"><div class="wrap">
+<div class="ghead"><h2>Author policies</h2><p>A short summary. The full curation policy on Zenodo is the authoritative version.</p></div>
+<ul class="pol">
+<li><b>Peer review.</b> Optional. Authors may ask for two independent reviews, and papers are labeled accordingly.</li>
+<li><b>Copyright.</b> Authors keep their copyright and publish under a CC BY license.</li>
+<li><b>Journals.</b> You may submit the paper to a journal later. Check that journal's policy on working papers first.</li>
+<li><b>AI use.</b> Disclose AI use beyond basic language editing. AI tools cannot be authors, and you are responsible for everything you submit. People write all peer reviews and make all decisions.</li>
+<li><b>Conflicts.</b> Disclose funding, employment and any stake in the systems you study. Editors do not approve their own papers.</li>
+<li><b>Corrections.</b> Fix errors by posting a new version that explains the change. Earlier versions stay available.</li>
+</ul>
+<p class="note"><a href="https://zenodo.org/communities/raigwp/curation-policy" target="_blank" rel="noopener">Read the full curation policy on Zenodo</a></p>
+</div></section>
+
+<section class="wcta"><div class="wrap">
+<h2>Share your evidence</h2>
+<p>If you have studied how AI is governed in practice, in a company, an agency or a lab, others can learn from it. Submissions are free, open and permanent.</p>
+<div class="btnrow"><a class="btnx" href="{WP_SUBMIT}" target="_blank" rel="noopener">Submit a working paper</a><a class="btnghost" href="{WP_URL}" target="_blank" rel="noopener">Browse the series</a></div>
+</div></section>
+"""
+    return page(f"Working papers | {ORG}",
+                "Call for papers: Responsible AI Governance Working Papers, a free, open series on Zenodo for early research, case reports, audits, replications and null results on AI governance. How to submit, scope and author policies.",
+                body, 0, "wp", desc="Submit to Responsible AI Governance Working Papers, a free, open series on Zenodo for research on how AI is governed in practice.")
+
 def notfound():
     body = """
 <section class="ahead" style="min-height:60vh;display:grid;align-items:center"><div class="wrap narrow">
@@ -773,7 +865,7 @@ def main():
     open(OUT + "/assets/site.js", "w").write(JS)
     latest = max(a["date"] for a in ARTS)
     rels = []
-    for rel, fn in (("index.html", home), ("publications.html", pubs), ("news.html", news), ("about.html", about), ("services.html", services)):
+    for rel, fn in (("index.html", home), ("publications.html", pubs), ("news.html", news), ("about.html", about), ("services.html", services), ("working-papers.html", workingpapers)):
         open(OUT + "/" + rel, "w").write(seo(rel, fn()))
         rels.append((rel, latest if rel in ("index.html", "publications.html") else None))
     open(OUT + "/feed.xml", "w").write(feed())
