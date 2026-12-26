@@ -1,5 +1,5 @@
 import os, re, random, html, datetime, shutil
-import glob, importlib.util, sys
+import glob, importlib.util, sys, json
 SRC = os.path.dirname(os.path.abspath(__file__))
 def _load_articles():
     out = []
@@ -725,9 +725,10 @@ def feed():
     for a in ARTS[:30]:
         d = datetime.datetime.fromisoformat(a["date"] + "T12:00:00+00:00")
         u = f"{SITE_URL}/articles/{a['slug']}.html"
-        items += f"<item><title>{esc(a['title'])}</title><link>{u}</link><guid isPermaLink=\"true\">{u}</guid><pubDate>{format_datetime(d)}</pubDate><category>{esc(a['topic'])}</category><description>{esc(a['dek'])}</description></item>\n"
+        items += f"<item><title>{esc(a['title'])}</title><link>{u}</link><guid isPermaLink=\"true\">{u}</guid><pubDate>{format_datetime(d)}</pubDate><category>{esc(a['topic'])}</category><description>{esc(a['dek'])}</description><content:encoded><![CDATA[{abs_links(a['body'])}<p>Originally published by Evoke Strategic Solutions at <a href=\"{u}\">{u}</a>.</p>]]></content:encoded></item>\n"
     return f"""<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<atom:link href="{SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>
 <title>Evoke Strategic Solutions: Publications</title>
 <link>{SITE_URL}/publications.html</link>
 <description>Independent research on the governance of advanced AI.</description>
@@ -735,19 +736,50 @@ def feed():
 {items}</channel></rss>
 """
 
+def abs_links(h):
+    h = re.sub(r'href="(?!https?:|#|mailto:)([^"]+)"', lambda m: f'href="{SITE_URL}/articles/{m.group(1)}"', h)
+    return h.replace("]]>", "]]&gt;")
+
+def seo(rel, html, art=None):
+    url = SITE_URL + "/" + ("" if rel == "index.html" else rel)
+    extra = f'<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">\n'
+    if art:
+        ld = {"@context": "https://schema.org", "@type": "Article", "headline": art["title"][:110],
+              "description": art["dek"], "datePublished": art["date"], "dateModified": art["date"],
+              "image": SITE_URL + "/assets/social-card.png", "mainEntityOfPage": url,
+              "articleSection": art["topic"],
+              "author": {"@type": "Organization", "name": "Evoke Strategic Solutions", "url": SITE_URL},
+              "publisher": {"@type": "Organization", "name": "Evoke Strategic Solutions",
+                            "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/brand/evoke-symbol-512.png"}}}
+        extra += f'<meta property="article:published_time" content="{art["date"]}">\n<script type="application/ld+json">{json.dumps(ld)}</script>\n'
+    elif rel == "index.html":
+        ld = {"@context": "https://schema.org", "@type": "Organization", "name": "Evoke Strategic Solutions", "url": SITE_URL,
+              "logo": SITE_URL + "/assets/brand/evoke-symbol-512.png",
+              "sameAs": ["https://www.linkedin.com/in/robertwlund"]}
+        extra += f'<script type="application/ld+json">{json.dumps(ld)}</script>\n'
+    return html.replace("</head>", extra + "</head>", 1)
+
+def sitemap(rels):
+    today = datetime.date.today().isoformat()
+    rows = ""
+    for rel, lm in rels:
+        u = SITE_URL + "/" + ("" if rel == "index.html" else rel)
+        rows += f"<url><loc>{u}</loc><lastmod>{lm or today}</lastmod></url>\n"
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n'
+
 def main():
     os.makedirs(OUT + "/articles", exist_ok=True); os.makedirs(OUT + "/assets", exist_ok=True)
     open(OUT + "/assets/site.css", "w").write(CSS)
     open(OUT + "/assets/site.js", "w").write(JS)
-    open(OUT + "/index.html", "w").write(home())
-    open(OUT + "/publications.html", "w").write(pubs())
+    latest = max(a["date"] for a in ARTS)
+    rels = []
+    for rel, fn in (("index.html", home), ("publications.html", pubs), ("news.html", news), ("about.html", about), ("services.html", services)):
+        open(OUT + "/" + rel, "w").write(seo(rel, fn()))
+        rels.append((rel, latest if rel in ("index.html", "publications.html") else None))
     open(OUT + "/feed.xml", "w").write(feed())
-    open(OUT + "/news.html", "w").write(news())
-    open(OUT + "/about.html", "w").write(about())
-    open(OUT + "/services.html", "w").write(services())
     open(OUT + "/404.html", "w").write(notfound())
     open(OUT + "/assets/favicon.svg", "w").write(FAVICON)
-    open(OUT + "/robots.txt", "w").write("User-agent: *\nAllow: /\n")
+    open(OUT + "/robots.txt", "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     shutil.copy(os.path.join(SRC, "social-card.png"), OUT + "/assets/social-card.png")
     shutil.copy(os.path.join(SRC, "apple-touch-icon.png"), OUT + "/assets/apple-touch-icon.png")
     shutil.copy(os.path.join(SRC, "favicon.ico"), OUT + "/favicon.ico")
@@ -756,7 +788,10 @@ def main():
     for f in os.listdir(bdir):
         shutil.copy(os.path.join(bdir, f), OUT + "/assets/brand/" + f)
     for a in ARTS:
-        open(f"{OUT}/articles/{a['slug']}.html", "w").write(article(a))
+        rel = f"articles/{a['slug']}.html"
+        open(f"{OUT}/{rel}", "w").write(seo(rel, article(a), a))
+        rels.append((rel, a["date"]))
+    open(OUT + "/sitemap.xml", "w").write(sitemap(rels))
     for a in ARTS:
         print(a["date"], words(a), "words", a["slug"])
 
