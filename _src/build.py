@@ -77,7 +77,7 @@ LOGO = ('<svg viewBox="0 0 64 64" aria-hidden="true" class="mark"><rect width="6
 # ---------- shared page shell ----------
 def page(title, search, body, depth=0, active="", desc="", ogtype="website"):
     p = "../" * depth
-    nav = [("services.html", "Services", "services"), ("index.html#research", "Research areas", "research"), ("publications.html", "Publications", "pubs"), ("working-papers.html", "Working papers", "wp"), ("news.html", "News", "news"),
+    nav = [("services.html", "Services", "services"), ("index.html#research", "Research areas", "research"), ("publications.html", "Publications", "pubs"), ("working-papers.html", "Working papers", "wp"), ("news.html", "News", "news"), ("videos.html", "Videos", "videos"),
            ("about.html", "About", "about"), ("index.html#contact", "Contact", "contact")]
     navh = "".join(f'<a href="{p}{h}"{" aria-current=page" if k==active else ""}>{t}</a>' for h, t, k in nav)
     return f"""<!DOCTYPE html>
@@ -119,7 +119,7 @@ def page(title, search, body, depth=0, active="", desc="", ogtype="website"):
 <div class="wrap fgrid">
 <div><a class="brand" href="{p}index.html">{LOGO}<span><b>Evoke</b> Strategic Solutions</span></a>
 <p>Independent research and advisory on the governance of advanced AI.</p></div>
-<div><h4>Explore</h4><a href="{p}services.html">Services</a><a href="{p}publications.html">Publications</a><a href="{p}working-papers.html">Working papers</a><a href="{p}news.html">News</a><a href="{p}index.html#research">Research areas</a><a href="{p}about.html">About</a><a href="{CAL_URL}" target="_blank" rel="noopener">Book a briefing</a></div>
+<div><h4>Explore</h4><a href="{p}services.html">Services</a><a href="{p}publications.html">Publications</a><a href="{p}working-papers.html">Working papers</a><a href="{p}news.html">News</a><a href="{p}videos.html">Videos</a><a href="{p}index.html#research">Research areas</a><a href="{p}about.html">About</a><a href="{CAL_URL}" target="_blank" rel="noopener">Book a briefing</a></div>
 <div><h4>Latest</h4>{"".join(f'<a href="{p}articles/{a["slug"]}.html">{esc(a["title"].split(":")[0])}</a>' for a in ARTS[:3])}</div>
 </div>
 <div class="wrap legal">© {datetime.date(2026,12,17).year} {ORG}. Publications are for general information and are not legal advice.</div>
@@ -674,6 +674,8 @@ def about():
 .rows p{{margin:0;color:var(--soft)}}
 .mission{{font:600 clamp(22px,2.6vw,30px)/1.3 var(--disp);max-width:30em;margin:0;letter-spacing:-.01em}}
 .mission em{{font-style:normal;color:var(--accent)}}
+.founder p{{margin:0 0 16px;color:var(--soft);font-size:18px;max-width:38em}}
+.founder b{{color:var(--ink)}}
 @media(max-width:820px){{.ahero .wrap,.two{{grid-template-columns:minmax(0,1fr)}}.rows div{{grid-template-columns:minmax(0,1fr);gap:4px}}}}
 </style>
 <section class="ahero"><div class="wrap">
@@ -688,16 +690,26 @@ def about():
 </div></section>
 
 <section class="blk alt"><div class="wrap two">
+<h2>Our founder</h2>
+<div class="founder">
+<p><b>Robert W. Lund, MBA, CBIP</b> founded Evoke Strategic Solutions to bring practical, evidence-based AI governance to organizations of every size.</p>
+<p>His AI governance work began in early 2023, months after generative AI reached the mainstream and before ISO/IEC 42001 or the EU AI Act had been finalized. That year, as part of Gartner's consulting practice, he developed generative AI governance approaches and AI readiness assessments for client organizations, including rapid-deployment governance taskforces, AI inventories, use case intake processes and cross-functional oversight committees.</p>
+<p>His background spans life sciences and healthcare, where he has worked on AI in regulatory affairs, compliance, quality and drug discovery.</p>
+<p><a href="https://www.linkedin.com/in/robertwlund" target="_blank" rel="noopener">Connect on LinkedIn</a> &middot; <a href="articles/ai-governance-2023-to-now.html">Read: what we knew about AI governance in 2023, and what changed</a></p>
+</div>
+</div></section>
+
+<section class="blk"><div class="wrap two">
 <h2>Who we serve</h2>
 <div class="rows">{sv}</div>
 </div></section>
 
-<section class="blk"><div class="wrap two">
+<section class="blk alt"><div class="wrap two">
 <h2>Our editorial standards</h2>
 <div class="rows">{ph}</div>
 </div></section>
 
-<section class="blk alt"><div class="wrap two">
+<section class="blk"><div class="wrap two">
 <h2>Start with our research.</h2>
 <div><p style="margin:0 0 20px;color:var(--soft);max-width:36em">Our publications cover NIST's frameworks, the governance of AI agents, AI security, U.S. and EU regulation, and evaluation integrity.</p>
 <a class="btnx" href="publications.html">Browse publications</a> <a class="btnx ghost" href="{CAL_URL}" target="_blank" rel="noopener">Book a briefing</a></div>
@@ -801,6 +813,53 @@ def workingpapers():
                 "Call for papers: Responsible AI Governance Working Papers, a free, open series on Zenodo for early research, case reports, audits, replications and null results on AI governance. How to submit, scope and author policies.",
                 body, 0, "wp", desc="Submit to Responsible AI Governance Working Papers, a free, open series on Zenodo for research on how AI is governed in practice.")
 
+VIDEOS = [
+    {"file": "evoke-short-1-six-habits", "title": "Six habits every AI team needs", "date": "2026-12-26", "length": "47 seconds",
+     "desc": "The six engineering foundations of AI governance: inventory, ownership, version control, pre-release tests, logging and change notes.",
+     "article": ("engineering-governance-foundations", "Engineering governance from zero"),
+     "script": ["Your AI team doesn't need a platform. It needs six habits.",
+                "When someone asks how your AI works, the answer lives in your repos and logs. Capture it as you go.",
+                "One: keep a list of every AI system, including vendor tools.",
+                "Two: give each one a named owner.",
+                "Three: prompts and settings go in the repo, reviewed like code.",
+                "Four: run a small, fixed test set before every release.",
+                "Five: log it from day one. High-risk AI systems under the EU AI Act must record events automatically, for their whole lifetime.",
+                "Six: write a short note for every change.",
+                "Can you answer five questions about every AI system in an hour? Full article and checklist at evokess2026.github.io."]},
+]
+
+def videos():
+    cards = ""
+    for v in VIDEOS:
+        slug, atitle = v["article"]
+        script = "".join(f"<p>{esc(x)}</p>" for x in v["script"])
+        cards += f"""<article class="vcard"><div class="vplayer"><video controls playsinline preload="metadata" poster="media/{v['file']}.jpg" width="1080" height="1920"><source src="media/{v['file']}.mp4" type="video/mp4">Your browser cannot play this video. <a href="media/{v['file']}.mp4">Download it</a>.</video></div>
+<div class="vtext"><p class="vmeta">{fdate(v['date'])} &middot; {v['length']}</p><h2>{esc(v['title'])}</h2><p>{esc(v['desc'])}</p>
+<p><a href="articles/{slug}.html">Read the full article: {esc(atitle)}</a></p>
+<details><summary>Transcript</summary>{script}</details></div></article>"""
+    body = f"""
+<style>
+.vhead{{background:#16191c;color:#fff;padding-block:clamp(40px,6vw,72px)}}
+.vhead h1{{font:700 clamp(34px,4.8vw,54px)/1.05 var(--disp);margin:0 0 14px;letter-spacing:-.02em}}
+.vhead p{{color:#c3cbd2;font-size:clamp(17px,1.5vw,19px);margin:0;max-width:40em}}
+.vlist{{padding-block:clamp(40px,6vw,80px)}}
+.vcard{{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;border-top:2px solid var(--ink);padding-top:28px}}
+.vplayer video{{width:100%;height:auto;display:block;border-radius:8px;background:#16191c}}
+.vmeta{{font:600 13px var(--disp);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:0 0 8px}}
+.vtext h2{{font:700 clamp(26px,3vw,36px)/1.1 var(--disp);margin:0 0 12px}}
+.vtext p{{color:var(--soft);max-width:36em}}
+.vtext details{{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}}
+.vtext summary{{cursor:pointer;font:600 16px var(--disp);color:var(--ink);min-height:44px;display:flex;align-items:center}}
+.vtext details p{{margin:8px 0}}
+@media(max-width:820px){{.vcard{{grid-template-columns:minmax(0,1fr)}}.vplayer{{max-width:360px}}}}
+</style>
+<section class="vhead"><div class="wrap"><h1>Videos</h1>
+<p>AI governance in 60 seconds: short videos on the ideas in our research, each linked to the full article.</p></div></section>
+<section class="vlist"><div class="wrap">{cards}</div></section>
+"""
+    return page(f"Videos | {ORG}", f"Short videos from {ORG} on AI governance, each linked to the full research article, with transcripts.", body, 0, "videos",
+                desc="AI governance in 60 seconds: short videos from Evoke Strategic Solutions.")
+
 def notfound():
     body = """
 <section class="ahead" style="min-height:60vh;display:grid;align-items:center"><div class="wrap narrow">
@@ -867,7 +926,7 @@ def main():
     open(OUT + "/assets/site.js", "w").write(JS)
     latest = max(a["date"] for a in ARTS)
     rels = []
-    for rel, fn in (("index.html", home), ("publications.html", pubs), ("news.html", news), ("about.html", about), ("services.html", services), ("working-papers.html", workingpapers)):
+    for rel, fn in (("index.html", home), ("publications.html", pubs), ("news.html", news), ("about.html", about), ("services.html", services), ("working-papers.html", workingpapers), ("videos.html", videos)):
         open(OUT + "/" + rel, "w").write(seo(rel, fn()))
         rels.append((rel, latest if rel in ("index.html", "publications.html") else None))
     open(OUT + "/feed.xml", "w").write(feed())
@@ -877,6 +936,9 @@ def main():
     shutil.copy(os.path.join(SRC, "social-card.png"), OUT + "/assets/social-card.png")
     shutil.copy(os.path.join(SRC, "apple-touch-icon.png"), OUT + "/assets/apple-touch-icon.png")
     shutil.copy(os.path.join(SRC, "favicon.ico"), OUT + "/favicon.ico")
+    os.makedirs(OUT + "/media", exist_ok=True)
+    for f in os.listdir(os.path.join(SRC, "media")):
+        shutil.copy(os.path.join(SRC, "media", f), OUT + "/media/" + f)
     bdir = os.path.join(SRC, "brand")
     os.makedirs(OUT + "/assets/brand", exist_ok=True)
     for f in os.listdir(bdir):
