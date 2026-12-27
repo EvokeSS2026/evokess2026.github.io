@@ -814,18 +814,16 @@ def workingpapers():
                 body, 0, "wp", desc="Submit to Responsible AI Governance Working Papers, a free, open series on Zenodo for research on how AI is governed in practice.")
 
 VIDEOS = [
-    {"file": "evoke-short-1-six-habits", "title": "Six habits every AI team needs", "date": "2026-12-26", "length": "47 seconds",
-     "desc": "The six engineering foundations of AI governance: inventory, ownership, version control, pre-release tests, logging and change notes.",
-     "article": ("engineering-governance-foundations", "Engineering governance from zero"),
-     "script": ["Your AI team doesn't need a platform. It needs six habits.",
-                "When someone asks how your AI works, the answer lives in your repos and logs. Capture it as you go.",
-                "One: keep a list of every AI system, including vendor tools.",
-                "Two: give each one a named owner.",
-                "Three: prompts and settings go in the repo, reviewed like code.",
-                "Four: run a small, fixed test set before every release.",
-                "Five: log it from day one. High-risk AI systems under the EU AI Act must record events automatically, for their whole lifetime.",
-                "Six: write a short note for every change.",
-                "Can you answer five questions about every AI system in an hour? Full article and checklist at evokess2026.github.io."]},
+    {"file": "evoke-short-colorado-ai-law", "title": "Colorado's AI decision law starts January 1", "date": "2026-12-26", "length": "51 seconds",
+     "desc": "What Colorado's automated decision-making law requires from January 1, 2027: what is in scope, the material-influence presumption, deployer deadlines, vendor documentation and enforcement.",
+     "article": ("colorado-admt-act-compliance", "Colorado's ADMT Act goes live: a two-week compliance guide"),
+     "script": ["Colorado's AI decision law starts January 1. Does your AI score, rank or recommend people?",
+                "It covers consequential decisions in hiring, lending, housing, insurance, education, health care and public benefits. If AI shapes these decisions, it is likely in scope.",
+                "The surprise in the final rules: a human making the final call is not enough. Tools that rank, score or recommend are presumed to materially influence the decision. Document why a tool is out of scope.",
+                "Deployers owe consumers four things. Notice before use. A written explanation within 30 days of an adverse decision. Answers to information requests within 15 days. And, where commercially reasonable, meaningful human review within 45 days.",
+                "Vendors owe you documentation: intended uses, known risks, limitations and training data categories. Renegotiate contracts, do not just reuse them.",
+                "Enforcement is by the Attorney General only, with a 60-day cure period until 2030. That is no reason to wait.",
+                "Is every scoring tool you use documented? The full compliance guide is at evokess2026.github.io. General information, not legal advice."]},
 ]
 
 def videos():
