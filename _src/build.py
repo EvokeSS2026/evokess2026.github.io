@@ -833,7 +833,7 @@ def videos():
     for v in VIDEOS:
         slug, atitle = v["article"]
         script = "".join(f"<p>{esc(x)}</p>" for x in v["script"])
-        cards += f"""<article class="vcard"><div class="vplayer"><video controls playsinline preload="metadata" poster="media/{v['file']}.jpg" width="1080" height="1920"><source src="media/{v['file']}.mp4" type="video/mp4">Your browser cannot play this video. <a href="media/{v['file']}.mp4">Download it</a>.</video></div>
+        cards += f"""<article class="vcard"><div class="vplayer"><video controls playsinline preload="metadata" poster="media/{v['file']}.jpg" width="1080" height="1920"><source src="media/{v['file']}.mp4" type="video/mp4"><source src="media/{v['file']}.webm" type="video/webm">Your browser cannot play this video. <a href="media/{v['file']}.mp4">Download it</a>.</video></div>
 <div class="vtext"><p class="vmeta">{fdate(v['date'])} &middot; {v['length']}</p><h2>{esc(v['title'])}</h2><p>{esc(v['desc'])}</p>
 <p><a href="articles/{slug}.html">Read the full article: {esc(atitle)}</a></p>
 <details><summary>Transcript</summary>{script}</details></div></article>"""
