@@ -278,5 +278,21 @@
     "url": "https://kesq.com/news/national-world/cnn-world/2026/12/24/dutch-court-orders-meta-to-stop-selling-smart-glasses-over-privacy-infringement/",
     "summary": "An Amsterdam court found Meta's camera glasses can record people without consent, ordered sales halted and barred using Dutch residents' recordings for AI training. Meta plans to appeal; the case tests how privacy law constrains AI-enabled wearables.",
     "topic": "Privacy"
+  },
+  {
+    "date": "2026-12-25",
+    "title": "Ukraine approves pilot of AI assistant that drafts court rulings in traffic cases",
+    "source": "Cabinet of Ministers of Ukraine",
+    "url": "https://www.kmu.gov.ua/news/spravy-pro-porushennia-pdr-bez-pokhodiv-do-sudu-uriad-pidtrymav-zapusk-shi-pomichnyka-dlia-suddiv",
+    "summary": "Ukraine's government approved a pilot in which AI drafts decisions on routine traffic violation cases for judges to sign, edit or reject, with drivers able to accept outcomes in the Diia app. It is an early test of AI in judicial workflows.",
+    "topic": "Regulation"
+  },
+  {
+    "date": "2026-12-26",
+    "title": "China's data regulator to fast-track rules on using lawful data for AI training",
+    "source": "The Next Web",
+    "url": "https://thenextweb.com/news/china-ai-training-data-rules-draft",
+    "summary": "China's National Data Administration said it will accelerate its draft policy allowing AI training on legally obtained data, including contract defaults and model rights when data proves non-compliant. Developers sourcing Chinese data should watch for 2027 pilots and guidance.",
+    "topic": "Privacy"
   }
 ]
