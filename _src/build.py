@@ -77,7 +77,7 @@ LOGO = ('<svg viewBox="0 0 64 64" aria-hidden="true" class="mark"><rect width="6
 # ---------- shared page shell ----------
 def page(title, search, body, depth=0, active="", desc="", ogtype="website"):
     p = "../" * depth
-    nav = [("services.html", "Services", "services"), ("index.html#research", "Research areas", "research"), ("publications.html", "Publications", "pubs"), ("working-papers.html", "Working papers", "wp"), ("news.html", "News", "news"), ("videos.html", "Videos", "videos"),
+    nav = [("services.html", "Services", "services"), ("publications.html", "Publications", "pubs"), ("working-papers.html", "Working papers", "wp"), ("news.html", "News", "news"), ("videos.html", "Videos", "videos"), ("speaking.html", "Speaking", "speaking"),
            ("about.html", "About", "about"), ("index.html#contact", "Contact", "contact")]
     navh = "".join(f'<a href="{p}{h}"{" aria-current=page" if k==active else ""}>{t}</a>' for h, t, k in nav)
     return f"""<!DOCTYPE html>
