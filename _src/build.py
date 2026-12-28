@@ -118,7 +118,7 @@ def page(title, search, body, depth=0, active="", desc="", ogtype="website"):
 <footer class="foot">
 <div class="wrap fgrid">
 <div><a class="brand" href="{p}index.html">{LOGO}<span><b>Evoke</b> Strategic Solutions</span></a>
-<p>Independent research and advisory on the governance of advanced AI.</p></div>
+<p>Independent research and advisory on the governance of advanced AI.</p><p><a class="fli" href="https://www.linkedin.com/in/robertwlund" target="_blank" rel="noopener" aria-label="Robert W. Lund on LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>Robert W. Lund on LinkedIn</span></a></p></div>
 <div><h4>Explore</h4><a href="{p}services.html">Services</a><a href="{p}publications.html">Publications</a><a href="{p}working-papers.html">Working papers</a><a href="{p}news.html">News</a><a href="{p}videos.html">Videos</a><a href="{p}speaking.html">Speaking</a><a href="{p}index.html#research">Research areas</a><a href="{p}about.html">About</a><a href="{CAL_URL}" target="_blank" rel="noopener">Book a briefing</a></div>
 <div><h4>Latest</h4>{"".join(f'<a href="{p}articles/{a["slug"]}.html">{esc(a["title"].split(":")[0])}</a>' for a in ARTS[:3])}</div>
 </div>
@@ -427,6 +427,7 @@ a{color:var(--accent)}
 .shead h2{font:700 clamp(28px,3.2vw,40px)/1.1 var(--disp);margin:0;letter-spacing:-.01em}
 .shead a,.more{font:600 15px var(--disp);color:var(--accent);text-decoration:none}
 .foot{background:#0e1012;color:#a9b2ba;padding-block:48px 24px;--bgx:#0e1012}
+.foot .fli{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#c3cbd2;text-decoration:none}.foot .fli:hover{color:#fff}.foot .fli svg{margin-right:8px;flex:none}
 .foot .brand{color:#fff}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
 .foot h4{font:600 14px var(--disp);color:#fff;margin:4px 0 12px}
@@ -908,7 +909,7 @@ def speaking():
 <div><h1>Speaking</h1>
 <p>Robert W. Lund speaks to boards, executive teams, industry associations and conferences on how organizations can govern AI that is becoming more capable and more autonomous every year.</p>
 <p>Sessions are practical and current, drawn from the same primary-source research behind our publications, and tailored to the audience and sector.</p>
-<a class="btnx" href="#request">Request a speaker</a></div>
+<div class="btnrow" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><a class="btnx" href="#request">Request a speaker</a><a href="https://www.linkedin.com/in/robertwlund" target="_blank" rel="noopener" style="color:#fff;min-height:44px;display:inline-flex;align-items:center">View Robert's LinkedIn profile</a></div></div>
 <div class="pic">{lattice(seed=63)}</div>
 </div></section>
 
