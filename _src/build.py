@@ -119,7 +119,7 @@ def page(title, search, body, depth=0, active="", desc="", ogtype="website"):
 <div class="wrap fgrid">
 <div><a class="brand" href="{p}index.html">{LOGO}<span><b>Evoke</b> Strategic Solutions</span></a>
 <p>Independent research and advisory on the governance of advanced AI.</p></div>
-<div><h4>Explore</h4><a href="{p}services.html">Services</a><a href="{p}publications.html">Publications</a><a href="{p}working-papers.html">Working papers</a><a href="{p}news.html">News</a><a href="{p}videos.html">Videos</a><a href="{p}index.html#research">Research areas</a><a href="{p}about.html">About</a><a href="{CAL_URL}" target="_blank" rel="noopener">Book a briefing</a></div>
+<div><h4>Explore</h4><a href="{p}services.html">Services</a><a href="{p}publications.html">Publications</a><a href="{p}working-papers.html">Working papers</a><a href="{p}news.html">News</a><a href="{p}videos.html">Videos</a><a href="{p}speaking.html">Speaking</a><a href="{p}index.html#research">Research areas</a><a href="{p}about.html">About</a><a href="{CAL_URL}" target="_blank" rel="noopener">Book a briefing</a></div>
 <div><h4>Latest</h4>{"".join(f'<a href="{p}articles/{a["slug"]}.html">{esc(a["title"].split(":")[0])}</a>' for a in ARTS[:3])}</div>
 </div>
 <div class="wrap legal">© {datetime.date(2026,12,17).year} {ORG}. Publications are for general information and are not legal advice.</div>
@@ -695,7 +695,7 @@ def about():
 <p><b>Robert W. Lund, MBA, CBIP</b> founded Evoke Strategic Solutions to bring practical, evidence-based AI governance to organizations of every size.</p>
 <p>His AI governance work began in early 2023, months after generative AI reached the mainstream and before ISO/IEC 42001 or the EU AI Act had been finalized. That year, as part of Gartner's consulting practice, he developed generative AI governance approaches and AI readiness assessments for client organizations, including rapid-deployment governance taskforces, AI inventories, use case intake processes and cross-functional oversight committees.</p>
 <p>His background spans life sciences and healthcare, where he has worked on AI in regulatory affairs, compliance, quality and drug discovery.</p>
-<p><a href="https://www.linkedin.com/in/robertwlund" target="_blank" rel="noopener">Connect on LinkedIn</a> &middot; <a href="articles/ai-governance-2023-to-now.html">Read: what we knew about AI governance in 2023, and what changed</a></p>
+<p><a href="https://www.linkedin.com/in/robertwlund" target="_blank" rel="noopener">Connect on LinkedIn</a> &middot; <a href="speaking.html">Speaking requests</a> &middot; <a href="articles/ai-governance-2023-to-now.html">Read: what we knew about AI governance in 2023, and what changed</a></p>
 </div>
 </div></section>
 
@@ -858,6 +858,132 @@ def videos():
     return page(f"Videos | {ORG}", f"Short videos from {ORG} on AI governance, each linked to the full research article, with transcripts.", body, 0, "videos",
                 desc="AI governance in 60 seconds: short videos from Evoke Strategic Solutions.")
 
+SPEAK_EMAIL = "weikko.lund@evokess.com"
+SPEAK_TOPICS = ["AI governance foundations for leaders", "What boards should ask about AI",
+    "Governing AI agents and agentic systems", "AI risk triage and scoring", "U.S. state AI laws and the Colorado ADMT Act",
+    "The EU AI Act for global organizations", "Evaluating AI vendors and platforms", "AI in life sciences and healthcare",
+    "AI governance since 2023: lessons and what comes next"]
+SPEAK_FMTS = ["Conference keynote", "Conference session or breakout", "Panel", "Workshop", "Executive roundtable", "Webinar or virtual event",
+    "Internal leadership or board session", "Podcast or interview", "Dinner or reception talk", "Other"]
+
+def speaking():
+    tops = "".join(f"<li>{esc(t)}</li>" for t in SPEAK_TOPICS)
+    topopts = "".join(f'<option>{esc(t)}</option>' for t in SPEAK_TOPICS) + '<option>Other (describe below)</option>'
+    fmtopts = "".join(f'<option>{esc(t)}</option>' for t in SPEAK_FMTS)
+    body = f"""
+<style>
+.ahero{{background:#16191c;color:#fff}}
+.ahero .wrap{{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(40px,6vw,80px)}}
+.ahero h1{{font:700 clamp(34px,4.8vw,54px)/1.05 var(--disp);margin:0 0 18px;letter-spacing:-.02em}}
+.ahero p{{color:#c3cbd2;font-size:clamp(17px,1.5vw,19px);margin:0 0 14px;max-width:36em}}
+.ahero .pic{{aspect-ratio:72/52;background:#1d2125;border-radius:4px;overflow:hidden}}
+.ahero .pic svg{{width:100%;height:100%;display:block}}
+.blk{{padding-block:clamp(48px,7vw,88px)}}.blk.alt{{background:var(--panel)}}
+.ghead{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(16px,5vw,72px);align-items:end;margin-bottom:28px}}
+.ghead h2{{font:700 clamp(28px,3.4vw,42px)/1.08 var(--disp);margin:0;letter-spacing:-.01em}}
+.ghead p{{margin:0;color:var(--soft);font-size:18px;max-width:34em}}
+.topics{{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:0;padding:0;list-style:none}}
+.topics li{{border-top:2px solid var(--ink);padding:14px 0 4px;font:600 18px/1.3 var(--disp)}}
+.terms{{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:20px}}
+.terms div{{border-top:1px solid var(--line);padding-top:14px}}
+.terms b{{display:block;font:700 18px var(--disp);margin-bottom:6px}}
+.terms p{{margin:0;color:var(--soft)}}
+.sform{{display:grid;gap:28px;max-width:860px}}
+.sform fieldset{{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}}
+.sform legend{{font:700 20px var(--disp);margin-bottom:12px;padding:0;grid-column:1/-1}}
+.sform label{{display:flex;flex-direction:column;gap:6px;font:600 15px var(--disp);color:var(--ink)}}
+.sform label.full{{grid-column:1/-1}}
+.sform input,.sform select,.sform textarea{{font:400 16px var(--body);padding:12px 14px;min-height:46px;border:1px solid #9aa4ad;border-radius:6px;background:#fff;color:var(--ink);width:100%;box-sizing:border-box}}
+.sform textarea{{min-height:110px;resize:vertical}}
+.sform input:focus,.sform select:focus,.sform textarea:focus{{outline:3px solid #f3a29c;border-color:var(--accent)}}
+.sform .hint{{font:400 13px var(--body);color:var(--soft)}}
+.sform .req{{color:var(--accent)}}
+.formmsg{{margin:0;padding:14px 16px;border-radius:6px;font-size:16px;display:none}}
+.formmsg.err{{display:block;background:#fde4e2;color:#8a130c}}
+.formmsg.ok{{display:block;background:#e3f1e6;color:#1e5b2c}}
+.sform button{{justify-self:start;min-height:48px;border:0;cursor:pointer}}
+@media(max-width:820px){{.ahero .wrap,.ghead{{grid-template-columns:minmax(0,1fr)}}.sform fieldset{{grid-template-columns:minmax(0,1fr)}}}}
+</style>
+<section class="ahero"><div class="wrap">
+<div><h1>Speaking</h1>
+<p>Robert W. Lund speaks to boards, executive teams, industry associations and conferences on how organizations can govern AI that is becoming more capable and more autonomous every year.</p>
+<p>Sessions are practical and current, drawn from the same primary-source research behind our publications, and tailored to the audience and sector.</p>
+<a class="btnx" href="#request">Request a speaker</a></div>
+<div class="pic">{lattice(seed=63)}</div>
+</div></section>
+
+<section class="blk"><div class="wrap">
+<div class="ghead"><h2>Popular topics</h2><p>Each topic can be delivered as a keynote, a session, a panel contribution, a workshop or a board briefing.</p></div>
+<ul class="topics">{tops}</ul>
+</div></section>
+
+<section class="blk alt"><div class="wrap">
+<div class="ghead"><h2>Before you request</h2><p>A few details help us respond quickly.</p></div>
+<div class="terms">
+<div><b>Three weeks' notice</b><p>Please submit requests at least three weeks before the event, so the session can be tailored to your audience.</p></div>
+<div><b>Travel and accommodation</b><p>For in-person events that require travel, we ask hosts to cover travel and lodging.</p></div>
+<div><b>Fees</b><p>Fees depend on the format, audience and preparation involved. Tell us your budget in the form, and we will confirm terms with you.</p></div>
+<div><b>Virtual events</b><p>Virtual sessions are welcome. We will arrange a short technical check with your team before the event.</p></div>
+</div>
+</div></section>
+
+<section class="blk" id="request"><div class="wrap">
+<div class="ghead"><h2>Request a speaker</h2><p>Complete the form below. Submitting opens a pre-filled email to our team, which you can review before sending. We aim to reply within three business days.</p></div>
+<form class="sform" id="speakform" novalidate>
+<fieldset><legend>Your details</legend>
+<label><span>Name <span class="req">*</span></span><input name="Name" autocomplete="name" required></label>
+<label><span>Organization <span class="req">*</span></span><input name="Organization" autocomplete="organization" required></label>
+<label><span>Email <span class="req">*</span></span><input name="Email" type="email" autocomplete="email" required></label>
+<label>Phone<input name="Phone" type="tel" autocomplete="tel"></label>
+</fieldset>
+<fieldset><legend>The event</legend>
+<label class="full"><span>Event name <span class="req">*</span></span><input name="Event name" required></label>
+<label><span>Event date <span class="req">*</span></span><input name="Event date" type="date" id="evdate" required><span class="hint">At least three weeks from today.</span></label>
+<label><span>Format <span class="req">*</span></span><select name="Format" required><option value="">Choose a format</option>{fmtopts}</select></label>
+<label><span>In person or virtual <span class="req">*</span></span><select name="In person or virtual" id="mode" required><option value="">Choose one</option><option>In person</option><option>Virtual</option><option>Hybrid</option></select></label>
+<label>Session length<select name="Session length"><option value="">Choose a length</option><option>Under 30 minutes</option><option>30 to 45 minutes</option><option>60 minutes</option><option>Half day</option><option>Full day</option></select></label>
+<label class="full">Location (venue, city, state or country)<input name="Location" placeholder="For virtual events, the platform"></label>
+<label>Audience size<select name="Audience size"><option value="">Choose a size</option><option>Under 25</option><option>25 to 100</option><option>100 to 500</option><option>Over 500</option></select></label>
+<label>Who is in the audience<input name="Audience" placeholder="For example: board members, CISOs, compliance leaders"></label>
+</fieldset>
+<fieldset><legend>Topic</legend>
+<label class="full"><span>Topic <span class="req">*</span></span><select name="Topic" required><option value="">Choose a topic</option>{topopts}</select></label>
+<label class="full">What would you like the audience to take away?<textarea name="Goals and topic details"></textarea></label>
+</fieldset>
+<fieldset><legend>Logistics and budget</legend>
+<label>Travel covered by host<select name="Travel covered"><option value="">Choose one</option><option>Yes, fully</option><option>Partly</option><option>No</option><option>Not applicable (virtual or local)</option></select></label>
+<label>Lodging covered by host<select name="Lodging covered"><option value="">Choose one</option><option>Yes</option><option>No</option><option>Not applicable</option></select></label>
+<label>Speaker fee or honorarium<select name="Speaker fee budget"><option value="">Choose one</option><option>Fee budget available</option><option>Honorarium only</option><option>No budget (nonprofit, academic or community event)</option><option>Not sure yet</option></select></label>
+<label>Budget amount (optional)<input name="Budget amount"></label>
+<label class="full">Accommodations or accessibility needs<textarea name="Accommodations and accessibility" placeholder="For example: AV setup, recording, accessibility requirements, dietary needs for a meal event"></textarea></label>
+<label class="full">Anything else we should know<textarea name="Other notes"></textarea></label>
+</fieldset>
+<p class="formmsg" id="formmsg" role="status" aria-live="polite"></p>
+<button class="btnx" type="submit">Review and send request</button>
+</form>
+</div></section>
+<script>
+(function(){{
+  var f=document.getElementById('speakform'), d=document.getElementById('evdate'), m=document.getElementById('formmsg');
+  var min=new Date(); min.setDate(min.getDate()+21);
+  var iso=min.toISOString().slice(0,10); d.min=iso;
+  f.addEventListener('submit',function(e){{
+    e.preventDefault(); m.className='formmsg'; m.textContent='';
+    var missing=[]; Array.prototype.forEach.call(f.querySelectorAll('[required]'),function(el){{ if(!el.value.trim()) missing.push(el.name); }});
+    if(missing.length){{ m.className='formmsg err'; m.textContent='Please complete: '+missing.join(', ')+'.'; return; }}
+    var em=f.querySelector('[name=Email]'); if(!em.checkValidity()){{ m.className='formmsg err'; m.textContent='Please enter a valid email address.'; return; }}
+    if(d.value < iso){{ m.className='formmsg err'; m.textContent='We ask for at least three weeks\\' notice. Please choose a date on or after '+iso+', or email us directly about shorter timelines.'; return; }}
+    var lines=[]; Array.prototype.forEach.call(f.elements,function(el){{ if(el.name && el.value.trim()) lines.push(el.name+': '+el.value.trim()); }});
+    var subj='Speaking request: '+f.querySelector('[name="Event name"]').value.trim()+' ('+d.value+')';
+    window.location.href='mailto:{SPEAK_EMAIL}?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lines.join('\\n'));
+    m.className='formmsg ok'; m.textContent='Your email app should open with the request filled in. If it does not, email {SPEAK_EMAIL} with these details.';
+  }});
+}})();
+</script>
+"""
+    return page(f"Speaking | {ORG}", f"Request Robert W. Lund of {ORG} as a speaker on AI governance for boards, executive teams, conferences and associations. Topics, terms and request form.",
+                body, 0, "speaking", desc="Book an AI governance speaker for your board, conference or leadership team.")
+
 def notfound():
     body = """
 <section class="ahead" style="min-height:60vh;display:grid;align-items:center"><div class="wrap narrow">
@@ -924,7 +1050,7 @@ def main():
     open(OUT + "/assets/site.js", "w").write(JS)
     latest = max(a["date"] for a in ARTS)
     rels = []
-    for rel, fn in (("index.html", home), ("publications.html", pubs), ("news.html", news), ("about.html", about), ("services.html", services), ("working-papers.html", workingpapers), ("videos.html", videos)):
+    for rel, fn in (("index.html", home), ("publications.html", pubs), ("news.html", news), ("about.html", about), ("services.html", services), ("working-papers.html", workingpapers), ("videos.html", videos), ("speaking.html", speaking)):
         open(OUT + "/" + rel, "w").write(seo(rel, fn()))
         rels.append((rel, latest if rel in ("index.html", "publications.html") else None))
     open(OUT + "/feed.xml", "w").write(feed())
