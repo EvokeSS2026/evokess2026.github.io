@@ -77,7 +77,7 @@ LOGO = ('<svg viewBox="0 0 64 64" aria-hidden="true" class="mark"><rect width="6
 # ---------- shared page shell ----------
 def page(title, search, body, depth=0, active="", desc="", ogtype="website"):
     p = "../" * depth
-    nav = [("services.html", "Services", "services"), ("publications.html", "Publications", "pubs"), ("working-papers.html", "Working papers", "wp"), ("news.html", "News", "news"), ("videos.html", "Videos", "videos"), ("speaking.html", "Speaking", "speaking"),
+    nav = [("services.html", "Services", "services"), ("publications.html", "Publications", "pubs"), ("working-papers.html", "Working papers", "wp"), ("news.html", "News", "news"), ("videos.html", "Videos", "videos"), ("speaking.html", "Speaking Requests", "speaking"),
            ("about.html", "About", "about"), ("index.html#contact", "Contact", "contact")]
     navh = "".join(f'<a href="{p}{h}"{" aria-current=page" if k==active else ""}>{t}</a>' for h, t, k in nav)
     return f"""<!DOCTYPE html>
@@ -119,7 +119,7 @@ def page(title, search, body, depth=0, active="", desc="", ogtype="website"):
 <div class="wrap fgrid">
 <div><a class="brand" href="{p}index.html">{LOGO}<span><b>Evoke</b> Strategic Solutions</span></a>
 <p>Independent research and advisory on the governance of advanced AI.</p><p><a class="fli" href="https://www.linkedin.com/in/robertwlund" target="_blank" rel="noopener" aria-label="Robert W. Lund on LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>Robert W. Lund on LinkedIn</span></a></p></div>
-<div><h4>Explore</h4><a href="{p}services.html">Services</a><a href="{p}publications.html">Publications</a><a href="{p}working-papers.html">Working papers</a><a href="{p}news.html">News</a><a href="{p}videos.html">Videos</a><a href="{p}speaking.html">Speaking</a><a href="{p}index.html#research">Research areas</a><a href="{p}about.html">About</a><a href="{CAL_URL}" target="_blank" rel="noopener">Book a briefing</a></div>
+<div><h4>Explore</h4><a href="{p}services.html">Services</a><a href="{p}publications.html">Publications</a><a href="{p}working-papers.html">Working papers</a><a href="{p}news.html">News</a><a href="{p}videos.html">Videos</a><a href="{p}speaking.html">Speaking Requests</a><a href="{p}index.html#research">Research areas</a><a href="{p}about.html">About</a><a href="{CAL_URL}" target="_blank" rel="noopener">Book a briefing</a></div>
 <div><h4>Latest</h4>{"".join(f'<a href="{p}articles/{a["slug"]}.html">{esc(a["title"].split(":")[0])}</a>' for a in ARTS[:3])}</div>
 </div>
 <div class="wrap legal">© {datetime.date(2026,12,17).year} {ORG}. Publications are for general information and are not legal advice.</div>
@@ -696,7 +696,7 @@ def about():
 <p><b>Robert W. Lund, MBA, CBIP</b> founded Evoke Strategic Solutions to bring practical, evidence-based AI governance to organizations of every size.</p>
 <p>His AI governance work began in early 2023, months after generative AI reached the mainstream and before ISO/IEC 42001 or the EU AI Act had been finalized. That year, as part of Gartner's consulting practice, he developed generative AI governance approaches and AI readiness assessments for client organizations, including rapid-deployment governance taskforces, AI inventories, use case intake processes and cross-functional oversight committees.</p>
 <p>His background spans life sciences and healthcare, where he has worked on AI in regulatory affairs, compliance, quality and drug discovery.</p>
-<p><a href="https://www.linkedin.com/in/robertwlund" target="_blank" rel="noopener">Connect on LinkedIn</a> &middot; <a href="speaking.html">Speaking requests</a> &middot; <a href="articles/ai-governance-2023-to-now.html">Read: what we knew about AI governance in 2023, and what changed</a></p>
+<p><a href="https://www.linkedin.com/in/robertwlund" target="_blank" rel="noopener">Connect on LinkedIn</a> &middot; <a href="speaking.html">Speaking Requests</a> &middot; <a href="articles/ai-governance-2023-to-now.html">Read: what we knew about AI governance in 2023, and what changed</a></p>
 </div>
 </div></section>
 
@@ -906,10 +906,10 @@ def speaking():
 @media(max-width:820px){{.ahero .wrap,.ghead{{grid-template-columns:minmax(0,1fr)}}.sform fieldset{{grid-template-columns:minmax(0,1fr)}}}}
 </style>
 <section class="ahero"><div class="wrap">
-<div><h1>Speaking</h1>
+<div><h1>Speaking Requests</h1>
 <p>Robert W. Lund speaks to boards, executive teams, industry associations and conferences on how organizations can govern AI that is becoming more capable and more autonomous every year.</p>
 <p>Sessions are practical and current, drawn from the same primary-source research behind our publications, and tailored to the audience and sector.</p>
-<div class="btnrow" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><a class="btnx" href="#request">Request a speaker</a><a href="https://www.linkedin.com/in/robertwlund" target="_blank" rel="noopener" style="color:#fff;min-height:44px;display:inline-flex;align-items:center">View Robert's LinkedIn profile</a></div></div>
+<div class="btnrow" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><a class="btnx" href="#request">Speaking request</a><a href="https://www.linkedin.com/in/robertwlund" target="_blank" rel="noopener" style="color:#fff;min-height:44px;display:inline-flex;align-items:center">View Robert's LinkedIn profile</a></div></div>
 <div class="pic">{lattice(seed=63)}</div>
 </div></section>
 
@@ -929,7 +929,7 @@ def speaking():
 </div></section>
 
 <section class="blk" id="request"><div class="wrap">
-<div class="ghead"><h2>Request a speaker</h2><p>Complete the form below. Submitting opens a pre-filled email to our team, which you can review before sending. We aim to reply within three business days.</p></div>
+<div class="ghead"><h2>Speaking request</h2><p>Complete the form below. Submitting opens a pre-filled email to our team, which you can review before sending. We aim to reply within three business days.</p></div>
 <form class="sform" id="speakform" novalidate>
 <fieldset><legend>Your details</legend>
 <label><span>Name <span class="req">*</span></span><input name="Name" autocomplete="name" required></label>
@@ -960,7 +960,7 @@ def speaking():
 <label class="full">Anything else we should know<textarea name="Other notes"></textarea></label>
 </fieldset>
 <p class="formmsg" id="formmsg" role="status" aria-live="polite"></p>
-<button class="btnx" type="submit">Review and send request</button>
+<button class="btnx" type="submit">Send speaking request</button>
 </form>
 </div></section>
 <script>
@@ -982,7 +982,7 @@ def speaking():
 }})();
 </script>
 """
-    return page(f"Speaking | {ORG}", f"Request Robert W. Lund of {ORG} as a speaker on AI governance for boards, executive teams, conferences and associations. Topics, terms and request form.",
+    return page(f"Speaking Requests | {ORG}", f"Request Robert W. Lund of {ORG} as a speaker on AI governance for boards, executive teams, conferences and associations. Topics, terms and request form.",
                 body, 0, "speaking", desc="Book an AI governance speaker for your board, conference or leadership team.")
 
 def notfound():
