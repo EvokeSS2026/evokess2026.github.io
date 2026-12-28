@@ -294,5 +294,29 @@
     "url": "https://thenextweb.com/news/china-ai-training-data-rules-draft",
     "summary": "China's National Data Administration said it will accelerate its draft policy allowing AI training on legally obtained data, including contract defaults and model rights when data proves non-compliant. Developers sourcing Chinese data should watch for 2027 pilots and guidance.",
     "topic": "Privacy"
+  },
+  {
+    "date": "2026-12-28",
+    "title": "China's 81-article draft AI law receives its first reading in the national legislature",
+    "source": "The Next Web",
+    "url": "https://thenextweb.com/news/china-ai-law-draft-first-reading-key-ai",
+    "summary": "China's top legislature began reviewing its first comprehensive AI law, which would create a national coordinating body, lifecycle safety-risk management and extra rules for designated key AI. The full text has not been published.",
+    "topic": "Regulation"
+  },
+  {
+    "date": "2026-12-28",
+    "title": "South Korea's privacy regulator issues agentic AI guidelines placing duties on operators",
+    "source": "The Korea Times",
+    "url": "https://www.koreatimes.co.kr/southkorea/society/20261228/korea-issues-guidelines-specifying-firms-responsibility-for-protecting-user-data-in-ai-services",
+    "summary": "Korea's Personal Information Protection Commission said companies running AI agents are generally responsible for the personal data agents process, must limit agents to the minimum data needed and must obtain human approval before high-risk or irreversible actions such as payments.",
+    "topic": "Agentic AI"
+  },
+  {
+    "date": "2026-12-27",
+    "title": "AI chip export control act will become law without the President's signature",
+    "source": "ABC News",
+    "url": "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507",
+    "summary": "President Trump said he will let the Export Controls Modernization Act take effect unsigned. The law bars licenses for top-tier AI chips to Chinese firms, requires notice to Congress for other chip sales and adds tracking of advanced chips shipped abroad.",
+    "topic": "Regulation"
   }
 ]
