@@ -318,5 +318,21 @@
     "url": "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507",
     "summary": "President Trump said he will let the Export Controls Modernization Act take effect unsigned. The law bars licenses for top-tier AI chips to Chinese firms, requires notice to Congress for other chip sales and adds tracking of advanced chips shipped abroad.",
     "topic": "Regulation"
+  },
+  {
+    "date": "2026-12-28",
+    "title": "Singapore files criminal charges against Megaspeed over diverted Nvidia AI servers",
+    "source": "The Next Web",
+    "url": "https://thenextweb.com/news/singapore-megaspeed-criminal-charges-proceeds-nvidia",
+    "summary": "Singapore charged cloud firm Megaspeed with conspiring to transfer 576 Nvidia-powered servers allegedly obtained by fraud. The case shows enforcement of AI hardware supply chains moving into national criminal courts, raising due-diligence stakes for compute buyers and resellers.",
+    "topic": "Security"
+  },
+  {
+    "date": "2026-12-29",
+    "title": "Delhi High Court voids trial ruling drafted with unverified AI, mandates judge oversight",
+    "source": "Bar and Bench",
+    "url": "https://www.barandbench.com/news/litigation/delhi-high-court-sets-aside-108-crore-decree-against-akasa-air-after-trial-court-used-ai",
+    "summary": "The Delhi High Court set aside a commercial court's decree against Akasa Air's operator after finding the judgment relied on AI without proper scrutiny. It held judges may use AI only with personal verification and warned against uploading case files to public tools.",
+    "topic": "Regulation"
   }
 ]
