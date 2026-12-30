@@ -28,7 +28,8 @@ a{color:var(--accent)}
 .foot h4{font:600 14px var(--disp);color:#fff;margin:4px 0 12px}
 .foot a:not(.brand){display:block;color:#a9b2ba;text-decoration:none;padding:4px 0;font-size:15px}
 .foot a:hover{color:#fff}
-.legal{border-top:1px solid #2a3036;margin-top:32px;padding-top:20px;font-size:13px}
+.legal{border-top:1px solid #2a3036;margin-top:32px;padding-top:20px;font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.visits{margin-left:auto;font-variant-numeric:tabular-nums;opacity:.75;white-space:nowrap}
 @media(max-width:720px){.fgrid{grid-template-columns:minmax(0,1fr)}}
 .ahead{background:#16191c;color:#fff;padding-block:clamp(32px,5vw,64px)}
 .back{display:inline-block;color:#c3cbd2;text-decoration:none;font:500 14px var(--disp);margin-bottom:24px}

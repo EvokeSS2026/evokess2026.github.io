@@ -75,8 +75,9 @@ LOGO = ('<svg viewBox="0 0 64 64" aria-hidden="true" class="mark"><rect width="6
         '<rect x="15" y="42" width="30" height="6" rx="1" fill="var(--bgx)"/><circle cx="46" cy="32" r="4.5" fill="#e8251a"/></svg>')
 
 # ---------- shared page shell ----------
-def page(title, search, body, depth=0, active="", desc="", ogtype="website"):
+def page(title, search, body, depth=0, active="", desc="", ogtype="website", counter=False):
     p = "../" * depth
+    ctr = VISIT_COUNTER if counter else ""
     nav = [("services.html", "Services", "services"), ("publications.html", "Publications", "pubs"), ("working-papers.html", "Working papers", "wp"), ("news.html", "News", "news"), ("videos.html", "Videos", "videos"), ("speaking.html", "Speaking Requests", "speaking"),
            ("about.html", "About", "about"), ("index.html#contact", "Contact", "contact")]
     navh = "".join(f'<a href="{p}{h}"{" aria-current=page" if k==active else ""}>{t}</a>' for h, t, k in nav)
@@ -122,12 +123,16 @@ def page(title, search, body, depth=0, active="", desc="", ogtype="website"):
 <div><h4>Explore</h4><a href="{p}services.html">Services</a><a href="{p}publications.html">Publications</a><a href="{p}working-papers.html">Working papers</a><a href="{p}news.html">News</a><a href="{p}videos.html">Videos</a><a href="{p}speaking.html">Speaking Requests</a><a href="{p}index.html#research">Research areas</a><a href="{p}about.html">About</a><a href="{CAL_URL}" target="_blank" rel="noopener">Book a briefing</a></div>
 <div><h4>Latest</h4>{"".join(f'<a href="{p}articles/{a["slug"]}.html">{esc(a["title"].split(":")[0])}</a>' for a in ARTS[:3])}</div>
 </div>
-<div class="wrap legal">© {datetime.date(2026,12,17).year} {ORG}. Publications are for general information and are not legal advice.</div>
+<div class="wrap legal">© {datetime.date(2026,12,17).year} {ORG}. Publications are for general information and are not legal advice.{ctr}</div>
 </footer>
 <script src="{p}assets/site.js"></script>
 </body>
 </html>
 """
+
+VISIT_COUNTER = """<span class="visits" id="visits" hidden><span id="visits-n"></span> visits</span>
+<script>(function(){var k='evokess2026_github_io_home_visits',b='https://countapi.mileshilliard.com/api/v1/',s;try{s=sessionStorage.getItem('ev_v');sessionStorage.setItem('ev_v','1')}catch(e){}
+fetch(b+(s?'get/':'hit/')+k).then(function(r){return r.json()}).then(function(d){var n=parseInt(d.value,10);if(!isNaN(n)&&n>0){document.getElementById('visits-n').textContent=n.toLocaleString('en-US');document.getElementById('visits').hidden=false}}).catch(function(){})})();</script>"""
 
 KIT_FORM_ID = "10351959"
 def subscribe(p=""):
@@ -311,7 +316,7 @@ def home():
 """
     return page(f"{ORG} | AI governance research",
                 f"Home page of {ORG}, an AI governance research and advisory organization. Visitors read the latest research on NIST frameworks, AI agents, AI security, regulation and evaluation, browse research areas and request a briefing. Dark hero with a network-lattice illustration and a red accent.",
-                body, 0, "")
+                body, 0, "", counter=True)
 
 def slugify(t):
     return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
@@ -433,7 +438,8 @@ a{color:var(--accent)}
 .foot h4{font:600 14px var(--disp);color:#fff;margin:4px 0 12px}
 .foot a:not(.brand){display:block;color:#a9b2ba;text-decoration:none;padding:4px 0;font-size:15px}
 .foot a:hover{color:#fff}
-.legal{border-top:1px solid #2a3036;margin-top:32px;padding-top:20px;font-size:13px}
+.legal{border-top:1px solid #2a3036;margin-top:32px;padding-top:20px;font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.visits{margin-left:auto;font-variant-numeric:tabular-nums;opacity:.75;white-space:nowrap}
 @media(max-width:720px){.fgrid{grid-template-columns:minmax(0,1fr)}}
 .ahead{background:#16191c;color:#fff;padding-block:clamp(32px,5vw,64px)}
 .back{display:inline-block;color:#c3cbd2;text-decoration:none;font:500 14px var(--disp);margin-bottom:24px}
