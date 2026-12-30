@@ -334,5 +334,21 @@
     "url": "https://www.barandbench.com/news/litigation/delhi-high-court-sets-aside-108-crore-decree-against-akasa-air-after-trial-court-used-ai",
     "summary": "The Delhi High Court set aside a commercial court's decree against Akasa Air's operator after finding the judgment relied on AI without proper scrutiny. It held judges may use AI only with personal verification and warned against uploading case files to public tools.",
     "topic": "Regulation"
+  },
+  {
+    "date": "2026-12-29",
+    "title": "Five frontier AI company CEOs agree to testify before House Energy and Commerce panel",
+    "source": "PYMNTS",
+    "url": "https://www.pymnts.com/legal/2026/tech-ceos-to-face-heightened-congressional-scrutiny-of-ai/",
+    "summary": "The chief executives of OpenAI, Anthropic, Google, Meta and SpaceX agreed to appear at a February 9 House Energy and Commerce hearing. The session is expected to examine AI safety, market concentration and support for new federal rules.",
+    "topic": "Regulation"
+  },
+  {
+    "date": "2026-12-30",
+    "title": "Hong Kong task force issues AI-driven cyber risk guide and defense use cases for banks",
+    "source": "AASTOCKS",
+    "url": "https://www.aastocks.com/en/stocks/news/aafn-con/now.1561493/latest-news",
+    "summary": "An HKMA-convened task force published a practice guide on managing AI-driven cyber risks across the risk lifecycle and a catalogue of AI cyber defense use cases. Promising use cases may enter a new cyber track of the GenA.I. Sandbox++ in 2027.",
+    "topic": "Security"
   }
 ]
