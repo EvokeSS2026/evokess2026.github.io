@@ -350,5 +350,21 @@
     "url": "https://www.aastocks.com/en/stocks/news/aafn-con/now.1561493/latest-news",
     "summary": "An HKMA-convened task force published a practice guide on managing AI-driven cyber risks across the risk lifecycle and a catalogue of AI cyber defense use cases. Promising use cases may enter a new cyber track of the GenA.I. Sandbox++ in 2027.",
     "topic": "Security"
+  },
+  {
+    "date": "2026-12-30",
+    "title": "China's Supreme People's Court rules an AI system cannot be named as a patent inventor",
+    "source": "Sina Tech",
+    "url": "https://finance.sina.com.cn/tech/digi/2026-12-30/doc-inkfxrry5085884.shtml",
+    "summary": "The court's IP tribunal upheld the rejection of a patent application listing the DABUS AI system as inventor, holding that only natural persons qualify. AI-assisted inventions remain patentable, and applicants may disclose AI use in their filings.",
+    "topic": "Regulation"
+  },
+  {
+    "date": "2026-12-30",
+    "title": "India's central bank survey finds lenders rely heavily on three global AI providers",
+    "source": "The Tribune",
+    "url": "https://www.tribuneindia.com/news/business/around-70-of-surveyed-banks-nbfcs-detect-ai-enabled-cyberattack-attempts-rbi-report",
+    "summary": "The Reserve Bank of India's December Financial Stability Report found 88% of surveyed lenders use generative AI and about 70% detected AI-enabled attack attempts, flagging vendor concentration and gaps in AI inventories, cyber resilience and insurance.",
+    "topic": "Security"
   }
 ]
