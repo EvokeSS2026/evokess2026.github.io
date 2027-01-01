@@ -366,5 +366,21 @@
     "url": "https://www.tribuneindia.com/news/business/around-70-of-surveyed-banks-nbfcs-detect-ai-enabled-cyberattack-attempts-rbi-report",
     "summary": "The Reserve Bank of India's December Financial Stability Report found 88% of surveyed lenders use generative AI and about 70% detected AI-enabled attack attempts, flagging vendor concentration and gaps in AI inventories, cyber resilience and insurance.",
     "topic": "Security"
+  },
+  {
+    "date": "2026-12-31",
+    "title": "China releases its draft national AI law for public comment through January 29",
+    "source": "The Eastern Herald",
+    "url": "https://easternherald.com/2027/01/01/china-draft-artificial-intelligence-law-fines-critical-ai-shutdown",
+    "summary": "China's top legislature published the 81-article draft AI law for comment. It sets tiered duties with the strictest rules for critical AI, emergency shutdown powers, fines up to 10 million yuan, and a liability shield for qualifying open-source developers.",
+    "topic": "Regulation"
+  },
+  {
+    "date": "2027-01-01",
+    "title": "New York and Illinois frontier AI laws take effect with 72-hour incident reporting",
+    "source": "Data Phoenix",
+    "url": "https://dataphoenix.info/news/new-york-illinois-frontier-ai-incident-reporting-2027",
+    "summary": "Developers of models trained above 10^26 operations must now report critical safety incidents to state authorities within 72 hours, or within 24 hours when there is imminent risk of death or serious injury.",
+    "topic": "Regulation"
   }
 ]
